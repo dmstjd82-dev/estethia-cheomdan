@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://dmstjd82-dev.github.io/estethia-cheomdan/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://dmstjd82-dev.github.io/estethia-cheomdan/images/hero-calm.jpg</image:loc>
+      <image:title>에스테티아 첨단1호점 — 편안한 관리의 시간</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://dmstjd82-dev.github.io/estethia-cheomdan/images/og-cover-1200x630.jpg</image:loc>
+      <image:title>에스테티아 첨단1호점 광주 첨단 윤곽관리·피부관리</image:title>
+    </image:image>
+  </url>
+</urlset>

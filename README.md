@@ -1,0 +1,48 @@
+# 에스테티아 첨단1호점 — 공식 홈페이지 (GitHub Pages 공개판)
+
+광주광역시 광산구 임방울대로826번길 19-20, 보이저첨단 304호 **에스테티아 첨단1호점**의 공개 홈페이지입니다.
+GitHub Pages 정적 호스팅에 그대로 올라가는 한 장짜리 사이트입니다.
+
+- 공개 주소: <https://dmstjd82-dev.github.io/estethia-cheomdan/>
+- 원본(미니앱 + Flask 백엔드)은 `estethia-cheomdan/` 폴더에 그대로 있습니다. 이 폴더는 그 사본에서 서버 기능만 걷어낸 정적 버전입니다.
+
+## 폴더 구성
+
+```
+index.html                 페이지 한 장 (스크립트는 자체 포함, 폰트만 웹폰트로 로드)
+columns.json               에디토리얼 칼럼 6편 (페이지가 이 파일을 읽어 그립니다)
+robots.txt                 검색·AI 크롤러 허용 + sitemap 위치
+sitemap.xml                사이트맵 (이미지 포함)
+.nojekyll                  GitHub Pages가 Jekyll로 가공하지 않도록
+images/                    매장·관리 사진, 프로모션 이미지
+  ├─ hero-calm.jpg              히어로
+  ├─ og-cover-1200x630.jpg      링크 공유용 대표 이미지 (Open Graph)
+  ├─ contour-preview.mp4 / .gif 현장 미리보기 (mp4 실패 시 gif로 자동 대체)
+  └─ …                          프로그램·이벤트·원장 이미지
+```
+
+## 폰트
+
+미니앱에서는 앱이 Hahmlet·Pretendard·Bodoni Moda를 제공하지만 공개 웹에는 없습니다. 그래서 `index.html`의 `<head>`에서 같은 폰트를 웹폰트로 불러옵니다(Google Fonts의 Hahmlet·Bodoni Moda, jsDelivr의 Pretendard 가변 폰트). 차단된 환경에서도 시스템 폰트로 자동 대체되어 글자는 그대로 보입니다.
+
+## 백엔드가 없는 부분은 이렇게 동작합니다
+
+| 미니앱(원본) | 공개 정적판 |
+|---|---|
+| 상담 신청 → `POST api/inquiries` 저장 | 입력 내용을 **페이지 안에서 요약해 보여 주고**, `카카오톡 채널`·`전화 062-575-1117`·`네이버 예약/플레이스`로 바로 연결. 저장·전송은 하지 않으며, `상담 내용 복사` 버튼으로 문구를 복사해 카카오톡에 붙여 넣을 수 있습니다. |
+| 사장님 확인(PIN) 상담함 | 서버가 없어 제거했습니다. 상담 접수 확인은 미니앱 또는 카카오톡 채널에서 합니다. |
+| 칼럼 `GET api/columns` | `columns.json` 파일을 그대로 읽습니다. 이 파일만 고쳐 커밋하면 새 글이 반영됩니다. |
+
+## 고칠 때
+
+- 문구·디자인은 `index.html` 한 파일에서 고칩니다. 저장하면 1~2분 안에 공개 주소에 반영됩니다.
+- 새 칼럼 글은 `columns.json`의 `columns` 배열 맨 앞에 추가합니다(`slug`, `date`, `tag`, `title`, `summary`, `body`).
+- 도메인이 생기면 `index.html`의 `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD의 `url`·`image`, 그리고 `robots.txt`·`sitemap.xml`의 주소를 함께 바꿔 주세요.
+
+## 배포
+
+```bash
+git add -A && git commit -m "홈페이지 수정" && git push
+```
+
+`main` 브랜치 루트가 GitHub Pages로 배포됩니다.
