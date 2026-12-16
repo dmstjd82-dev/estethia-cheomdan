@@ -196,6 +196,13 @@
     border:1px solid var(--line); border-radius:999px; padding:5px 12px; background:transparent;
   }
   .row .go:hover{background:var(--surface); color:var(--ink)}
+  .row .tiers{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+  .row .tiers span{
+    flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px;
+    padding:7px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card);
+  }
+  .row .tiers em{font-style:normal; font-size:10.5px; line-height:1.2; letter-spacing:.04em; color:var(--ink-faint)}
+  .row .tiers b{font-family:var(--font-en); font-weight:400; font-size:13px; line-height:1.35; letter-spacing:.01em; color:var(--ink); white-space:nowrap}
   .menu-note{margin-top:16px; font-size:12px; color:var(--ink-faint); line-height:1.7}
 
   /* ── 이벤트 (파스텔 민트 패널) ─────────────────────── */
@@ -626,6 +633,10 @@
     .row .sub{font-size:11px}
     .row .rt b{font-size:14px}
     .row .rt small{font-size:10.5px}
+    .row .tiers{gap:5px; margin-top:8px}
+    .row .tiers span{padding:6px 8px; border-radius:9px}
+    .row .tiers em{font-size:10px}
+    .row .tiers b{font-size:12px}
     .fold{margin-top:24px}
     .fold>summary{font-size:15.5px; padding:15px 0}
 
@@ -736,7 +747,7 @@
       "description":"광주 광산구 첨단 보이저첨단 304호에 있는 에스테티아 첨단1호점. 얼굴 라인과 피부 컨디션을 1:1로 살피는 에스테틱으로 윤곽관리, 입체윤곽관리, 수분·피부결 케어, 더마리젠, 웨딩·산후 관리를 진행합니다.",
       "image":["https://dmstjd82-dev.github.io/estethia-cheomdan/images/hero-calm.jpg","https://dmstjd82-dev.github.io/estethia-cheomdan/images/hero-visual.jpg"],
       "telephone":"+82-62-575-1117",
-      "priceRange":"70000-250000 KRW",
+      "priceRange":"70000-300000 KRW",
       "currenciesAccepted":"KRW",
       "paymentAccepted":"현금, 신용카드, 제로페이",
       "address":{
@@ -784,7 +795,7 @@
         {"@type":"Question","name":"웨딩 관리는 언제부터 시작하면 좋나요?","acceptedAnswer":{"@type":"Answer","text":"촬영과 예식 날짜에서 거꾸로 계산해 계획합니다. 상체 라인은 시너지 페이스·바디 관리로 목선, 어깨, 등, 팔 라인을 함께 다루며 60~70분이 걸립니다. 두 날짜를 알려 주시면 횟수와 간격을 함께 정해 드립니다."}},
         {"@type":"Question","name":"산후 관리도 가능한가요?","acceptedAnswer":{"@type":"Answer","text":"가능합니다. 다만 시작 시점은 출산 후 회복 상태에 따라 차이가 커서, 상담으로 몸 상태를 확인한 뒤 진행 가능한 관리와 피해야 할 관리를 구분해 안내드립니다. 아이와 함께 오시는 경우 예약 시 미리 말씀해 주세요."}},
         {"@type":"Question","name":"남성도 관리받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"가능합니다. 얼굴 라인과 피부 컨디션 상담 후 관리 순서를 조정해 진행합니다."}},
-        {"@type":"Question","name":"가격과 결제 방법은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"가격은 프로그램별로 1회 70,000원부터 250,000원까지이며, 10회·20회 다회권도 있습니다. 결제는 현금, 신용카드, 제로페이로 가능합니다. 표시 금액은 2026년 12월 기준이며 부가세와 할인 조건은 상담 시 안내드립니다."}},
+        {"@type":"Question","name":"가격과 결제 방법은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"가격은 프로그램별로 1회 70,000원부터 300,000원까지이며, 6회·10회·20회 다회권도 있습니다. 표시 금액은 정가 기준이고, 12월 한정 혜택과 첫 방문 체험 혜택은 상담 시 별도로 안내드립니다. 결제는 현금, 신용카드, 제로페이로 가능하며 부가세와 할인 조건은 상담 시 안내드립니다."}},
         {"@type":"Question","name":"12월 럭키박스 프로모션 조건은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 1일부터 31일까지, 모든 프로그램 다회권 10회 등록 시 럭키박스 1개가 함께 제공됩니다. 20회는 2개, 30회는 3개이며 1인 최대 5개까지입니다. 럭키박스 5종 중 1종을 랜덤으로 드리고 모든 럭키박스에 모이스처 페어리 앰플이 포함됩니다. 프로그램별 등록 횟수는 합산되며, 더마리젠 5회 단독 등록은 증정 대상에서 제외됩니다."}}
       ]
     }
@@ -1028,7 +1039,7 @@
       </div>
 
       <details class="fold" id="priceFold">
-        <summary>전체 프로그램 가격표 <em>1회 70,000원부터 · 12월 다회권 특가</em></summary>
+        <summary>전체 프로그램 가격표 <em>정가 기준 · 1회 70,000원부터</em></summary>
         <div class="fold-body">
       <div class="tabs" role="tablist" aria-label="프로그램 분류">
         <button class="tab" role="tab" aria-selected="true" data-line="all">전체</button>
@@ -1040,83 +1051,156 @@
 
       <div class="menu" id="menu">
         <div class="row" data-line="face">
-          <div class="nm">윤곽관리 <span class="sub">Contour Care · 첨단윤곽관리 · 광주윤곽관리</span></div>
-          <div class="rt"><b>120,000원</b><small>12월 10회 950,000원</small></div>
+          <div class="nm">윤곽관리 <span class="sub">Contour Care</span></div>
           <button class="go" data-program="윤곽관리" data-source="menu-contour">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>120,000원</b></span>
+            <span><em>10회</em><b>1,080,000원</b></span>
+            <span><em>20회</em><b>1,920,000원</b></span>
+          </div>
         </div>
         <div class="row" data-line="face">
-          <div class="nm">입체윤곽관리 <span class="sub">3D Contour Care · 60분</span></div>
-          <div class="rt"><b>150,000원</b><small>12월 10회 1,100,000원</small></div>
-          <button class="go" data-program="입체윤곽관리" data-source="menu-3d">상담 →</button>
-        </div>
-        <div class="row" data-line="face">
-          <div class="nm">액티브 리페어 관리 <span class="sub">Active Repair Care · 60분</span></div>
-          <div class="rt"><b>170,000원</b></div>
+          <div class="nm">액티브 리페어 관리 <span class="sub">Active Repair Care</span></div>
           <button class="go" data-program="액티브 리페어 관리" data-source="menu-active">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>170,000원</b></span>
+            <span><em>10회</em><b>1,530,000원</b></span>
+            <span><em>20회</em><b>2,720,000원</b></span>
+          </div>
         </div>
         <div class="row" data-line="face">
-          <div class="nm">블레미쉬 컨트롤 <span class="sub">Blemish Control · 40분</span></div>
-          <div class="rt"><b>70,000원</b></div>
+          <div class="nm">입체윤곽관리 <span class="sub">3D Contour Care</span></div>
+          <button class="go" data-program="입체윤곽관리" data-source="menu-3d">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>150,000원</b></span>
+            <span><em>10회</em><b>1,350,000원</b></span>
+            <span><em>20회</em><b>2,400,000원</b></span>
+          </div>
+        </div>
+        <div class="row" data-line="face">
+          <div class="nm">블레미쉬 컨트롤 프로그램 <span class="sub">Blemish Control</span></div>
           <button class="go" data-program="블레미쉬 컨트롤" data-source="menu-blemish">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>70,000원</b></span>
+          </div>
         </div>
         <div class="row" data-line="body">
-          <div class="nm">바스트 리모델링 <span class="sub">Bust Remodeling · 60분</span></div>
-          <div class="rt"><b>230,000원</b></div>
+          <div class="nm">바스트 리모델링 <span class="sub">Bust Remodeling · 완벽한 S라인</span></div>
           <button class="go" data-program="바스트 리모델링" data-source="menu-bust">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>230,000원</b></span>
+            <span><em>10회</em><b>2,070,000원</b></span>
+            <span><em>20회</em><b>3,450,000원</b></span>
+          </div>
         </div>
         <div class="row" data-line="body">
-          <div class="nm">하트힙 관리 <span class="sub">Heart Hip · 60분</span></div>
-          <div class="rt"><b>120,000원</b></div>
-          <button class="go" data-program="기타(상담 후 결정)" data-source="menu-hip">상담 →</button>
-        </div>
-        <div class="row" data-line="body">
-          <div class="nm">시너지 페이스·바디 <span class="sub">Synergy Face &amp; Body · 60~70분 · 지점 인기</span></div>
-          <div class="rt"><b>상담</b></div>
-          <button class="go" data-program="시너지 페이스·바디" data-source="menu-synergy">상담 →</button>
+          <div class="nm">듀얼 릴렉싱 <span class="sub">Dual Relaxing · 상체 후면 또는 하체 후면</span></div>
+          <button class="go" data-program="듀얼 릴렉싱" data-source="menu-dual">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>100,000원</b></span>
+            <span><em>10회</em><b>900,000원</b></span>
+            <span><em>20회</em><b>1,600,000원</b></span>
+          </div>
         </div>
         <div class="row" data-line="special">
-          <div class="nm">더마리젠 리턴 솔루션 <span class="sub">Dermaregen Return · 50분</span></div>
-          <div class="rt"><b>250,000원</b><small>12월 10회 1,080,000원</small></div>
+          <div class="nm">더마리젠 리턴 솔루션 <span class="sub">Dermaregen Return Solution</span></div>
           <button class="go" data-program="더마리젠 리턴 솔루션" data-source="menu-dermaregen">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>250,000원</b></span>
+            <span><em>6회</em><b>1,200,000원</b></span>
+            <span><em>10회</em><b>1,800,000원</b></span>
+          </div>
         </div>
         <div class="row" data-line="special">
-          <div class="nm">더마리젠 애프터 케어 <span class="sub">Dermaregen After Care · 40분</span></div>
-          <div class="rt"><b>70,000원</b></div>
-          <button class="go" data-program="더마리젠 애프터 케어" data-source="menu-after">상담 →</button>
-        </div>
-        <div class="row" data-line="special">
-          <div class="nm">DMTS 케어 <span class="sub">Different Magical Trustable Solution · 40분</span></div>
-          <div class="rt"><b>230,000원</b></div>
+          <div class="nm">DMTS 케어 <span class="sub">Different Magical Trustable Solution</span></div>
           <button class="go" data-program="DMTS 케어" data-source="menu-dmts">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>230,000원</b></span>
+          </div>
         </div>
         <div class="row" data-line="special">
-          <div class="nm">스피큘루션Q <span class="sub">40분</span></div>
-          <div class="rt"><b>250,000원</b></div>
-          <button class="go" data-program="기타(상담 후 결정)" data-source="menu-spicule">상담 →</button>
+          <div class="nm">스페셜 관리 애프터 케어 <span class="sub">Special After Care</span></div>
+          <button class="go" data-program="스페셜 관리 애프터 케어" data-source="menu-after">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>70,000원</b></span>
+          </div>
+        </div>
+        <div class="row" data-line="special">
+          <div class="nm">슈퍼 페이스 리프팅 <span class="sub">Super Face Lifting</span></div>
+          <button class="go" data-program="슈퍼 페이스 리프팅" data-source="menu-super-lift">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>120,000원</b></span>
+            <span><em>10회</em><b>1,080,000원</b></span>
+            <span><em>20회</em><b>1,920,000원</b></span>
+          </div>
+        </div>
+        <div class="row" data-line="special">
+          <div class="nm">초강력 페이스 리프팅 <span class="sub">Intensive Face Lifting</span></div>
+          <button class="go" data-program="초강력 페이스 리프팅" data-source="menu-intensive-lift">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>300,000원</b></span>
+          </div>
+        </div>
+        <div class="row" data-line="special">
+          <div class="nm">초강력 페이스 브이 컷팅 <span class="sub">Intensive V-Line Contouring</span></div>
+          <button class="go" data-program="초강력 페이스 브이 컷팅" data-source="menu-v-line">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>150,000원</b></span>
+          </div>
         </div>
         <div class="row" data-line="branch">
-          <div class="nm">웨딩 관리 <span class="sub">광주웨딩관리 · 시너지 페이스·바디 중심</span></div>
-          <div class="rt"><b>상담</b></div>
-          <button class="go" data-program="웨딩 관리" data-source="menu-wedding">상담 →</button>
+          <div class="nm">하트힙 관리 <span class="sub">지점 프로그램 · 힙·하체 라인</span></div>
+          <button class="go" data-program="하트힙 관리" data-source="menu-hip">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>120,000원</b></span>
+          </div>
         </div>
         <div class="row" data-line="branch">
-          <div class="nm">산후 관리 <span class="sub">첨단산후관리 · 회복 상태 확인 후 진행</span></div>
-          <div class="rt"><b>상담</b></div>
-          <button class="go" data-program="산후 관리" data-source="menu-postpartum">상담 →</button>
+          <div class="nm">시너지 페이스·바디 <span class="sub">지점 프로그램 · 60~70분</span></div>
+          <button class="go" data-program="시너지 페이스·바디" data-source="menu-synergy">상담 →</button>
+          <div class="tiers">
+            <span><em>가격</em><b>상담 시 안내</b></span>
+          </div>
         </div>
         <div class="row" data-line="branch">
-          <div class="nm">수분·피부결 케어 <span class="sub">첨단피부관리 · 건조·결 정돈</span></div>
-          <div class="rt"><b>상담</b></div>
+          <div class="nm">스피큘루션Q <span class="sub">지점 프로그램 · 스페셜 케어</span></div>
+          <button class="go" data-program="스피큘루션Q" data-source="menu-spicule">상담 →</button>
+          <div class="tiers">
+            <span><em>1회</em><b>250,000원</b></span>
+          </div>
+        </div>
+        <div class="row" data-line="branch">
+          <div class="nm">수분·피부결 케어 <span class="sub">지점 프로그램 · 수분·피부결</span></div>
           <button class="go" data-program="수분·피부결 케어" data-source="menu-moisture">상담 →</button>
+          <div class="tiers">
+            <span><em>가격</em><b>상담 시 안내</b></span>
+          </div>
         </div>
         <div class="row" data-line="branch">
-          <div class="nm">무료 1:1 피부·윤곽 진단 <span class="sub">첫 방문 상담 · 진단 무료</span></div>
-          <div class="rt"><b>무료</b></div>
+          <div class="nm">웨딩 관리 <span class="sub">지점 프로그램 · 시너지 페이스·바디 중심</span></div>
+          <button class="go" data-program="웨딩 관리" data-source="menu-wedding">상담 →</button>
+          <div class="tiers">
+            <span><em>가격</em><b>상담 시 안내</b></span>
+          </div>
+        </div>
+        <div class="row" data-line="branch">
+          <div class="nm">산후 관리 <span class="sub">지점 프로그램 · 회복 상태 확인 후 진행</span></div>
+          <button class="go" data-program="산후 관리" data-source="menu-postpartum">상담 →</button>
+          <div class="tiers">
+            <span><em>가격</em><b>상담 시 안내</b></span>
+          </div>
+        </div>
+        <div class="row" data-line="branch">
+          <div class="nm">무료 1:1 피부·윤곽 진단 <span class="sub">첫 방문 상담</span></div>
           <button class="go" data-program="무료 1:1 피부·윤곽 진단" data-source="menu-diagnosis">상담 →</button>
+          <div class="tiers">
+            <span><em>가격</em><b>무료</b></span>
+          </div>
         </div>
       </div>
       <p class="menu-note">
-        표시 금액은 2026년 12월 기준 1회 가격이며, 지점 사정에 따라 달라질 수 있습니다. 부가세·결제 방법·다회권 조건은 상담에서 안내드립니다.
+        표시 금액은 정가 기준이며, 12월 한정 혜택과 첫 방문 체험 혜택은 상담 시 별도로 안내드립니다.
+        지점 사정에 따라 금액이 달라질 수 있고, 부가세·결제 방법·다회권 조건도 상담에서 함께 안내드립니다.
         결제는 현금, 신용카드, 제로페이로 가능합니다.
       </p>
         </div>
@@ -1408,10 +1492,16 @@
                 <option>액티브 리페어 관리</option>
                 <option>블레미쉬 컨트롤</option>
                 <option>더마리젠 리턴 솔루션</option>
-                <option>더마리젠 애프터 케어</option>
+                <option>스페셜 관리 애프터 케어</option>
                 <option>DMTS 케어</option>
+                <option>슈퍼 페이스 리프팅</option>
+                <option>초강력 페이스 리프팅</option>
+                <option>초강력 페이스 브이 컷팅</option>
                 <option>바스트 리모델링</option>
+                <option>듀얼 릴렉싱</option>
+                <option>하트힙 관리</option>
                 <option>시너지 페이스·바디</option>
+                <option>스피큘루션Q</option>
                 <option>웨딩 관리</option>
                 <option>산후 관리</option>
                 <option>수분·피부결 케어</option>
