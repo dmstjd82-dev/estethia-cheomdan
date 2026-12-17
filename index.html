@@ -26,6 +26,23 @@
 <meta name="twitter:description" content="광주 광산구 첨단, 1:1 맞춤 에스테틱. 윤곽관리·수분 케어·웨딩·산후 관리 상담.">
 <meta name="twitter:image" content="https://dmstjd82-dev.github.io/estethia-cheomdan/images/og-cover-1200x630.jpg">
 
+<!-- Meta 픽셀 (에스테티아 첨단1호점 웹사이트 · 데이터 세트 3433667920266125) -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '3433667920266125');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=3433667920266125&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta 픽셀 -->
+
 <!-- 공개 웹에서는 앱 내장 폰트가 없으므로 같은 폰트를 웹폰트로 불러옵니다 (실패하면 시스템 폰트로 대체) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1734,6 +1751,20 @@
   var welcomeShown = false; // 1차 팝업을 이번 방문에 띄웠는지
   var exitShown = false;    // 2차(이탈) 팝업을 이번 방문에 띄웠는지 — 팝업 중복 방지
 
+  /* ── 메타 픽셀 전환 이벤트 ───────────────────────────── */
+  // 상담 폼 제출은 Lead, 전화·카카오톡·네이버 예약 이동은 Contact로 기록합니다.
+  function px(name, params) {
+    if (typeof window.fbq === "function") window.fbq("track", name, params || {});
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.indexOf("tel:") === 0) px("Contact", { content_name: "전화 문의" });
+    else if (href.indexOf("pf.kakao.com") > -1) px("Contact", { content_name: "카카오톡 채널" });
+    else if (href.indexOf("place.naver.com") > -1 || href.indexOf("map.naver.com") > -1) px("Contact", { content_name: "네이버 플레이스·예약" });
+  }, true);
+
   /* ── 모달 ─────────────────────────────── */
   var openStack = [];
   function openModal(id) {
@@ -1968,6 +1999,10 @@
     form.style.display = "none";
     $("#okBox").style.display = "block";
     $("#okBox").scrollIntoView({ behavior: "smooth", block: "center" });
+    px("Lead", {
+      content_name: payload.program || "무료 1:1 피부·윤곽 진단",
+      content_category: "상담 신청"
+    });
   });
 
   var copyBtn = $("#okCopy");
