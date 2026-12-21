@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>에스테티아 첨단1호점 | 광주 첨단 피부관리·윤곽관리</title>
-<meta name="description" content="광주 광산구 첨단 보이저첨단 304호, 에스테티아 첨단1호점. 윤곽관리·입체윤곽·수분 케어·웨딩·산후 관리와 1:1 맞춤 상담. 네이버 리뷰 1,332건·평점 4.79. 예약 062-575-1117.">
+<meta name="description" content="광주 광산구 첨단 보이저첨단 304호, 에스테티아 첨단1호점. 윤곽관리·입체윤곽·수분 케어·웨딩·산후 관리와 1:1 맞춤 상담. 네이버 리뷰 1,332건·평점 4.79. 네이버예약·전화 062-575-1117.">
 <meta name="theme-color" content="#E6F4EC">
 <meta name="author" content="에스테티아 첨단1호점">
 <meta name="naver-site-verification" content="6f26b476a15b25d1d522d394b0c7a14a5fbd65a8" />
@@ -129,6 +129,39 @@
   .hero-facts{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:28px; font-size:12.5px; color:var(--ink-soft)}
   .hero-facts li{display:flex; align-items:center; gap:7px}
   .dot{width:4px; height:4px; border-radius:50%; background:var(--point)}
+
+  /* ── 히어로 예약 버튼 (네이버예약 1순위) ─────────────── */
+  .hero-book{display:grid; gap:9px; margin-top:24px}
+  .hero-book-lead{
+    display:flex; align-items:center; flex-wrap:wrap; gap:5px 8px;
+    font-size:12.5px; font-weight:600; color:var(--point); line-height:1.5;
+  }
+  .hero-book-lead .dot{flex:0 0 auto}
+  .hero-book-sep{color:var(--ink-faint); font-weight:400}
+  .btn-book{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    width:100%; max-width:430px; padding:15px 18px 15px 22px; border-radius:18px;
+    background:linear-gradient(135deg, #3B7A5E 0%, #2A5F48 100%); color:#fff;
+    box-shadow:0 20px 38px -22px rgba(37,87,64,.85); transition:transform .18s ease, filter .18s ease;
+  }
+  .btn-book:hover{filter:brightness(1.06)}
+  .btn-book:active{transform:scale(.985)}
+  .btn-book-txt{display:flex; flex-direction:column; gap:2px; text-align:left; min-width:0}
+  .btn-book-txt small{font-size:11.5px; font-weight:500; letter-spacing:.02em; opacity:.9}
+  .btn-book-txt b{font-family:var(--font-display); font-size:18px; font-weight:600; letter-spacing:-.02em; line-height:1.3}
+  .btn-book-arrow{
+    flex:0 0 auto; width:36px; height:36px; border-radius:50%;
+    background:rgba(255,255,255,.18); display:grid; place-items:center;
+    font-family:var(--font-en); font-size:17px; font-weight:400;
+  }
+  .hero-cta-sub{margin-top:0; gap:8px}
+  .hero-quick{
+    display:grid; gap:4px; max-width:430px; margin-top:16px; padding:11px 14px;
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  }
+  .hero-quick li{display:grid; grid-template-columns:58px 1fr; gap:8px; align-items:baseline; font-size:12.5px; line-height:1.55}
+  .hero-quick b{font-size:11.5px; font-weight:600; color:var(--point); letter-spacing:.02em}
+  .hero-quick small{font-size:11.5px; color:var(--ink-soft)}
   .hero-media{position:relative; margin:0}
   .hero-media img{
     border-radius:24px; box-shadow:0 34px 74px -50px rgba(59,122,94,.6);
@@ -306,6 +339,7 @@
   }
   .faq details[open] summary::after{content:"–"}
   .faq .a{padding:0 34px 20px 0; font-size:14px; color:var(--ink-soft); line-height:1.85}
+  .faq .a a{color:var(--point); font-weight:600; text-decoration:underline; text-underline-offset:3px}
 
   /* ── 칼럼 ───────────────────────────────────────────── */
   .col-grid{display:grid; gap:14px; margin-top:30px}
@@ -603,8 +637,17 @@
     .hero-grid{gap:16px}
     .hero h1{font-size:clamp(27px,8.2vw,36px); line-height:1.2}
     .hero .lede{margin-top:12px; font-size:14px}
+    .hero-book{margin-top:16px; gap:8px}
+    .hero-book-lead{font-size:11.5px; gap:4px 6px}
+    .btn-book{padding:13px 14px 13px 18px; border-radius:16px}
+    .btn-book-txt b{font-size:17px}
     .hero-cta{margin-top:22px; gap:8px}
     .hero-cta .btn{flex:1 1 auto; padding:12px 14px; font-size:13.5px}
+    .hero-cta.hero-cta-sub{margin-top:0; gap:8px}
+    .hero-cta-sub .btn{flex:1 1 auto; padding:11px 12px; font-size:13px}
+    .hero-quick{margin-top:13px; padding:10px 12px; gap:3px}
+    .hero-quick li{grid-template-columns:50px 1fr; gap:7px; font-size:12px}
+    .hero-quick small{font-size:11px}
     .hero-facts{margin-top:18px; gap:6px 14px; font-size:11.5px}
     .hero-media img{aspect-ratio:auto; height:clamp(240px,62vw,320px); object-fit:cover; object-position:center 38%; border-radius:20px}
 
@@ -806,7 +849,7 @@
       "mainEntity":[
         {"@type":"Question","name":"주소와 주차는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"광주광역시 광산구 임방울대로826번길 19-20, 보이저첨단 304호입니다. 엘리베이터 바로 왼쪽에 입구가 있습니다. 주차는 건물 왼편의 테슬라 표시를 따라 지상 4층부터 가능하며 160대 규모, 최대 5시간 무료입니다."}},
         {"@type":"Question","name":"영업시간은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"평일은 10:00부터 21:00까지, 주말과 공휴일은 10:00부터 18:00까지입니다. 예약 상황에 따라 마감이 앞당겨질 수 있어 방문 전 전화(062-575-1117) 확인을 권합니다."}},
-        {"@type":"Question","name":"예약은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"전화 062-575-1117, 카카오톡 채널, 또는 이 페이지의 상담 신청으로 예약할 수 있습니다. 상담 신청을 남기시면 확인 후 순서대로 연락드립니다."}},
+        {"@type":"Question","name":"예약은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"네이버예약(https://booking.naver.com/booking/13/bizes/604342)에서 원하는 날짜와 시간을 바로 선택할 수 있습니다. 전화 062-575-1117, 카카오톡 채널, 또는 이 페이지의 상담 신청으로도 예약할 수 있습니다."}},
         {"@type":"Question","name":"첫 방문 때 어떤 순서로 진행되나요?","acceptedAnswer":{"@type":"Answer","text":"상담으로 현재 피부 컨디션과 얼굴 라인, 일정을 확인한 뒤 필요한 관리와 소요 시간을 정합니다. 관리 후에는 다음 방문 간격과 홈케어 루틴을 함께 안내드립니다. 첫 방문은 1:1 피부·윤곽 진단을 무료로 진행합니다."}},
         {"@type":"Question","name":"윤곽관리와 입체윤곽관리는 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"윤곽관리는 얼굴 라인을 따라 부드럽게 스트레칭하는 60분 시그니처 관리입니다. 입체윤곽관리는 윤곽관리를 충분히 경험하신 뒤 얼굴을 더 세밀하게 나누어 라인을 정돈하는 다음 단계입니다. 처음이시라면 윤곽관리부터 시작하시는 편이 무리 없습니다."}},
         {"@type":"Question","name":"웨딩 관리는 언제부터 시작하면 좋나요?","acceptedAnswer":{"@type":"Answer","text":"촬영과 예식 날짜에서 거꾸로 계산해 계획합니다. 상체 라인은 시너지 페이스·바디 관리로 목선, 어깨, 등, 팔 라인을 함께 다루며 60~70분이 걸립니다. 두 날짜를 알려 주시면 횟수와 간격을 함께 정해 드립니다."}},
@@ -838,7 +881,7 @@
     </nav>
     <div class="head-act">
       <a class="btn btn-ghost btn-sm" href="tel:062-575-1117">전화</a>
-      <a class="btn btn-primary btn-sm" href="#funnel">상담 신청</a>
+      <a class="btn btn-primary btn-sm" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약</a>
     </div>
   </div>
 </header>
@@ -861,14 +904,24 @@
         <p class="eyebrow">Esthetic Utopia · Gwangju Cheomdan</p>
         <h1>얼굴의 선을<br>정돈하는 시간</h1>
         <p class="lede">광주 첨단의 1:1 맞춤 에스테틱. 그날의 컨디션에 맞춰 필요한 관리의 순서를 정합니다.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#funnel" data-source="hero">무료 1:1 진단 상담</a>
-          <a class="btn btn-ghost" href="#event">12월 럭키박스 보기</a>
+        <div class="hero-book">
+          <p class="hero-book-lead"><span class="dot"></span>첫 방문 1:1 피부 진단 무료<span class="hero-book-sep">·</span>네이버 리뷰 1,332 · 평점 4.79</p>
+          <a class="btn btn-primary btn-book" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" data-cta="hero-booking">
+            <span class="btn-book-txt">
+              <small>첫 방문 1:1 피부 진단 · 네이버예약</small>
+              <b>네이버예약 바로가기</b>
+            </span>
+            <span class="btn-book-arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="hero-cta hero-cta-sub">
+            <a class="btn btn-ghost" href="#funnel" data-source="hero">무료 상담 신청</a>
+            <a class="btn btn-ghost" href="#event">12월 럭키박스 보기</a>
+          </div>
         </div>
-        <ul class="hero-facts">
-          <li><span class="dot"></span>네이버 리뷰 1,332 · 평점 4.79</li>
-          <li><span class="dot"></span>평일 10:00–21:00</li>
-          <li><span class="dot"></span>건물 주차 최대 5시간 무료</li>
+        <ul class="hero-quick" aria-label="위치와 영업시간 한눈에">
+          <li><b>위치</b><span>광주 첨단 보이저첨단 304호 <small>(엘리베이터 바로 왼쪽)</small></span></li>
+          <li><b>영업시간</b><span>평일 10:00–21:00 <small>주말·공휴일 10:00–18:00</small></span></li>
+          <li><b>주차</b><span>건물 주차 최대 5시간 무료</span></li>
         </ul>
       </div>
       <figure class="hero-media">
@@ -962,11 +1015,11 @@
 
         <div class="funnel-done" id="funnelDone" hidden>
           <p class="done-path" id="funnelDonePath"></p>
-          <p class="done-note">선택하신 내용을 폼에 채워 두었습니다. 이름과 연락처만 남겨 주세요.</p>
+          <p class="done-note">선택하신 내용을 폼에 채워 두었습니다. 네이버예약으로 바로 예약하거나 상담 신청서를 남겨 주세요.</p>
           <div class="done-acts">
-            <a class="btn btn-point btn-block" href="#inquiry" id="funnelToForm">상담 폼으로 이동</a>
+            <a class="btn btn-point btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약 바로가기 →</a>
+            <a class="btn btn-ghost btn-block" href="#inquiry" id="funnelToForm">상담 신청서 남기기</a>
             <a class="btn btn-ghost btn-block" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener">카카오톡으로 문의</a>
-            <a class="btn btn-ghost btn-block" href="https://map.naver.com/p/entry/place/1227188005" target="_blank" rel="noopener">네이버 플레이스에서 예약</a>
             <button type="button" class="funnel-back" id="funnelAgain">← 다시 고르기</button>
           </div>
         </div>
@@ -1276,6 +1329,7 @@
           </p>
           <div class="hero-cta" style="margin-top:24px">
             <a class="btn btn-primary" href="#inquiry" data-source="event" data-program="12월 럭키박스 프로모션">럭키박스 상담 신청</a>
+            <a class="btn btn-ghost" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약 바로가기</a>
             <a class="btn btn-ghost" href="tel:062-575-1117">전화로 문의</a>
           </div>
           <p class="cta-note">준비 수량 소진 시 조기 종료됩니다.</p>
@@ -1389,7 +1443,7 @@
         </details>
         <details>
           <summary>예약은 어떻게 하나요?</summary>
-          <div class="a">전화 062-575-1117, 카카오톡 채널, 또는 이 페이지의 상담 신청으로 예약할 수 있습니다. 상담 신청을 남기시면 확인 후 순서대로 연락드립니다.</div>
+          <div class="a">네이버예약에서 원하는 날짜와 시간을 바로 선택할 수 있습니다(<a href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약 바로가기 ↗</a>). 전화 062-575-1117이나 카카오톡 채널로도 예약과 상담이 가능합니다.</div>
         </details>
         <details>
           <summary>첫 방문 때 어떤 순서로 진행되나요?</summary>
@@ -1452,11 +1506,13 @@
         <ul class="info-list">
           <li><b>주소</b><span class="v">광주광역시 광산구 임방울대로826번길 19-20<br>보이저첨단 304호 (엘리베이터 바로 왼쪽)<small>지상 4층부터 주차 · 160대 · 최대 5시간 무료</small></span></li>
           <li><b>전화</b><span class="v"><a href="tel:062-575-1117">062-575-1117</a></span></li>
+          <li><b>예약</b><span class="v"><a href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" style="color:var(--point); font-weight:600; text-decoration:underline; text-underline-offset:3px">네이버예약 바로가기 ↗</a><small>전화 062-575-1117 · 카카오톡 채널 상담</small></span></li>
           <li><b>영업시간</b><span class="v">평일 10:00 – 21:00<small>주말·공휴일 10:00 – 18:00</small></span></li>
           <li><b>대중교통</b><span class="v">우편집중국 정류장 도보 5분<small>첨단롯데마트 도보 7분</small></span></li>
         </ul>
       </div>
       <div class="chips">
+        <a class="chip" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약 ↗</a>
         <a class="chip" href="https://map.naver.com/p/entry/place/1227188005" target="_blank" rel="noopener">네이버 플레이스 ↗</a>
         <a class="chip" href="https://maps.google.com/?cid=7354226444040773332" target="_blank" rel="noopener">구글 지도 ↗</a>
         <a class="chip" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener">카카오톡 채널 ↗</a>
@@ -1579,12 +1635,12 @@
       <div class="ok-box" id="okBox" role="status">
         <p class="eyebrow" style="margin-bottom:6px">One more step</p>
         <h3 style="font-size:22px">거의 다 되었습니다</h3>
-        <p>적어 주신 내용을 아래에 정리했습니다. 카카오톡 채널·전화·네이버 예약 중 편한 방법으로 보내 주시면 예약이 마무리됩니다.</p>
+        <p>적어 주신 내용을 아래에 정리했습니다. 네이버예약에서 바로 예약하시거나 카카오톡 채널·전화로 보내 주시면 예약이 마무리됩니다.</p>
         <pre class="ok-summary" id="okSummary"></pre>
         <div class="ok-acts">
-          <a class="btn btn-primary" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener">카카오톡 채널로 보내기</a>
+          <a class="btn btn-primary" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약 바로가기</a>
+          <a class="btn btn-ghost" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener">카카오톡 채널로 보내기</a>
           <a class="btn btn-ghost" href="tel:062-575-1117">전화 062-575-1117</a>
-          <a class="btn btn-ghost" href="https://m.place.naver.com/place/1227188005" target="_blank" rel="noopener">네이버 예약·플레이스</a>
         </div>
         <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center">
           <button class="btn btn-ghost btn-sm" id="okCopy" type="button">상담 내용 복사</button>
@@ -1632,7 +1688,7 @@
 <div class="sticky-bar">
   <a class="icon-btn" href="tel:062-575-1117" aria-label="전화 걸기"><b>☎</b>전화</a>
   <a class="icon-btn" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener" aria-label="카카오톡 채널"><b>💬</b>카카오</a>
-  <a class="btn btn-primary" href="#funnel">상담 문의</a>
+  <a class="btn btn-primary" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" aria-label="네이버예약 바로가기">네이버예약</a>
 </div>
 
 <!-- 1차 팝업: 첫 방문 혜택 + 12월 럭키박스 -->
@@ -1648,8 +1704,9 @@
       </p>
       <p style="margin-top:10px">12월 한정, 다회권 10회 등록 시 <b>럭키박스 1개</b>(20회 2개).</p>
       <div class="pop-actions">
-        <button class="btn btn-point btn-block" type="button" id="welcomeCta">1회 상담·체험 바로 예약</button>
-        <button class="btn btn-ghost btn-block" type="button" id="welcomeLucky">12월 럭키박스 다회권 특가 보기</button>
+        <a class="btn btn-point btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" id="welcomeBook">네이버예약으로 바로 예약하기 →</a>
+        <button class="btn btn-ghost btn-block" type="button" id="welcomeCta">1회 상담·체험 상담 신청</button>
+        <button class="btn btn-ghost btn-block" type="button" id="welcomeLucky">12월 러키박스 다회권 특가 보기</button>
       </div>
       <p class="pop-fine">첫 방문 1:1 진단은 1회에 한해 무료입니다. 럭키박스 증정과 체험 혜택은 예약 일정에 따라 안내드립니다.</p>
       <label class="pop-keep"><input type="checkbox" id="welcomeKeep"> 오늘 하루 보지 않기</label>
@@ -1671,7 +1728,8 @@
         <li><b>12월 럭키박스</b><span>다회권 10회 등록 시 1개 · 20회 등록 시 2개 (12월 1일~31일)</span></li>
       </ul>
       <div class="pop-actions">
-        <button class="btn btn-point btn-block" type="button" id="exitCta">특별 혜택 받고 바로 문의하기</button>
+        <a class="btn btn-point btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" id="exitBook">네이버예약으로 바로 예약하기 →</a>
+        <button class="btn btn-ghost btn-block" type="button" id="exitCta">특별 혜택 받고 상담 신청하기</button>
         <a class="btn btn-ghost btn-block" href="tel:062-575-1117">전화로 바로 상담 (062-575-1117)</a>
         <button class="btn btn-ghost btn-block" type="button" data-close>다음에 볼게요</button>
       </div>
@@ -1689,7 +1747,8 @@
       <h3 id="nudgeTitle">어떤 관리가 맞을지 고민되시나요?</h3>
       <p>피부 상태와 일정만 알려 주시면, 필요한 관리의 순서를 정해 드립니다. 첫 상담은 무료입니다.</p>
       <div class="pop-actions">
-        <button class="btn btn-point btn-block" type="button" id="nudgeCta">바로 상담 남기기</button>
+        <a class="btn btn-point btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" id="nudgeBook">네이버예약에서 시간 고르기 →</a>
+        <button class="btn btn-ghost btn-block" type="button" id="nudgeCta">상담 신청 남기기</button>
         <button class="btn btn-ghost btn-block" type="button" data-close>천천히 둘러볼게요</button>
       </div>
       <label class="pop-keep"><input type="checkbox" id="nudgeKeep"> 다시 보지 않기</label>
@@ -1752,7 +1811,7 @@
   var exitShown = false;    // 2차(이탈) 팝업을 이번 방문에 띄웠는지 — 팝업 중복 방지
 
   /* ── 메타 픽셀 전환 이벤트 ───────────────────────────── */
-  // 상담 폼 제출은 Lead, 전화·카카오톡·네이버 예약 이동은 Contact로 기록합니다.
+  // 상담 폼 제출은 Lead, 전화·카카오톡·네이버예약·네이버 플레이스 이동은 Contact로 기록합니다.
   function px(name, params) {
     if (typeof window.fbq === "function") window.fbq("track", name, params || {});
   }
@@ -1762,7 +1821,8 @@
     var href = a.getAttribute("href") || "";
     if (href.indexOf("tel:") === 0) px("Contact", { content_name: "전화 문의" });
     else if (href.indexOf("pf.kakao.com") > -1) px("Contact", { content_name: "카카오톡 채널" });
-    else if (href.indexOf("place.naver.com") > -1 || href.indexOf("map.naver.com") > -1) px("Contact", { content_name: "네이버 플레이스·예약" });
+    else if (href.indexOf("booking.naver.com") > -1) px("Contact", { content_name: "네이버예약" });
+    else if (href.indexOf("place.naver.com") > -1 || href.indexOf("map.naver.com") > -1) px("Contact", { content_name: "네이버 플레이스" });
   }, true);
 
   /* ── 모달 ─────────────────────────────── */
@@ -1844,10 +1904,18 @@
   }
   setTimeout(fireWelcome, 5000);
 
-  $("#welcomeCta").addEventListener("click", function () {
-    if ($("#welcomeKeep").checked) {
+  function rememberWelcomeKeep() {
+    if ($("#welcomeKeep") && $("#welcomeKeep").checked) {
       try { localStorage.setItem(KEY_WELCOME, String(Date.now() + 86400000)); } catch (e) {}
     }
+  }
+  var welcomeBook = $("#welcomeBook");
+  if (welcomeBook) welcomeBook.addEventListener("click", function () {
+    rememberWelcomeKeep();
+    closeModal($("#m-welcome"));
+  });
+  $("#welcomeCta").addEventListener("click", function () {
+    rememberWelcomeKeep();
     closeModal($("#m-welcome"));
     goInquiry("무료 1:1 피부·윤곽 진단", "welcome-popup");
   });
@@ -1894,6 +1962,10 @@
   $("#exitCta").addEventListener("click", function () {
     closeModal($("#m-exit"));
     goInquiry("첫 방문 특별 혜택 상담", "exit-popup");
+  });
+  var exitBook = $("#exitBook");
+  if (exitBook) exitBook.addEventListener("click", function () {
+    closeModal($("#m-exit"));
   });
 
   // PC: 마우스가 페이지 밖(창 상단 포함)으로 나갈 때
@@ -2243,6 +2315,11 @@
     nudgeStop();
     closeModal($("#m-nudge"));
     goInquiry("무료 1:1 피부·윤곽 진단", "nudge");
+  });
+  var nudgeBook = $("#nudgeBook");
+  if (nudgeBook) nudgeBook.addEventListener("click", function () {
+    nudgeStop();
+    closeModal($("#m-nudge"));
   });
   var nudgeKeep = $("#nudgeKeep");
   if (nudgeKeep) nudgeKeep.addEventListener("change", function () {
