@@ -1808,15 +1808,11 @@
       <p class="eyebrow" id="secretBadge">Secret Offer · 재방문</p>
       <h3 id="secretTitle">시크릿 첫 방문 체험가</h3>
       <p style="margin-top:10px" id="secretLead">처음 오시는 분께 안내드리는 체험 안내입니다. 아래 프로그램 중 원하는 관리를 골라 상담 신청서로 이어서 남겨 주세요.</p>
-      <ul class="secret-list" id="secretList" role="listbox" aria-label="시크릿 체험가 프로그램">
-        <li data-secret-key="윤곽 관리" role="option" tabindex="0" aria-selected="true"><span class="nm"><b>윤곽 관리</b><span class="reg">정가 120,000원</span></span><span class="now">첫 방문 50% · 60,000원</span></li>
-        <li data-secret-key="입체 윤곽" role="option" tabindex="0" aria-selected="false"><span class="nm"><b>입체 윤곽</b><span class="reg">정가 150,000원</span></span><span class="now">첫 방문 50% · 75,000원</span></li>
-        <li data-secret-key="신부 관리" role="option" tabindex="0" aria-selected="false"><span class="nm"><b>신부 관리</b><span class="reg">정가 240,000원</span></span><span class="now">첫 방문 50% · 120,000원</span></li>
-      </ul>
+      <ul class="secret-list" id="secretList" role="listbox" aria-label="시크릿 체험가 프로그램"><!-- 재방문·외부 링크 유입 시 JS가 SECRET_OFFER_PRICES대로 채웁니다 --></ul>
       <p class="secret-note" id="secretNote"></p>
       <p class="pop-fine">첫 방문 1회 체험가(12/31까지) · 관리 결과에는 개인차가 있을 수 있습니다.<br>시술 시간·구성과 적용 조건은 상담에서 최종 안내드립니다.</p>
       <div class="pop-actions">
-        <button class="btn btn-point btn-block" type="button" id="secretCta">'윤곽 관리' 체험으로 상담 신청하기</button>
+        <button class="btn btn-point btn-block" type="button" id="secretCta">이 체험으로 상담 신청하기</button>
         <a class="btn btn-ghost btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" id="secretBook">네이버예약으로 바로 예약하기 →</a>
         <button class="btn btn-ghost btn-block" type="button" data-close>다음에 볼게요</button>
       </div>
@@ -2297,7 +2293,7 @@
     if (payload.want_date) body.set(FORM_ENTRY.want_date, payload.want_date);
     if (payload.want_time) body.set(FORM_ENTRY.want_time, payload.want_time);
     var funnelOut = payload.funnel_path || "";
-    if (SECRET.eligible) {
+    if (SECRET.eligible && SECRET.kind && funnelOut.indexOf(SECRET.kind) === -1) {
       funnelOut = (funnelOut ? funnelOut + " · " : "") + SECRET.kind;
     }
     if (funnelOut) body.set(FORM_ENTRY.funnel_path, funnelOut);
