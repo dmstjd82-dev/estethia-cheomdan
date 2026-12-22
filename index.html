@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>에스테티아 첨단1호점 | 광주 첨단 피부관리·윤곽관리</title>
-<meta name="description" content="광주 광산구 첨단 보이저첨단 304호, 에스테티아 첨단1호점. 윤곽관리·입체윤곽·수분 케어·웨딩·산후 관리와 1:1 맞춤 상담. 네이버 리뷰 1,332건·평점 4.79. 네이버예약·전화 062-575-1117.">
+<meta name="description" content="광주 광산구 임방울대로826번길 19-20, 3층 304호(쌍암동, 보이저첨단) 에스테티아 첨단1호점. 윤곽관리·입체윤곽·수분 케어·웨딩·산후 관리와 1:1 상담. 네이버 플레이스 리뷰 1,332건·평점 4.79(2026-12-16 확인). 네이버예약·전화 062-575-1117.">
 <meta name="theme-color" content="#E6F4EC">
 <meta name="author" content="에스테티아 첨단1호점">
 <meta name="naver-site-verification" content="6f26b476a15b25d1d522d394b0c7a14a5fbd65a8" />
@@ -549,6 +549,28 @@
   .done-acts{display:grid; gap:8px; margin-top:16px}
   .funnel-done .funnel-back{justify-self:start}
 
+  /* ── 1분 고민 체크 ─────────────────────────────────── */
+  .quiz-progress{display:flex; align-items:center; gap:10px; margin-bottom:16px}
+  .quiz-progress .bar{flex:1; height:4px; background:var(--line); border-radius:999px; overflow:hidden}
+  .quiz-progress .bar i{display:block; height:100%; width:0; background:var(--forest); transition:width .25s ease}
+  .quiz-progress .pct{font-family:var(--font-en); font-size:11px; letter-spacing:.08em; color:var(--ink-faint); min-width:32px; text-align:right}
+  .quiz-step .step-hint{font-size:12px; color:var(--ink-faint); margin:-6px 0 12px}
+  .quiz-result .res-badge{display:inline-block; font-family:var(--font-en); font-size:11px; letter-spacing:.2em; color:var(--point); border:1px solid var(--line); border-radius:999px; padding:4px 11px; background:var(--cream)}
+  .quiz-result h3.res-title{font-size:clamp(20px,3vw,26px); margin:10px 0 6px}
+  .quiz-result .res-lead{font-size:13.5px; color:var(--ink-soft); line-height:1.8}
+  .quiz-result .res-sum{display:grid; gap:4px; margin:14px 0 0; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:10px; font-size:12.5px; color:var(--ink-soft)}
+  .quiz-result .res-sum li{display:grid; grid-template-columns:62px 1fr; gap:8px; line-height:1.6}
+  .quiz-result .res-sum b{color:var(--ink-soft); font-weight:600; font-size:11.5px}
+  .quiz-result .res-rec{margin-top:14px; padding:14px 16px; border:1px solid var(--line); background:var(--card); border-radius:12px}
+  .quiz-result .res-rec .en{font-family:var(--font-en); font-size:10.5px; letter-spacing:.22em; color:var(--point)}
+  .quiz-result .res-rec .rec-name{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:4px; flex-wrap:wrap}
+  .quiz-result .res-rec .rec-name b{font-family:var(--font-display); font-size:18px}
+  .quiz-result .res-rec .rec-name span{font-family:var(--font-en); font-size:15px}
+  .quiz-result .res-rec p{font-size:12.5px; color:var(--ink-soft); margin-top:5px; line-height:1.7}
+  .quiz-result .res-fine{font-size:11px; color:var(--ink-faint); margin-top:10px; line-height:1.65}
+  .quiz-result .done-acts{margin-top:14px}
+  .quiz-result .quiz-copy-ok{font-size:11.5px; color:var(--point); margin-top:8px; min-height:16px}
+
   /* ── 접기/펼치기 ─────────────────────────────────────── */
   .fold{margin-top:30px; border-top:1px solid var(--line)}
   .fold>summary{
@@ -749,19 +771,23 @@
     footer{padding:32px 0 calc(96px + env(safe-area-inset-bottom)); font-size:12px}
     .foot-logo{font-size:19px}
 
-    /* 우측 하단 플로팅 빠른 문의 */
+    /* 하단 고정 바: 전화 · 카카오 · 상담 신청 · 네이버예약 */
     .sticky-bar{
-      left:auto; right:12px; bottom:calc(14px + env(safe-area-inset-bottom));
-      width:auto; display:flex; align-items:center; gap:8px;
-      padding:0; background:transparent; border-top:0; backdrop-filter:none;
+      left:0; right:0; bottom:0; width:auto;
+      display:grid; grid-template-columns:50px 50px 1fr 1.2fr; align-items:stretch; gap:6px;
+      padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+      background:var(--cream);
+      background:color-mix(in srgb, var(--cream) 95%, transparent);
+      border-top:1px solid var(--line); backdrop-filter:blur(12px);
     }
     .sticky-bar .icon-btn{
-      width:46px; height:46px; border-radius:50%; border:1px solid var(--line);
-      background:var(--card); box-shadow:0 12px 26px -16px rgba(30,51,40,.55);
-      font-size:0; padding:0; color:var(--ink-soft);
+      width:auto; height:46px; border-radius:12px; border:1px solid var(--line);
+      background:var(--card); box-shadow:none; font-size:0; padding:0; color:var(--ink-soft);
+      display:grid; place-items:center; align-content:center;
     }
-    .sticky-bar .icon-btn b{font-size:17px}
-    .sticky-bar .btn{padding:0 20px; height:46px; border-radius:999px; font-size:14px; box-shadow:0 14px 30px -16px rgba(30,51,40,.6)}
+    .sticky-bar .icon-btn b{font-size:16px; display:block; line-height:1.1}
+    .sticky-bar .btn{padding:0 10px; height:46px; border-radius:12px; font-size:13.5px; box-shadow:none; width:100%}
+    .sticky-bar .btn.btn-ghost{background:var(--card)}
 
     /* 팝업 */
     .modal{padding:10px}
@@ -805,7 +831,7 @@
       "alternateName":"ESTHETIA Cheomdan",
       "url":"https://dmstjd82-dev.github.io/estethia-cheomdan/",
       "logo":"https://dmstjd82-dev.github.io/estethia-cheomdan/images/og-cover-1200x630.jpg",
-      "description":"광주 광산구 첨단 보이저첨단 304호에 있는 에스테티아 첨단1호점. 얼굴 라인과 피부 컨디션을 1:1로 살피는 에스테틱으로 윤곽관리, 입체윤곽관리, 수분·피부결 케어, 더마리젠, 웨딩·산후 관리를 진행합니다.",
+      "description":"광주 광산구 임방울대로826번길 19-20, 3층 304호(쌍암동, 보이저첨단)에 있는 에스테티아 첨단1호점. 얼굴 라인과 피부 컨디션을 1:1로 살피는 에스테틱으로 윤곽관리, 입체윤곽관리, 수분·피부결 케어, 더마리젠, 웨딩·산후 관리를 진행합니다.",
       "image":["https://dmstjd82-dev.github.io/estethia-cheomdan/images/hero-calm.jpg","https://dmstjd82-dev.github.io/estethia-cheomdan/images/hero-visual.jpg"],
       "telephone":"+82-62-575-1117",
       "priceRange":"70000-300000 KRW",
@@ -813,7 +839,7 @@
       "paymentAccepted":"현금, 신용카드, 제로페이",
       "address":{
         "@type":"PostalAddress",
-        "streetAddress":"임방울대로826번길 19-20, 보이저첨단 304호",
+        "streetAddress":"임방울대로826번길 19-20, 3층 304호(쌍암동, 보이저첨단)",
         "addressLocality":"광주광역시 광산구",
         "addressRegion":"광주광역시",
         "addressCountry":"KR"
@@ -824,7 +850,6 @@
         {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"21:00"},
         {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"10:00","closes":"18:00"}
       ],
-      "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.79","reviewCount":"1332","bestRating":"5","worstRating":"1"},
       "areaServed":[{"@type":"City","name":"광주광역시"},{"@type":"AdministrativeArea","name":"광산구"},{"@type":"Place","name":"첨단"}],
       "sameAs":[
         "https://map.naver.com/p/entry/place/1227188005",
@@ -837,10 +862,10 @@
         "@type":"OfferCatalog",
         "name":"관리 프로그램",
         "itemListElement":[
-          {"@type":"Offer","itemOffered":{"@type":"Service","name":"윤곽관리","description":"얼굴 라인을 따라 부드럽게 스트레칭하며 탄력 있는 인상을 돕는 60분 관리"},"price":"120000","priceCurrency":"KRW"},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"윤곽관리","description":"얼굴 라인을 따라 부드럽게 스트레칭하는 60분 관리"},"price":"120000","priceCurrency":"KRW"},
           {"@type":"Offer","itemOffered":{"@type":"Service","name":"입체윤곽관리","description":"윤곽관리를 경험한 뒤 라인을 더 세밀하게 정돈하는 60분 관리"},"price":"150000","priceCurrency":"KRW"},
           {"@type":"Offer","itemOffered":{"@type":"Service","name":"더마리젠 리턴 솔루션","description":"피부 결 정돈에 초점을 둔 50분 스페셜 관리"},"price":"250000","priceCurrency":"KRW"},
-          {"@type":"Offer","itemOffered":{"@type":"Service","name":"블레미쉬 컨트롤","description":"예민해진 피부 컨디션을 진정시키는 40분 관리"},"price":"70000","priceCurrency":"KRW"}
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"블레미쉬 컨트롤","description":"피부 컨디션을 정돈하는 40분 관리"},"price":"70000","priceCurrency":"KRW"}
         ]
       }
     },
@@ -848,16 +873,16 @@
       "@type":"FAQPage",
       "@id":"#faq",
       "mainEntity":[
-        {"@type":"Question","name":"주소와 주차는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"광주광역시 광산구 임방울대로826번길 19-20, 보이저첨단 304호입니다. 엘리베이터 바로 왼쪽에 입구가 있습니다. 주차는 건물 왼편의 테슬라 표시를 따라 지상 4층부터 가능하며 160대 규모, 최대 5시간 무료입니다."}},
-        {"@type":"Question","name":"영업시간은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"평일은 10:00부터 21:00까지, 주말과 공휴일은 10:00부터 18:00까지입니다. 예약 상황에 따라 마감이 앞당겨질 수 있어 방문 전 전화(062-575-1117) 확인을 권합니다."}},
+        {"@type":"Question","name":"주소와 주차는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"광주광역시 광산구 임방울대로826번길 19-20, 3층 304호(쌍암동, 보이저첨단)입니다. 엘리베이터 바로 왼쪽에 입구가 있습니다. 주차는 건물 왼편의 테슬라 표시를 따라 지상 4층부터 가능하며 3시간 무료(차량번호 등록)입니다. 주차 운영은 바뀔 수 있어 방문 전 전화(062-575-1117)로 확인하시길 권합니다."}},
+        {"@type":"Question","name":"영업시간은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"평일은 10:00부터 21:00까지, 주말은 10:00부터 18:00까지입니다. 공휴일 영업시간은 방문 전 전화(062-575-1117)로 확인하시길 권합니다. 예약 상황에 따라 마감이 앞당겨질 수 있습니다."}},
         {"@type":"Question","name":"예약은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"네이버예약(https://booking.naver.com/booking/13/bizes/604342)에서 원하는 날짜와 시간을 바로 선택할 수 있습니다. 전화 062-575-1117, 카카오톡 채널, 또는 이 페이지의 상담 신청으로도 예약할 수 있습니다."}},
-        {"@type":"Question","name":"첫 방문 때 어떤 순서로 진행되나요?","acceptedAnswer":{"@type":"Answer","text":"상담으로 현재 피부 컨디션과 얼굴 라인, 일정을 확인한 뒤 필요한 관리와 소요 시간을 정합니다. 관리 후에는 다음 방문 간격과 홈케어 루틴을 함께 안내드립니다. 첫 방문은 1:1 피부·윤곽 진단을 무료로 진행합니다."}},
+        {"@type":"Question","name":"첫 방문 때 어떤 순서로 진행되나요?","acceptedAnswer":{"@type":"Answer","text":"상담으로 현재 피부 컨디션과 얼굴 라인, 일정을 확인한 뒤 필요한 관리와 소요 시간을 정합니다. 관리 후에는 다음 방문 간격과 홈케어 루틴을 함께 안내드립니다."}},
         {"@type":"Question","name":"윤곽관리와 입체윤곽관리는 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"윤곽관리는 얼굴 라인을 따라 부드럽게 스트레칭하는 60분 시그니처 관리입니다. 입체윤곽관리는 윤곽관리를 충분히 경험하신 뒤 얼굴을 더 세밀하게 나누어 라인을 정돈하는 다음 단계입니다. 처음이시라면 윤곽관리부터 시작하시는 편이 무리 없습니다."}},
         {"@type":"Question","name":"웨딩 관리는 언제부터 시작하면 좋나요?","acceptedAnswer":{"@type":"Answer","text":"촬영과 예식 날짜에서 거꾸로 계산해 계획합니다. 상체 라인은 시너지 페이스·바디 관리로 목선, 어깨, 등, 팔 라인을 함께 다루며 60~70분이 걸립니다. 두 날짜를 알려 주시면 횟수와 간격을 함께 정해 드립니다."}},
         {"@type":"Question","name":"산후 관리도 가능한가요?","acceptedAnswer":{"@type":"Answer","text":"가능합니다. 다만 시작 시점은 출산 후 회복 상태에 따라 차이가 커서, 상담으로 몸 상태를 확인한 뒤 진행 가능한 관리와 피해야 할 관리를 구분해 안내드립니다. 아이와 함께 오시는 경우 예약 시 미리 말씀해 주세요."}},
         {"@type":"Question","name":"남성도 관리받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"가능합니다. 얼굴 라인과 피부 컨디션 상담 후 관리 순서를 조정해 진행합니다."}},
-        {"@type":"Question","name":"가격과 결제 방법은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"가격은 프로그램별로 1회 70,000원부터 300,000원까지이며, 6회·10회·20회 다회권도 있습니다. 표시 금액은 정가 기준이고, 12월 한정 혜택과 첫 방문 체험 혜택은 상담 시 별도로 안내드립니다. 결제는 현금, 신용카드, 제로페이로 가능하며 부가세와 할인 조건은 상담 시 안내드립니다."}},
-        {"@type":"Question","name":"12월 럭키박스 프로모션 조건은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 1일부터 31일까지, 모든 프로그램 다회권 10회 등록 시 럭키박스 1개가 함께 제공됩니다. 20회는 2개, 30회는 3개이며 1인 최대 5개까지입니다. 럭키박스 5종 중 1종을 랜덤으로 드리고 모든 럭키박스에 모이스처 페어리 앰플이 포함됩니다. 프로그램별 등록 횟수는 합산되며, 더마리젠 5회 단독 등록은 증정 대상에서 제외됩니다."}}
+        {"@type":"Question","name":"가격과 결제 방법은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"가격은 프로그램별로 1회 70,000원부터 300,000원까지이며, 6회·10회·20회 다회권도 있습니다. 표시 금액은 정가 기준이고, 12월 한정 혜택과 첫 방문 관련 안내는 상담 시 별도로 안내드립니다. 결제는 현금, 신용카드, 제로페이로 가능하며 부가세와 할인 조건은 상담 시 안내드립니다."}},
+        {"@type":"Question","name":"12월 럭키박스 프로모션 조건은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 1일부터 31일까지 진행하는 다회권 프로모션입니다. 대상 프로그램과 증정 구성, 조건은 상담에서 안내드립니다."}}
       ]
     }
   ]
@@ -872,6 +897,7 @@
       <b>ESTHETIA</b><span>첨단1호점</span>
     </a>
     <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="#quiz">고민 체크</a>
       <a href="#brand">브랜드</a>
       <a href="#programs">프로그램</a>
       <a href="#event">12월 럭키박스</a>
@@ -906,23 +932,23 @@
         <h1>얼굴의 선을<br>정돈하는 시간</h1>
         <p class="lede">광주 첨단의 1:1 맞춤 에스테틱. 그날의 컨디션에 맞춰 필요한 관리의 순서를 정합니다.</p>
         <div class="hero-book">
-          <p class="hero-book-lead"><span class="dot"></span>첫 방문 1:1 피부 진단 무료<span class="hero-book-sep">·</span>네이버 리뷰 1,332 · 평점 4.79</p>
+          <p class="hero-book-lead"><span class="dot"></span>1:1 피부·윤곽 진단 상담<span class="hero-book-sep">·</span>네이버 리뷰 1,332 · 평점 4.79 <small style="font-weight:400;color:var(--ink-faint)">(2026-12-16 확인)</small></p>
           <a class="btn btn-primary btn-book" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" data-cta="hero-booking">
             <span class="btn-book-txt">
-              <small>첫 방문 1:1 피부 진단 · 네이버예약</small>
+              <small>1:1 피부·윤곽 진단 상담 · 네이버예약</small>
               <b>네이버예약 바로가기</b>
             </span>
             <span class="btn-book-arrow" aria-hidden="true">→</span>
           </a>
           <div class="hero-cta hero-cta-sub">
-            <a class="btn btn-ghost" href="#funnel" data-source="hero">무료 상담 신청</a>
-            <a class="btn btn-ghost" href="#event">12월 럭키박스 보기</a>
+            <a class="btn btn-ghost" href="#quiz" data-source="hero">1분 고민 체크</a>
+            <a class="btn btn-ghost" href="#inquiry" data-source="hero">상담 신청</a>
           </div>
         </div>
         <ul class="hero-quick" aria-label="위치와 영업시간 한눈에">
-          <li><b>위치</b><span>광주 첨단 보이저첨단 304호 <small>(엘리베이터 바로 왼쪽)</small></span></li>
-          <li><b>영업시간</b><span>평일 10:00–21:00 <small>주말·공휴일 10:00–18:00</small></span></li>
-          <li><b>주차</b><span>건물 주차 최대 5시간 무료</span></li>
+          <li><b>위치</b><span>광주 광산구 임방울대로826번길 19-20, 3층 304호(쌍암동, 보이저첨단) <small>(엘리베이터 바로 왼쪽)</small></span></li>
+          <li><b>영업시간</b><span>평일 10:00–21:00 · 주말 10:00–18:00 <small>(공휴일은 방문 전 확인)</small></span></li>
+          <li><b>주차</b><span>건물 주차 지상 4층부터 3시간 무료 <small>(차량번호 등록)</small></span></li>
         </ul>
       </div>
       <figure class="hero-media">
@@ -935,94 +961,155 @@
   <section class="trust" aria-label="지점 지표">
     <div class="wrap" style="padding:0">
       <div class="trust-in">
-        <div class="trust-cell"><b>1,332</b><span>네이버 플레이스 리뷰</span></div>
+        <div class="trust-cell"><b>1,332</b><span>네이버 플레이스 리뷰 <small>(2026-12-16 확인)</small></span></div>
         <div class="trust-cell"><b>4.79</b><span>네이버 플레이스 평점</span></div>
-        <div class="trust-cell"><b>45</b><span>전국 에스테티아 지점</span></div>
-        <div class="trust-cell"><b>5h</b><span>건물 주차 무료</span></div>
+        <div class="trust-cell"><b>1:1</b><span>원장 직접 관리</span></div>
+        <div class="trust-cell"><b>3h</b><span>건물 주차 무료 <small>(차량번호 등록)</small></span></div>
       </div>
     </div>
   </section>
 
-  <!-- 2지선다 상담 퍼널 -->
-  <section class="sec funnel-sec" id="funnel" aria-labelledby="funnelTitle">
+  <!-- 1분 고민 체크 (고민 부위·시기·시간대를 받아 상담 신청서로 연결) -->
+  <section class="sec funnel-sec" id="quiz" aria-labelledby="quizTitle">
     <div class="wrap">
-      <h2 class="sec-h" id="funnelTitle">어떤 케어가 필요하신가요?</h2>
-      <p class="sec-lede">방향만 눌러 주세요. 나머지는 상담에서 함께 정합니다.</p>
+      <p class="eyebrow">1-Minute Check</p>
+      <h2 class="sec-h" id="quizTitle">1분 고민 체크</h2>
+      <p class="sec-lede">몇 가지만 눌러 주시면 신경 쓰이는 부위와 시기에 맞는 케어 방향을 정리해 드립니다. 결과는 상담 신청서에 그대로 채워집니다.</p>
 
-      <div class="funnel" id="funnelBox">
-        <div class="funnel-step" data-step="1">
-          <h3 class="step-q">무엇을 도와드릴까요?</h3>
-          <div class="step-opts">
-            <button type="button" class="opt" data-next="manage" data-label="관리 상담">
-              <b>관리 상담</b><small>얼굴·바디 1:1 맞춤 케어</small>
-            </button>
-            <button type="button" class="opt" data-next="open" data-label="오픈(창업) 문의">
-              <b>오픈(창업) 문의</b><small>가맹·테크닉 교육 상담</small>
-            </button>
-          </div>
+      <div class="funnel" id="quizBox">
+        <div class="quiz-progress" id="quizProgress">
+          <div class="bar" aria-hidden="true"><i id="quizFill"></i></div>
+          <span class="pct" id="quizPct" aria-live="polite">1/4</span>
         </div>
 
-        <div class="funnel-step" data-step="manage" hidden>
+        <div class="quiz-step funnel-step" data-step="part" data-progress="1">
           <h3 class="step-q">어느 쪽이 더 신경 쓰이세요?</h3>
+          <p class="step-hint">가장 가까운 쪽 하나만 골라 주세요.</p>
           <div class="step-opts">
-            <button type="button" class="opt" data-next="face" data-label="얼굴 관리">
-              <b>얼굴 관리</b><small>라인·피부 컨디션</small>
+            <button type="button" class="opt" data-next="face1" data-part="얼굴">
+              <b>얼굴 라인·피부</b><small>비대칭 · 턱선 · 피부결</small>
             </button>
-            <button type="button" class="opt" data-next="body" data-label="바디 관리">
-              <b>바디 관리</b><small>전신·부분 라인</small>
+            <button type="button" class="opt" data-next="body1" data-part="바디">
+              <b>바디 라인</b><small>목·어깨 · 바스트 · 힙</small>
+            </button>
+            <button type="button" class="opt" data-next="open1" data-part="오픈·교육 문의" style="grid-column:1 / -1">
+              <b>오픈·교육 문의</b><small>가맹 · 샵 운영 · 테크닉 교육</small>
             </button>
           </div>
-          <button type="button" class="funnel-back" data-back="1">← 이전</button>
         </div>
 
-        <div class="funnel-step" data-step="face" hidden>
-          <h3 class="step-q">얼굴은 어느 쪽을 보고 싶으세요?</h3>
+        <div class="quiz-step funnel-step" data-step="face1" data-progress="2" hidden>
+          <h3 class="step-q">얼굴에서 가장 신경 쓰이는 곳은요?</h3>
           <div class="step-opts">
-            <button type="button" class="opt" data-done="윤곽 관리|윤곽관리">
-              <b>윤곽 관리</b><small>얼굴 라인·탄력</small>
+            <button type="button" class="opt" data-next="when" data-concern="얼굴 전체 윤곽·좌우 차이" data-program="윤곽관리">
+              <b>얼굴 전체 윤곽·좌우 차이</b><small>라인 · 대칭</small>
             </button>
-            <button type="button" class="opt" data-done="피부 관리|수분·피부결 케어">
-              <b>피부 관리</b><small>수분·결·톤</small>
+            <button type="button" class="opt" data-next="when" data-concern="볼·턱선 입체감" data-program="입체윤곽관리">
+              <b>볼·턱선 입체감</b><small>옆선 · 턱선 라인</small>
+            </button>
+            <button type="button" class="opt" data-next="when" data-concern="피부결·수분·톤" data-program="수분·피부결 케어">
+              <b>피부결·수분·톤</b><small>건조 · 들뜸 · 칙칙함</small>
+            </button>
+            <button type="button" class="opt" data-next="when" data-concern="결혼·촬영 일정 준비" data-program="웨딩 관리">
+              <b>결혼·촬영 일정 준비</b><small>피부결 · 상체 라인</small>
             </button>
           </div>
-          <button type="button" class="funnel-back" data-back="manage">← 이전</button>
+          <button type="button" class="funnel-back" data-back="part">← 이전</button>
         </div>
 
-        <div class="funnel-step" data-step="body" hidden>
-          <h3 class="step-q">바디는 어느 범위를 원하세요?</h3>
+        <div class="quiz-step funnel-step" data-step="body1" data-progress="2" hidden>
+          <h3 class="step-q">바디는 어느 부위를 챙기고 싶으세요?</h3>
           <div class="step-opts">
-            <button type="button" class="opt" data-done="전신 관리|시너지 페이스·바디">
-              <b>전신 관리</b><small>목선·어깨·등·팔</small>
+            <button type="button" class="opt" data-next="when" data-concern="상체 라인(목선·어깨·등·팔)" data-program="시너지 페이스·바디">
+              <b>목선·어깨·등·팔</b><small>상체 라인</small>
             </button>
-            <button type="button" class="opt" data-done="부분 관리|바스트 리모델링">
-              <b>부분 관리</b><small>바스트·힙 등 한 부위</small>
+            <button type="button" class="opt" data-next="when" data-concern="바스트 라인" data-program="바스트 리모델링">
+              <b>바스트 라인</b><small>바스트 리모델링</small>
+            </button>
+            <button type="button" class="opt" data-next="when" data-concern="힙·하체 라인" data-program="하트힙 관리">
+              <b>힙·하체 라인</b><small>하트힙 관리</small>
+            </button>
+            <button type="button" class="opt" data-next="when" data-concern="전신 이완·순환" data-program="듀얼 릴렉싱">
+              <b>전신 이완·순환</b><small>상체 후면 · 하체 후면</small>
             </button>
           </div>
-          <button type="button" class="funnel-back" data-back="manage">← 이전</button>
+          <button type="button" class="funnel-back" data-back="part">← 이전</button>
         </div>
 
-        <div class="funnel-step" data-step="open" hidden>
+        <div class="quiz-step funnel-step" data-step="open1" data-progress="2" hidden>
           <h3 class="step-q">어떤 문의이신가요?</h3>
           <div class="step-opts">
-            <button type="button" class="opt" data-done="에스테틱 창업·가맹 상담|에스테틱 창업·가맹 상담">
-              <b>창업·가맹 상담</b><small>오픈 준비·상권·투자</small>
+            <button type="button" class="opt" data-next="when" data-concern="에스테틱 창업·가맹 상담" data-program="에스테틱 창업·가맹 상담">
+              <b>창업·가맹 상담</b><small>오픈 준비 · 상권</small>
             </button>
-            <button type="button" class="opt" data-done="샵 운영·테크닉 교육|샵 운영·테크닉 교육 문의">
-              <b>샵 운영·테크닉 교육</b><small>기존 샵 운영자·교육</small>
+            <button type="button" class="opt" data-next="when" data-concern="샵 운영·테크닉 교육" data-program="샵 운영·테크닉 교육 문의">
+              <b>샵 운영·테크닉 교육</b><small>기존 샵 운영자 · 교육</small>
             </button>
           </div>
-          <button type="button" class="funnel-back" data-back="1">← 이전</button>
+          <button type="button" class="funnel-back" data-back="part">← 이전</button>
         </div>
 
-        <div class="funnel-done" id="funnelDone" hidden>
-          <p class="done-path" id="funnelDonePath"></p>
-          <p class="done-note">선택하신 내용을 폼에 채워 두었습니다. 네이버예약으로 바로 예약하거나 상담 신청서를 남겨 주세요.</p>
-          <div class="done-acts">
-            <a class="btn btn-point btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약 바로가기 →</a>
-            <a class="btn btn-ghost btn-block" href="#inquiry" id="funnelToForm">상담 신청서 남기기</a>
-            <a class="btn btn-ghost btn-block" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener">카카오톡으로 문의</a>
-            <button type="button" class="funnel-back" id="funnelAgain">← 다시 고르기</button>
+        <div class="quiz-step funnel-step" data-step="when" data-progress="3" hidden>
+          <h3 class="step-q">언제까지 챙기고 싶으세요?</h3>
+          <div class="step-opts">
+            <button type="button" class="opt" data-next="time" data-when="1주 이내">
+              <b>1주 이내</b><small>바로 시작</small>
+            </button>
+            <button type="button" class="opt" data-next="time" data-when="2~4주 이내">
+              <b>2~4주 이내</b><small>한 달 안에</small>
+            </button>
+            <button type="button" class="opt" data-next="time" data-when="1~2개월">
+              <b>1~2개월</b><small>여유 있게 준비</small>
+            </button>
+            <button type="button" class="opt" data-next="time" data-when="미정">
+              <b>정해지지 않았어요</b><small>상담에서 함께 정하기</small>
+            </button>
           </div>
+          <button type="button" class="funnel-back" data-back="__prev2__">← 이전</button>
+        </div>
+
+        <div class="quiz-step funnel-step" data-step="time" data-progress="4" hidden>
+          <h3 class="step-q">편하게 오실 수 있는 시간대는요?</h3>
+          <div class="step-opts">
+            <button type="button" class="opt" data-finish data-time="오전(10:00~12:00)">
+              <b>오전</b><small>10:00~12:00</small>
+            </button>
+            <button type="button" class="opt" data-finish data-time="오후(12:00~17:00)">
+              <b>오후</b><small>12:00~17:00</small>
+            </button>
+            <button type="button" class="opt" data-finish data-time="저녁(17:00~21:00)">
+              <b>저녁</b><small>17:00~21:00</small>
+            </button>
+            <button type="button" class="opt" data-finish data-time="주말·공휴일">
+              <b>주말·공휴일</b><small>10:00~18:00</small>
+            </button>
+            <button type="button" class="opt" data-finish data-time="무관(전화 상담)" style="grid-column:1 / -1">
+              <b>상관없어요</b><small>전화로 편하게 상담</small>
+            </button>
+          </div>
+          <button type="button" class="funnel-back" data-back="when">← 이전</button>
+        </div>
+
+        <div class="quiz-result funnel-done" id="quizDone" hidden>
+          <p class="done-eyebrow">My Care Guide</p>
+          <span class="res-badge" id="resBadge">TYPE A</span>
+          <h3 class="res-title" id="resTitle">윤곽 밸런스 케어</h3>
+          <p class="res-lead" id="resLead"></p>
+          <ul class="res-sum" id="resSum"></ul>
+          <div class="res-rec">
+            <p class="en">Recommended Program</p>
+            <p class="rec-name"><b id="resProgram">윤곽관리</b><span id="resPrice">1회 120,000원</span></p>
+            <p id="resWhy"></p>
+          </div>
+          <p class="res-fine">표시 금액은 정가 기준이며, 다회권·프로모션 조건과 소요 시간은 상담에서 안내드립니다. 관리 결과에는 개인차가 있을 수 있습니다.</p>
+          <div class="done-acts">
+            <button type="button" class="btn btn-primary btn-block" id="quizToForm">상담 신청서에 이 결과 채우기</button>
+            <a class="btn btn-ghost btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약으로 바로 예약</a>
+            <a class="btn btn-ghost btn-block" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+            <button type="button" class="btn btn-ghost btn-block" id="quizCopy">내 체크 결과 복사하기</button>
+            <button type="button" class="funnel-back" id="quizAgain">← 다시 고르기</button>
+          </div>
+          <p class="quiz-copy-ok" id="quizCopyOk" role="status" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -1062,9 +1149,9 @@
           <p class="role">Director</p>
           <h3>김은성 원장</h3>
           <p class="who">에스테티아 첨단1호점 · 1:1 맞춤 책임 관리</p>
-          <blockquote>“얼굴은 그날의 컨디션이 그대로 드러납니다. 같은 관리도 손의 순서를 매번 다르게 잡고, 상담에서 오늘의 상태를 먼저 듣습니다.”</blockquote>
+          <p class="who" style="margin-bottom:0">미용사 면허 제2014-000060호 · 상담부터 관리·예약 안내까지 원장이 직접 맡습니다.</p>
           <div class="hero-cta" style="margin-top:12px">
-            <a class="btn btn-ghost btn-sm" href="#inquiry" data-source="director" data-program="무료 1:1 피부·윤곽 진단">원장 상담 신청</a>
+            <a class="btn btn-ghost btn-sm" href="#inquiry" data-source="director" data-program="1:1 피부·윤곽 진단 상담">원장 상담 신청</a>
           </div>
         </div>
       </div>
@@ -1261,13 +1348,6 @@
             <span><em>가격</em><b>상담 시 안내</b></span>
           </div>
         </div>
-        <div class="row" data-line="branch">
-          <div class="nm">무료 1:1 피부·윤곽 진단 <span class="sub">첫 방문 상담</span></div>
-          <button class="go" data-program="무료 1:1 피부·윤곽 진단" data-source="menu-diagnosis">상담 →</button>
-          <div class="tiers">
-            <span><em>가격</em><b>무료</b></span>
-          </div>
-        </div>
       </div>
       <p class="menu-note">
         표시 금액은 정가 기준이며, 12월 한정 혜택과 첫 방문 체험 혜택은 상담 시 별도로 안내드립니다.
@@ -1295,45 +1375,31 @@
           <p class="event-period">12월 한정 혜택 &nbsp;·&nbsp; 12.01 — 12.31</p>
           <div class="ev-list">
             <div class="ev-row">
-              <div><div class="n">윤곽관리</div><div class="s">10회 등록</div></div>
-              <div class="p"><s>1,080,000원</s>950,000원</div>
+              <div><div class="n">윤곽관리</div><div class="s">10회 등록 · 정가 1,080,000원</div></div>
+              <div class="p">950,000원</div>
             </div>
             <div class="ev-row">
-              <div><div class="n">윤곽관리</div><div class="s">20회 등록</div></div>
-              <div class="p"><s>1,920,000원</s>1,840,000원</div>
+              <div><div class="n">입체윤곽관리</div><div class="s">10회 등록 · 정가 1,350,000원</div></div>
+              <div class="p">1,100,000원</div>
             </div>
             <div class="ev-row">
-              <div><div class="n">입체윤곽관리</div><div class="s">10회 등록</div></div>
-              <div class="p"><s>1,350,000원</s>1,100,000원</div>
-            </div>
-            <div class="ev-row">
-              <div><div class="n">입체윤곽관리</div><div class="s">20회 등록</div></div>
-              <div class="p"><s>2,400,000원</s>2,000,000원</div>
-            </div>
-            <div class="ev-row">
-              <div><div class="n">더마리젠 리턴 솔루션</div><div class="s">5회 등록 + 관리 1회 추가</div></div>
-              <div class="p"><s>1,200,000원</s>600,000원</div>
-            </div>
-            <div class="ev-row">
-              <div><div class="n">더마리젠 리턴 솔루션</div><div class="s">10회 등록</div></div>
-              <div class="p"><s>1,800,000원</s>1,080,000원</div>
+              <div><div class="n">더마리젠 리턴 솔루션</div><div class="s">10회 등록 · 정가 1,800,000원</div></div>
+              <div class="p">1,080,000원</div>
             </div>
           </div>
           <p class="ev-gift">
-            <b>럭키박스 증정</b> · 10회 1개 / 20회 2개 / 30회 3개, 1인 최대 5개<br>
-            모든 럭키박스에 <b>모이스처 페어리 앰플</b>이 포함됩니다. 럭키박스 5종 중 1종을 랜덤으로 드립니다.
+            <b>12월 럭키박스</b> · 다회권 등록 고객님께 럭키박스가 함께 제공됩니다. 증정 구성과 대상 조건은 상담에서 안내드립니다.
           </p>
           <p class="ev-fine">
-            ※ 프로모션 이미지의 ‘럭키박스 포함 최대 정상가’는 10회 정가에 럭키박스 구성 가치(최대 96만원 상당)를 더한 금액입니다.<br>
-            ※ 프로그램별 등록 횟수는 합산됩니다. 더마리젠 5회 단독 등록은 증정 대상에서 제외됩니다.
-            프로모션 내용과 기간은 지점 사정에 따라 변경·조기 종료될 수 있습니다.
+            ※ 위 금액은 12월 프로모션 기간(12.01~12.31) 공식 안내 기준의 10회 등록 금액입니다. 그 밖의 다회권 금액·조건과 증정 구성은 상담에서 안내드립니다.
+            프로모션 내용과 기간은 지점 사정에 따라 변경될 수 있습니다.
           </p>
           <div class="hero-cta" style="margin-top:24px">
             <a class="btn btn-primary" href="#inquiry" data-source="event" data-program="12월 럭키박스 프로모션">럭키박스 상담 신청</a>
             <a class="btn btn-ghost" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약 바로가기</a>
             <a class="btn btn-ghost" href="tel:062-575-1117">전화로 문의</a>
           </div>
-          <p class="cta-note">준비 수량 소진 시 조기 종료됩니다.</p>
+          <p class="cta-note">프로모션 금액과 조건은 상담에서 최종 확인해 드립니다.</p>
         </div>
       </div>
     </div>
@@ -1400,29 +1466,15 @@
     <div class="wrap">
       <p class="eyebrow">Reviews</p>
       <h2 class="sec-h">광주 첨단에 쌓인 1,332개의 기록</h2>
-      <p class="sec-lede">방문 후기에서 자주 나온 이야기를 짧게 옮겼습니다.</p>
+      <p class="sec-lede">네이버 플레이스에 등록된 방문자 리뷰와 평점을 그대로 확인하실 수 있습니다.</p>
       <div class="rev-score">
         <b>4.79</b>
         <div class="stars" aria-hidden="true">★★★★★</div>
-        <span>네이버 플레이스 · 리뷰 1,332건</span>
-      </div>
-      <div class="quotes">
-        <div class="quote">
-          <p>“자극 없이 부드럽게, 관리 후에도 촉촉했어요.”</p>
-          <p class="by">방문 후기 · 윤곽관리</p>
-        </div>
-        <div class="quote">
-          <p>“어깨와 승모근까지 풀어 주니 고개가 한결 가벼웠어요.”</p>
-          <p class="by">방문 후기 · 시너지 페이스·바디</p>
-        </div>
-        <div class="quote">
-          <p>“기기보다 손으로 하는 정교한 케어를 원해서 왔어요.”</p>
-          <p class="by">예비 신부 · 웨딩 관리</p>
-        </div>
+        <span>네이버 플레이스 · 리뷰 1,332건 (2026-12-16 확인 기준)</span>
       </div>
       <div class="rev-cta">
-        <a class="btn btn-ghost btn-block rev-more" href="https://m.place.naver.com/place/1227188005/review/visitor" target="_blank" rel="noopener">네이버 방문자 리뷰 1,332건 전체 보기 →</a>
-        <p class="rev-more-note">후기는 네이버 플레이스에 등록된 방문자 리뷰로 바로 이동합니다.</p>
+        <a class="btn btn-primary btn-block" href="https://m.place.naver.com/place/1227188005/review/visitor" target="_blank" rel="noopener">네이버 방문자 리뷰 원문 직접 보기 →</a>
+        <p class="rev-more-note">후기 내용은 옮겨 적지 않고, 네이버 플레이스에 등록된 방문자 리뷰 원문으로 바로 연결합니다. 리뷰 수와 평점은 2026년 12월 16일 확인 기준이며 이후 달라질 수 있습니다.</p>
       </div>
     </div>
   </section>
@@ -1436,11 +1488,11 @@
       <div class="faq">
         <details open>
           <summary>주소와 주차는 어떻게 되나요?</summary>
-          <div class="a">광주광역시 광산구 임방울대로826번길 19-20, 보이저첨단 304호입니다. 엘리베이터 바로 왼쪽에 입구가 있습니다. 주차는 건물 왼편의 테슬라 표시를 따라 지상 4층부터 가능하며 160대 규모, 최대 5시간 무료입니다.</div>
+          <div class="a">광주광역시 광산구 임방울대로826번길 19-20, 3층 304호(쌍암동, 보이저첨단)입니다. 엘리베이터 바로 왼쪽에 입구가 있습니다. 주차는 건물 왼편의 테슬라 표시를 따라 지상 4층부터 가능하며, 3시간 무료(차량번호 등록)입니다. 주차 운영은 바뀔 수 있어 방문 전 전화(062-575-1117)로 확인하시길 권합니다.</div>
         </details>
         <details>
           <summary>영업시간은 어떻게 되나요?</summary>
-          <div class="a">평일은 10:00부터 21:00까지, 주말과 공휴일은 10:00부터 18:00까지입니다. 예약 상황에 따라 마감이 앞당겨질 수 있어 방문 전 전화(062-575-1117) 확인을 권합니다.</div>
+          <div class="a">평일은 10:00부터 21:00까지, 주말은 10:00부터 18:00까지입니다. 공휴일 영업시간은 방문 전 전화(062-575-1117)로 확인하시길 권합니다. 예약 상황에 따라 마감이 앞당겨질 수 있습니다.</div>
         </details>
         <details>
           <summary>예약은 어떻게 하나요?</summary>
@@ -1448,7 +1500,7 @@
         </details>
         <details>
           <summary>첫 방문 때 어떤 순서로 진행되나요?</summary>
-          <div class="a">상담으로 현재 피부 컨디션과 얼굴 라인, 일정을 확인한 뒤 필요한 관리와 소요 시간을 정합니다. 관리 후에는 다음 방문 간격과 홈케어 루틴을 함께 안내드립니다. 첫 방문은 1:1 피부·윤곽 진단을 무료로 진행합니다.</div>
+          <div class="a">상담으로 현재 피부 컨디션과 얼굴 라인, 일정을 확인한 뒤 필요한 관리와 소요 시간을 정합니다. 관리 후에는 다음 방문 간격과 홈케어 루틴을 함께 안내드립니다.</div>
         </details>
         <details>
           <summary>윤곽관리와 입체윤곽관리는 무엇이 다른가요?</summary>
@@ -1468,11 +1520,11 @@
         </details>
         <details>
           <summary>가격과 결제 방법은 어떻게 되나요?</summary>
-          <div class="a">1회 70,000원부터 250,000원까지이며, 10회·20회 다회권도 있습니다. 현금·신용카드·제로페이로 결제하실 수 있고, 표시 금액은 2026년 12월 기준입니다.</div>
+          <div class="a">가격은 프로그램별로 1회 70,000원부터 300,000원까지이며, 6회·10회·20회 다회권도 있습니다. 표시 금액은 정가 기준이고, 12월 한정 혜택과 첫 방문 관련 안내는 상담 시 별도로 안내드립니다. 결제는 현금, 신용카드, 제로페이로 가능하며 부가세와 할인 조건은 상담 시 안내드립니다.</div>
         </details>
         <details>
           <summary>12월 럭키박스 프로모션 조건은 어떻게 되나요?</summary>
-          <div class="a">2026년 12월 1일부터 31일까지, 모든 프로그램 다회권 10회 등록 시 럭키박스 1개가 함께 제공됩니다. 20회는 2개, 30회는 3개이며 1인 최대 5개까지입니다. 럭키박스 5종 중 1종을 랜덤으로 드리고 모든 럭키박스에 모이스처 페어리 앰플이 포함됩니다. 프로그램별 등록 횟수는 합산되며, 더마리젠 5회 단독 등록은 증정 대상에서 제외됩니다.</div>
+          <div class="a">2026년 12월 1일부터 31일까지 진행하는 다회권 프로모션입니다. 대상 프로그램과 증정 구성, 조건은 상담에서 안내드립니다.</div>
         </details>
       </div>
     </div>
@@ -1487,7 +1539,10 @@
       <details class="fold" id="colFold">
         <summary>컬럼 전체 보기 <em>첫 방문·프로그램·홈케어 노트</em></summary>
         <div class="fold-body">
-          <div class="col-grid" id="colGrid" aria-live="polite"></div>
+          <div class="col-grid" id="colGrid" aria-live="polite">
+            <article class="col"><div class="meta"><span class="tag">피부결 · 홈케어</span><span>2026.12.21</span></div><h3>겨울철 화장 들뜸과 자외선, 아침 선크림 루틴이 오후 피부결을 바꿉니다</h3><p class="sum">흐리거나 추운 날에도 자외선 차단이 필요한 이유와, 들뜨는 각질을 밀어내기보다 수분·보습 균형으로 정돈하는 1:1 케어 기준을 정리했습니다.</p><details><summary>글 읽기</summary><div class="body"><p>겨울철 샵을 찾아주시는 고객님들이 가장 자주 말씀하시는 고민 중 하나가 ‘아침엔 괜찮았는데 오후만 되면 화장이 들뜬다’는 점입니다. 기온이 떨어지고 대기가 건조해지면 피부 표면의 각질이 들뜨기 쉬워, 평소 쓰던 제품도 겉도는 느낌이 들곤 합니다.</p><p>이럴 때 세안을 여러 번 하거나 스크럽으로 각질을 강하게 밀어내면 오히려 피부 바탕이 더 예민해질 수 있습니다. 필요한 것은 강한 자극이 아니라 부드러운 정돈과 충분한 수분·보습 밸런스입니다.</p><p>여기에 겨울철에도 빼놓지 말아야 할 기본이 바로 자외선 차단제입니다. 해가 약해 보여도 생활 자외선은 사계절 내내 피부 컨디션에 영향을 주기 때문에, 아침 스킨케어 마지막 단계에 선크림을 얇고 고르게 발라주는 습관이 오후 피부결을 지키는 데 큰 힘이 됩니다.</p><p>광주 피부관리 · 첨단지구 피부관리 에스테티아 첨단1호점에서는 들뜸과 당김이 겹친 날에 무리한 각질 제거 대신 수분·피부결 케어나 더마리젠 애프터 케어로 바탕을 편안하게 채우는 순서를 권해 드립니다.</p><p>1인 원장이 당일 피부 결을 직접 확인하고 1:1로 강도와 보습 단계를 조절하기 때문에, 계절 변화에 흔들리지 않는 안정적인 피부 컨디션을 이어가실 수 있습니다.</p></div></details></article>
+            <article class="col"><div class="meta"><span class="tag">계절 케어</span><span>2026.12.18</span></div><h3>겨울철 찬바람과 실내 난방, 피부 장벽과 얼굴 라인을 함께 돌보는 방법</h3><p class="sum">건조한 겨울, 각질과 당김이 올라올 때 피부 컨디션과 페이스 라인을 무리 없이 정돈하는 1:1 케어 순서를 정리했습니다.</p><details><summary>글 읽기</summary><div class="body"><p>12월처럼 찬바람이 불고 실내 난방이 길어지는 계절에는 피부 표면의 수분이 빠르게 마르면서 결이 거칠어지기 쉽습니다. 여기에 추위로 어깨와 턱 주변이 자연스럽게 긴장되면, 얼굴 선까지 무거워 보이는 날이 늘어납니다.</p><p>첨단지구 피부관리 에스테티아 첨단1호점에서는 겨울철 첫 상담 때 ‘오늘 당기는 정도’와 ‘피곤함이 쌓인 부위’를 먼저 여쭤봅니다. 같은 날 오시더라도 수분이 급한 날과 순환·이완이 먼저인 날의 관리 순서가 다르기 때문입니다.</p><p>피부 결이 예민하고 건조함이 먼저 올라왔다면 더마리젠 리턴 솔루션이나 수분·피부결 케어로 바탕을 편안하게 다독이는 편이 좋습니다. 반대로 추위로 목과 턱선이 뻣뻣하고 부기가 쉽게 빠지지 않는 날에는 윤곽관리로 부드럽게 긴장을 풀어 주면 관리 후 인상이 한결 가벼워집니다.</p><p>관리 후 집에서의 루틴은 복잡하지 않아도 됩니다. 세안 직후 물기가 마르기 전에 진정 토너와 보습 크림으로 막을 씌워 주시고, 외출 전에는 자외선 차단제를 빠뜨리지 않는 것만으로도 겨울철 컨디션 유지에 큰 도움이 됩니다.</p><p>1인 원장이 처음부터 끝까지 직접 1:1로 살피기 때문에, 매번 같은 코스 대신 그날의 계절감과 피부 컨디션에 맞춘 편안한 케어를 이어가실 수 있습니다.</p></div></details></article>
+          </div>
           <p class="col-empty" id="colEmpty" hidden>글을 불러오는 중입니다.</p>
         </div>
       </details>
@@ -1499,16 +1554,16 @@
     <div class="wrap">
       <p class="eyebrow">Visit</p>
       <h2 class="sec-h">오시는 길</h2>
-      <p class="sec-lede">보이저첨단 304호, 엘리베이터 바로 왼쪽. 주차는 지상 4층부터 최대 5시간 무료입니다.</p>
+      <p class="sec-lede">광주 광산구 임방울대로826번길 19-20, 3층 304호(쌍암동, 보이저첨단). 엘리베이터 바로 왼쪽. 주차는 지상 4층부터 3시간 무료(차량번호 등록)입니다.</p>
       <div class="visit-grid">
         <div class="map-frame">
           <iframe src="https://maps.google.com/maps?q=35.2167611,126.85005&amp;z=16&amp;hl=ko&amp;output=embed" title="에스테티아 첨단1호점 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:300px;border:0"></iframe>
         </div>
         <ul class="info-list">
-          <li><b>주소</b><span class="v">광주광역시 광산구 임방울대로826번길 19-20<br>보이저첨단 304호 (엘리베이터 바로 왼쪽)<small>지상 4층부터 주차 · 160대 · 최대 5시간 무료</small></span></li>
+          <li><b>주소</b><span class="v">광주광역시 광산구 임방울대로826번길 19-20, 3층 304호<br>(쌍암동, 보이저첨단) · 엘리베이터 바로 왼쪽<small>지상 4층부터 주차 · 3시간 무료(차량번호 등록) · 방문 전 확인 권장</small></span></li>
           <li><b>전화</b><span class="v"><a href="tel:062-575-1117">062-575-1117</a></span></li>
           <li><b>예약</b><span class="v"><a href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" style="color:var(--point); font-weight:600; text-decoration:underline; text-underline-offset:3px">네이버예약 바로가기 ↗</a><small>전화 062-575-1117 · 카카오톡 채널 상담</small></span></li>
-          <li><b>영업시간</b><span class="v">평일 10:00 – 21:00<small>주말·공휴일 10:00 – 18:00</small></span></li>
+          <li><b>영업시간</b><span class="v">평일 10:00 – 21:00<small>주말 10:00 – 18:00 · 공휴일은 방문 전 확인</small></span></li>
           <li><b>대중교통</b><span class="v">우편집중국 정류장 도보 5분<small>첨단롯데마트 도보 7분</small></span></li>
         </ul>
       </div>
@@ -1534,7 +1589,7 @@
         <div class="form-msg" id="formMsg" role="alert"></div>
 
         <div class="funnel-chip" id="funnelChip" hidden>
-          <span>선택한 상담 경로</span><b id="funnelPathText"></b>
+          <span>내 고민 체크 결과</span><b id="funnelPathText"></b>
           <button type="button" id="funnelChipReset">다시 고르기</button>
         </div>
 
@@ -1550,12 +1605,12 @@
         </div>
 
         <div class="field">
-          <label for="f-date">방문 희망일 <span class="opt-mark">선택</span></label>
-          <input type="date" id="f-date" name="want_date" min="2026-12-16">
+          <label for="f-concern">고민 부위·고민 내용 <span class="opt-mark">선택</span></label>
+          <textarea id="f-concern" name="concern" maxlength="500" placeholder="예) 턱선·볼이 붓고 처져 보여요. 목선·어깨 라인도 함께 보고 싶어요."></textarea>
         </div>
 
-        <details class="form-more">
-          <summary>희망 관리·시간대·메모 남기기</summary>
+        <details class="form-more" id="formMore">
+          <summary>희망 관리·방문 희망일·시간대·유입 경로 남기기 (선택)</summary>
           <div class="form-more-body">
             <div class="field">
               <label for="f-program">희망 관리</label>
@@ -1580,27 +1635,44 @@
                 <option>산후 관리</option>
                 <option>수분·피부결 케어</option>
                 <option>12월 럭키박스 프로모션</option>
-                <option>무료 1:1 피부·윤곽 진단</option>
-                <option>첫 방문 특별 혜택 상담</option>
+                <option>1:1 피부·윤곽 진단 상담</option>
                 <option>에스테틱 창업·가맹 상담</option>
                 <option>샵 운영·테크닉 교육 문의</option>
                 <option>기타(상담 후 결정)</option>
               </select>
             </div>
-            <div class="field">
-              <label for="f-time">희망 시간대</label>
-              <select id="f-time" name="want_time">
-                <option value="">선택 안 함</option>
-                <option>오전(10:00~12:00)</option>
-                <option>오후(12:00~17:00)</option>
-                <option>저녁(17:00~21:00)</option>
-                <option>주말·공휴일</option>
-                <option>무관(전화 상담)</option>
-              </select>
+            <div class="two">
+              <div class="field">
+                <label for="f-date">방문 희망일</label>
+                <input type="date" id="f-date" name="want_date" min="2026-12-16">
+              </div>
+              <div class="field">
+                <label for="f-time">희망 시간대</label>
+                <select id="f-time" name="want_time">
+                  <option value="">선택 안 함</option>
+                  <option>오전(10:00~12:00)</option>
+                  <option>오후(12:00~17:00)</option>
+                  <option>저녁(17:00~21:00)</option>
+                  <option>주말·공휴일</option>
+                  <option>무관(전화 상담)</option>
+                </select>
+              </div>
             </div>
             <div class="field">
-              <label for="f-memo">고민 메모</label>
-              <textarea id="f-memo" name="memo" maxlength="500" placeholder="예) 예식이 2월이라 상체 라인을 함께 보고 싶어요."></textarea>
+              <label for="f-referral">어디서 알게 되셨나요?</label>
+              <select id="f-referral" name="referral">
+                <option value="">선택 안 함</option>
+                <option>ChatGPT</option>
+                <option>제미나이</option>
+                <option>네이버 검색·AI</option>
+                <option>인스타그램</option>
+                <option>스레드</option>
+                <option>유튜브·쇼츠</option>
+                <option>네이버 블로그</option>
+                <option>지인 소개</option>
+                <option>지나가다·간판</option>
+                <option>기타</option>
+              </select>
             </div>
           </div>
         </details>
@@ -1615,7 +1687,7 @@
             <input type="checkbox" id="c-private" name="consent_private" required>
             <label class="txt" for="c-private">
               <b>[필수] 개인정보 수집·이용 동의</b>
-              <small>성함·연락처·희망 프로그램·방문 희망일·희망 시간대·고민 메모를 상담과 예약 안내 목적으로 수집하며, 목적 달성 후 1년 이내 파기합니다. 동의를 거부하실 수 있으나 이 경우 상담 신청이 어렵습니다.</small>
+              <small>성함·연락처·고민 부위·고민 내용·희망 관리·방문 희망일·희망 시간대·유입 경로를 상담과 예약 안내 목적으로 수집하며, 목적 달성 후 1년 이내 파기합니다. 접수된 내용은 지점의 구글 설문지(Google Forms)에 저장됩니다. 동의를 거부하실 수 있으나 이 경우 상담 접수가 어렵습니다.</small>
             </label>
             <button type="button" class="link-view" data-doc="doc-private">전문 보기</button>
           </div>
@@ -1630,16 +1702,17 @@
         </div>
 
         <button type="submit" class="btn btn-primary btn-block" id="submitBtn" style="margin-top:24px">상담 신청 보내기</button>
-        <p class="form-note">이 홈페이지는 입력한 내용을 저장하지 않습니다. 아래에서 카카오톡·전화·네이버 예약으로 이어서 보내 주세요. 급하시면 062-575-1117.</p>
+        <p class="form-note">입력하신 내용은 지점의 상담 접수용 구글 설문지로 전송됩니다. 영업시간 내에 원장이 직접 확인하고 연락드립니다. 급하시면 062-575-1117.</p>
       </form>
 
       <div class="ok-box" id="okBox" role="status">
-        <p class="eyebrow" style="margin-bottom:6px">One more step</p>
-        <h3 style="font-size:22px">거의 다 되었습니다</h3>
-        <p>적어 주신 내용을 아래에 정리했습니다. 네이버예약에서 바로 예약하시거나 카카오톡 채널·전화로 보내 주시면 예약이 마무리됩니다.</p>
+        <p class="eyebrow" style="margin-bottom:6px">Consultation</p>
+        <h3 id="okTitle" style="font-size:22px">상담 신청이 접수되었습니다</h3>
+        <p id="okMsg">적어 주신 내용이 지점 상담 접수함으로 전송되었습니다. 영업시간 내에 원장이 직접 확인하고 연락드립니다.</p>
         <pre class="ok-summary" id="okSummary"></pre>
         <div class="ok-acts">
           <a class="btn btn-primary" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약 바로가기</a>
+          <a class="btn btn-ghost" id="okSms" href="sms:01096629104">문자로도 보내기</a>
           <a class="btn btn-ghost" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener">카카오톡 채널로 보내기</a>
           <a class="btn btn-ghost" href="tel:062-575-1117">전화 062-575-1117</a>
         </div>
@@ -1657,7 +1730,7 @@
     <div class="foot-top">
       <div>
         <div class="foot-logo">ESTHETIA</div>
-        <p style="margin-top:8px">에스테티아 첨단1호점 · 광주광역시 광산구 임방울대로826번길 19-20, 보이저첨단 304호</p>
+        <p style="margin-top:8px">에스테티아 첨단1호점 · 광주광역시 광산구 임방울대로826번길 19-20, 3층 304호(쌍암동, 보이저첨단)</p>
         <p>대표원장 김은성 · 전화 <a href="tel:062-575-1117">062-575-1117</a> / <a href="tel:010-9662-9104">010-9662-9104</a></p>
         <ul class="biz-info" aria-label="사업자 정보">
           <li>상호 에스테티아첨단1호점</li>
@@ -1668,6 +1741,7 @@
         </ul>
       </div>
       <div class="foot-links">
+        <a href="#quiz">1분 고민 체크</a>
         <a href="#brand">브랜드</a>
         <a href="#programs">프로그램</a>
         <a href="#event">12월 럭키박스</a>
@@ -1679,80 +1753,39 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 ESTHETIA CHEOMDAN. All rights reserved.</span>
-      <span>평일 10:00–21:00 · 주말·공휴일 10:00–18:00</span>
+      <span>평일 10:00–21:00 · 주말 10:00–18:00 (공휴일은 방문 전 확인)</span>
       <span>히어로 사진은 분위기 연출용입니다.</span>
     </div>
   </div>
 </footer>
 
-<!-- 우측 하단 플로팅 빠른 문의 -->
+<!-- 하단 고정 바: 전화 · 카카오 · 상담 신청 · 네이버예약 -->
 <div class="sticky-bar">
   <a class="icon-btn" href="tel:062-575-1117" aria-label="전화 걸기"><b>☎</b>전화</a>
   <a class="icon-btn" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener" aria-label="카카오톡 채널"><b>💬</b>카카오</a>
+  <a class="btn btn-ghost" href="#inquiry" data-source="sticky" aria-label="상담 신청서로 이동">상담 신청</a>
   <a class="btn btn-primary" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" aria-label="네이버예약 바로가기">네이버예약</a>
 </div>
 
-<!-- 1차 팝업: 첫 방문 혜택 + 12월 럭키박스 -->
-<div class="modal" id="m-welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
-  <div class="modal-box">
-    <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
-    <div class="pop-media"><img src="images/promo-luckybox.jpg" width="900" height="1200" alt="2026 럭키박스 — 12월 1일부터 31일까지"></div>
-    <div class="pop-body">
-      <p class="eyebrow">December · 첫 방문 혜택</p>
-      <h3 id="welcomeTitle">12월, 첫 방문이라면</h3>
-      <p>
-        첫 방문 <b>1:1 피부·윤곽 진단 무료</b>. 다회권 없이 1회로 가볍게 시작하셔도 됩니다.
-      </p>
-      <p style="margin-top:10px">12월 한정, 다회권 10회 등록 시 <b>럭키박스 1개</b>(20회 2개).</p>
-      <div class="pop-actions">
-        <a class="btn btn-point btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" id="welcomeBook">네이버예약으로 바로 예약하기 →</a>
-        <button class="btn btn-ghost btn-block" type="button" id="welcomeCta">1회 상담·체험 상담 신청</button>
-        <button class="btn btn-ghost btn-block" type="button" id="welcomeLucky">12월 러키박스 다회권 특가 보기</button>
-      </div>
-      <p class="pop-fine">첫 방문 1:1 진단은 1회에 한해 무료입니다. 럭키박스 증정과 체험 혜택은 예약 일정에 따라 안내드립니다.</p>
-      <label class="pop-keep"><input type="checkbox" id="welcomeKeep"> 오늘 하루 보지 않기</label>
-    </div>
-  </div>
-</div>
-
-<!-- 2차 팝업: 나가기 전 첫 상담 혜택 -->
+<!-- PC 이탈 감지 팝업 (데스크톱에서 세션 1회) -->
 <div class="modal" id="m-exit" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
   <div class="modal-box">
     <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
     <div class="pop-body" style="padding-top:26px">
-      <p class="eyebrow">나가시기 전 잠깐!</p>
-      <h3 id="exitTitle">첫 관리 상담만 받아도<br>특별 혜택</h3>
-      <p style="margin-top:10px">1:1 피부·윤곽 진단과 첫 방문 전용 혜택을 지금 바로 확인해 보세요.</p>
+      <p class="eyebrow">잠깐, 확인하고 가세요</p>
+      <h3 id="exitTitle">상담이나 예약이<br>필요하시면</h3>
+      <p style="margin-top:10px">네이버예약으로 바로 시간을 고르시거나, 상담 신청서를 남겨 주시면 영업시간 내에 원장이 직접 연락드립니다.</p>
       <ul class="pop-perk">
-        <li><b>첫 방문 1:1 진단</b> — 그날의 피부·윤곽 상태를 보고 필요한 관리의 순서를 정리해 드립니다.</li>
-        <li><b>첫 방문 전용 혜택</b><span>상담에서 바로 안내드립니다. 다회권 없이 1회로 시작하셔도 됩니다.</span></li>
-        <li><b>12월 럭키박스</b><span>다회권 10회 등록 시 1개 · 20회 등록 시 2개 (12월 1일~31일)</span></li>
+        <li><b>전화 상담</b><span>062-575-1117</span></li>
+        <li><b>영업시간</b><span>평일 10:00–21:00 · 주말 10:00–18:00 (공휴일은 방문 전 확인)</span></li>
+        <li><b>위치</b><span>광주 광산구 임방울대로826번길 19-20, 3층 304호(쌍암동, 보이저첨단)</span></li>
       </ul>
       <div class="pop-actions">
         <a class="btn btn-point btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" id="exitBook">네이버예약으로 바로 예약하기 →</a>
-        <button class="btn btn-ghost btn-block" type="button" id="exitCta">특별 혜택 받고 상담 신청하기</button>
-        <a class="btn btn-ghost btn-block" href="tel:062-575-1117">전화로 바로 상담 (062-575-1117)</a>
+        <button class="btn btn-ghost btn-block" type="button" id="exitCta">상담 신청서 남기기</button>
         <button class="btn btn-ghost btn-block" type="button" data-close>다음에 볼게요</button>
       </div>
-      <p class="pop-fine">혜택은 첫 방문 1회에 한하며, 예약 일정과 잔여 수량에 따라 안내드립니다. 1:1 진단은 무료로 진행됩니다.</p>
-    </div>
-  </div>
-</div>
-
-<!-- 3초 무조작 넛지: 상담 유도 (세션 1회) -->
-<div class="modal" id="m-nudge" role="dialog" aria-modal="true" aria-labelledby="nudgeTitle">
-  <div class="modal-box nudge-box">
-    <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
-    <div class="pop-body">
-      <p class="eyebrow">1:1 맞춤 상담</p>
-      <h3 id="nudgeTitle">어떤 관리가 맞을지 고민되시나요?</h3>
-      <p>피부 상태와 일정만 알려 주시면, 필요한 관리의 순서를 정해 드립니다. 첫 상담은 무료입니다.</p>
-      <div class="pop-actions">
-        <a class="btn btn-point btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" id="nudgeBook">네이버예약에서 시간 고르기 →</a>
-        <button class="btn btn-ghost btn-block" type="button" id="nudgeCta">상담 신청 남기기</button>
-        <button class="btn btn-ghost btn-block" type="button" data-close>천천히 둘러볼게요</button>
-      </div>
-      <label class="pop-keep"><input type="checkbox" id="nudgeKeep"> 다시 보지 않기</label>
+      <p class="pop-fine">이 안내는 PC에서 한 번만 표시됩니다.</p>
     </div>
   </div>
 </div>
@@ -1765,7 +1798,7 @@
       <h3 id="docPTitle">개인정보 수집·이용 동의 (필수)</h3>
       <p style="margin-top:8px">에스테티아 첨단1호점(이하 “지점”)은 상담 신청을 위해 아래와 같이 개인정보를 수집·이용합니다.</p>
       <table>
-        <tr><th>수집 항목</th><td>성함, 연락처, 희망 프로그램, 방문 희망일, 희망 시간대, 고민 메모(선택 입력)</td></tr>
+        <tr><th>수집 항목</th><td>성함, 연락처, 고민 부위·고민 내용, 희망 프로그램, 방문 희망일, 희망 시간대, 유입 경로(선택 입력)</td></tr>
         <tr><th>수집·이용 목적</th><td>상담 연결, 예약 일정 확인 및 안내, 방문 전 준비 안내</td></tr>
         <tr><th>보유 및 이용 기간</th><td>상담 접수일로부터 1년, 또는 목적 달성 시 즉시 파기(둘 중 먼저 도래하는 시점)</td></tr>
         <tr><th>동의 거부 권리</th><td>동의를 거부하실 수 있습니다. 다만 필수 항목에 동의하지 않으시면 상담 신청이 어렵습니다.</td></tr>
@@ -1773,7 +1806,7 @@
       <h4>파기 방법</h4>
       <p>보유 기간이 끝나면 전자적 파일은 복구할 수 없는 방법으로 삭제합니다.</p>
       <h4>안내 사항</h4>
-      <p>상담 내용은 지점의 상담 담당자만 확인합니다. 수집한 정보는 위 목적 외로 이용하지 않으며, 별도 동의 없이 제3자에게 제공하지 않습니다(선택 동의 항목은 별도).</p>
+      <p>접수된 내용은 지점(에스테티아 첨단1호점)의 구글 설문지(Google Forms)에 저장되며, 지점의 상담 담당자만 확인합니다. 수집한 정보는 위 목적 외로 이용하지 않으며, 별도 동의 없이 제3자에게 제공하지 않습니다(선택 동의 항목은 별도).</p>
       <p style="margin-top:10px">문의: 062-575-1117</p>
     </div>
   </div>
@@ -1805,11 +1838,8 @@
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var KEY_WELCOME = "es_welcome_off_until";
   var KEY_EXIT_SEEN = "es_exit_seen";
-  var PAGE_READY_AT = Date.now();
-  var welcomeShown = false; // 1차 팝업을 이번 방문에 띄웠는지
-  var exitShown = false;    // 2차(이탈) 팝업을 이번 방문에 띄웠는지 — 팝업 중복 방지
+  var exitShown = false;    // PC 이탈 팝업을 이번 방문(세션)에 띄웠는지
 
   /* ── 메타 픽셀 전환 이벤트 ───────────────────────────── */
   // 상담 폼 제출은 Lead, 전화·카카오톡·네이버예약·네이버 플레이스 이동은 Contact로 기록합니다.
@@ -1850,7 +1880,7 @@
     var op = e.target.closest("[data-open]");
     if (op) { openModal(op.getAttribute("data-open")); return; }
     var doc = e.target.closest("[data-doc]");
-    if (doc) { openModal(doc.getAttribute("data-doc").replace("doc-", "m-")); return; }
+    if (doc) { openModal("m-" + doc.getAttribute("data-doc")); return; }
     if (e.target.classList.contains("modal")) closeModal(e.target);
   });
   document.addEventListener("keydown", function (e) {
@@ -1883,126 +1913,36 @@
     if (a) { $("#inqForm") && ($("#inqForm").dataset.source = a.dataset.source); }
   });
 
-  /* ── 1차 팝업 (럭키박스) — 접속 5초 뒤 ── */
-  function welcomeAllowed() {
-    try {
-      var off = parseInt(localStorage.getItem(KEY_WELCOME) || "0", 10);
-      return !(off && off > Date.now());
-    } catch (err) { return true; }
+  /* ── PC 이탈 감지 팝업 (데스크톱에서 세션 1회, 모바일 자동 팝업 없음) ── */
+  function isDesktopPointer() {
+    try { return window.matchMedia("(hover: hover) and (pointer: fine)").matches; } catch (e) { return false; }
   }
-  var welcomeTries = 0;
-  function fireWelcome() {
-    if (welcomeShown || exitShown) return;
-    if (!welcomeAllowed()) return;
-    // 다른 팝업(이탈·안내)이 열려 있으면 비켜서 기다렸다가 띄운다
-    if (document.querySelector(".modal.open")) {
-      if (++welcomeTries > 40) return;
-      setTimeout(fireWelcome, 1200);
-      return;
-    }
-    welcomeShown = true;
-    openModal("m-welcome");
-  }
-  setTimeout(fireWelcome, 5000);
-
-  function rememberWelcomeKeep() {
-    if ($("#welcomeKeep") && $("#welcomeKeep").checked) {
-      try { localStorage.setItem(KEY_WELCOME, String(Date.now() + 86400000)); } catch (e) {}
-    }
-  }
-  var welcomeBook = $("#welcomeBook");
-  if (welcomeBook) welcomeBook.addEventListener("click", function () {
-    rememberWelcomeKeep();
-    closeModal($("#m-welcome"));
-  });
-  $("#welcomeCta").addEventListener("click", function () {
-    rememberWelcomeKeep();
-    closeModal($("#m-welcome"));
-    goInquiry("무료 1:1 피부·윤곽 진단", "welcome-popup");
-  });
-  var welcomeLucky = $("#welcomeLucky");
-  if (welcomeLucky) {
-    welcomeLucky.addEventListener("click", function () {
-      if ($("#welcomeKeep").checked) {
-        try { localStorage.setItem(KEY_WELCOME, String(Date.now() + 86400000)); } catch (e) {}
-      }
-      closeModal($("#m-welcome"));
-      var ev = $("#event");
-      if (ev) ev.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }
-  $$("[data-close]", $("#m-welcome")).forEach(function (b) {
-    b.addEventListener("click", function () {
-      if ($("#welcomeKeep").checked) {
-        try { localStorage.setItem(KEY_WELCOME, String(Date.now() + 86400000)); } catch (e) {}
-      }
-    });
-  });
-
-  /* ── 2차 팝업 (나가기 전 첫 상담 혜택) ── */
   function exitSeen() {
     try { return sessionStorage.getItem(KEY_EXIT_SEEN) === "1"; } catch (e) { return false; }
   }
   function markExitSeen() {
     try { sessionStorage.setItem(KEY_EXIT_SEEN, "1"); } catch (e) {}
   }
-  function exitAllowed() {
-    if (exitShown || exitSeen()) return false;
-    if (Date.now() - PAGE_READY_AT < 2200) return false;          // 접속 직후 오작동 방지
-    if (document.querySelector(".modal.open")) return false;       // 1차 팝업·3초 넛지와 겹치지 않게
-    return true;
-  }
   function showExit() {
-    if (!exitAllowed()) return;
+    if (exitShown || exitSeen()) return;
+    if (!isDesktopPointer()) return;
+    if (document.querySelector(".modal.open")) return;
     exitShown = true;
     markExitSeen();
-    nudgeStop();
-    nudgeShown = true;   // 이탈 팝업을 본 뒤 넛지가 따라붙지 않게
     openModal("m-exit");
   }
-  $("#exitCta").addEventListener("click", function () {
+  document.documentElement.addEventListener("mouseleave", function (e) {
+    if (typeof e.clientY === "number" && e.clientY <= 0) showExit();
+  });
+  var exitCta = $("#exitCta");
+  if (exitCta) exitCta.addEventListener("click", function () {
     closeModal($("#m-exit"));
-    goInquiry("첫 방문 특별 혜택 상담", "exit-popup");
+    goInquiry("1:1 피부·윤곽 진단 상담", "exit-popup");
   });
   var exitBook = $("#exitBook");
   if (exitBook) exitBook.addEventListener("click", function () {
     closeModal($("#m-exit"));
   });
-
-  // PC: 마우스가 페이지 밖(창 상단 포함)으로 나갈 때
-  document.documentElement.addEventListener("mouseleave", function (e) {
-    if (typeof e.clientY !== "number" || e.clientY <= 0) showExit();
-  });
-  document.addEventListener("mouseout", function (e) {
-    if (e.relatedTarget || e.toElement) return;
-    if (typeof e.clientY === "number" && e.clientY > 4) return; // 지도 iframe 등으로 들어갈 때는 무시
-    showExit();
-  });
-  // 모바일: 위로 빠르게 넘길 때
-  var lastY = window.scrollY, lastT = Date.now();
-  window.addEventListener("scroll", function () {
-    var y = window.scrollY, t = Date.now();
-    if (y > 600 && lastY - y > 380 && t - lastT < 500) showExit();
-    if (Math.abs(y - lastY) > 12) { lastY = y; lastT = t; }
-  }, { passive: true });
-  // 모바일: 다른 앱·화면에 다녀온 뒤 돌아왔을 때 (2초 이상 비웠다가 복귀)
-  var hiddenAt = 0;
-  document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden") { hiddenAt = Date.now(); return; }
-    var gone = hiddenAt ? Date.now() - hiddenAt : 0;
-    hiddenAt = 0;
-    if (gone > 2000) showExit();
-  });
-  // 뒤로가기
-  try {
-    history.pushState({ es: 1 }, "");
-    window.addEventListener("popstate", function () {
-      if (!exitSeen()) {
-        showExit();
-        history.pushState({ es: 1 }, "");
-      }
-    });
-  } catch (e) {}
 
   /* ── 영상(GIF) 대체 ─────────────────── */
   (function () {
@@ -2028,24 +1968,79 @@
     });
   });
 
-  /* ── 상담 신청 ───────────────────────── */
+  /* ── 상담 신청: 지점 구글 설문지로 실제 접수 ─────────── */
+  var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfB5ACwB_gnP0J5HAHSASHB4oKDi-cwPH63XFlmB09AZvak5g/formResponse";
+  var FORM_ENTRY = {
+    name: "entry.1627503500",
+    phone: "entry.355283868",
+    concern: "entry.2144163473",
+    program: "entry.1090395640",
+    want_date: "entry.102143195",
+    want_time: "entry.1146093955",
+    funnel_path: "entry.1315541659",
+    referral: "entry.1061709042",
+    consent_private: "entry.144382131",
+    consent_third: "entry.1372224304",
+    traffic: "entry.611562955"
+  };
   var form = $("#inqForm");
+  var submitting = false;
+
   function showMsg(text, isErr) {
     var box = $("#formMsg");
+    if (!box) return;
     box.textContent = text;
     box.className = "form-msg" + (isErr ? " err" : "");
     box.style.display = "block";
   }
-  form.addEventListener("submit", function (e) {
+  function trafficInfo() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var bits = [];
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"].forEach(function (k) {
+        if (q.get(k)) bits.push(k + "=" + q.get(k));
+      });
+      if (document.referrer) bits.push("referrer=" + document.referrer);
+      bits.push("page=" + location.pathname + location.search);
+      return bits.join(" | ").slice(0, 500);
+    } catch (e) { return ""; }
+  }
+  function showOk(payload, sent) {
+    var lines = [];
+    lines.push("성함: " + payload.name);
+    lines.push("연락처: " + payload.phone);
+    if (payload.concern) lines.push("고민 부위·고민 내용: " + payload.concern);
+    if (payload.want_date) lines.push("방문 희망일: " + payload.want_date);
+    if (payload.program) lines.push("희망 관리: " + payload.program);
+    if (payload.want_time) lines.push("희망 시간대: " + payload.want_time);
+    if (payload.funnel_path) lines.push("상담 경로: " + payload.funnel_path);
+    if (payload.referral) lines.push("알게 된 경로: " + payload.referral);
+    var summary = lines.join("\n");
+    $("#okSummary").textContent = summary;
+    $("#okTitle").textContent = sent ? "상담 신청이 접수되었습니다" : "전송을 확인하지 못했습니다";
+    $("#okMsg").textContent = sent
+      ? "적어 주신 내용이 지점 상담 접수함으로 전송되었습니다. 영업시간 내에 원장이 직접 확인하고 연락드립니다."
+      : "아래 버튼으로 문자·카카오톡·전화·네이버예약 중 편한 방법으로 이어서 보내 주시면 확실합니다.";
+    var sms = $("#okSms");
+    if (sms) sms.href = "sms:01096629104?body=" + encodeURIComponent("[에스테티아 첨단1호점 상담 신청]\n" + summary);
+    $("#formMsg").style.display = "none";
+    form.style.display = "none";
+    $("#okBox").style.display = "block";
+    $("#okBox").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (submitting) return;
     var payload = {
       name: $("#f-name").value.trim(),
       phone: $("#f-phone").value.trim(),
+      concern: $("#f-concern").value.trim(),
       program: $("#f-program").value,
-      want_time: $("#f-time").value,
       want_date: $("#f-date") ? $("#f-date").value : "",
+      want_time: $("#f-time").value,
+      referral: $("#f-referral") ? $("#f-referral").value : "",
       funnel_path: form.getAttribute("data-funnel") || "",
-      memo: $("#f-memo").value.trim(),
+      quiz_type: form.getAttribute("data-quiz-type") || "",
       consent_private: $("#c-private").checked,
       consent_third: $("#c-third").checked,
       website: $("#f-website").value,
@@ -2054,34 +2049,54 @@
     if (payload.name.length < 2) return showMsg("성함을 2자 이상 입력해 주세요.", true);
     var digits = payload.phone.replace(/[^0-9]/g, "");
     if (digits.length < 9 || digits.length > 11) return showMsg("연락처를 정확히 입력해 주세요. 예) 010-1234-5678", true);
-    if (!payload.program) payload.program = "무료 1:1 피부·윤곽 진단";
     if (!payload.consent_private) return showMsg("개인정보 수집·이용 동의(필수)가 필요합니다.", true);
+    if (!payload.program) payload.program = "상담 후 결정";
+    if (payload.website) { showOk(payload, true); return; }
 
-    // 공개 홈페이지는 서버가 없어 입력 내용을 저장하지 않습니다.
-    // 적어 주신 내용을 요약해 보여 주고, 카카오톡·전화·네이버 예약으로 바로 이어지게 합니다.
-    var lines = [];
-    lines.push("성함: " + payload.name);
-    lines.push("연락처: " + payload.phone);
-    if (payload.want_date) lines.push("방문 희망일: " + payload.want_date);
-    if (payload.program) lines.push("희망 관리: " + payload.program);
-    if (payload.want_time) lines.push("희망 시간대: " + payload.want_time);
-    if (payload.funnel_path) lines.push("상담 경로: " + payload.funnel_path);
-    if (payload.memo) lines.push("메모: " + payload.memo);
-    $("#okSummary").textContent = lines.join("\n");
+    var body = new URLSearchParams();
+    body.set(FORM_ENTRY.name, payload.name);
+    body.set(FORM_ENTRY.phone, payload.phone);
+    if (payload.concern) body.set(FORM_ENTRY.concern, payload.concern);
+    body.set(FORM_ENTRY.program, payload.program);
+    if (payload.want_date) body.set(FORM_ENTRY.want_date, payload.want_date);
+    if (payload.want_time) body.set(FORM_ENTRY.want_time, payload.want_time);
+    if (payload.funnel_path) body.set(FORM_ENTRY.funnel_path, payload.funnel_path);
+    if (payload.referral) body.set(FORM_ENTRY.referral, payload.referral);
+    body.set(FORM_ENTRY.consent_private, "동의합니다");
+    body.set(FORM_ENTRY.consent_third, payload.consent_third ? "동의합니다" : "동의하지 않습니다");
+    body.set(FORM_ENTRY.traffic, trafficInfo());
+
+    submitting = true;
+    var btn = $("#submitBtn");
+    btn.disabled = true;
+    btn.textContent = "보내는 중…";
     $("#formMsg").style.display = "none";
-    form.style.display = "none";
-    $("#okBox").style.display = "block";
-    $("#okBox").scrollIntoView({ behavior: "smooth", block: "center" });
-    px("Lead", {
-      content_name: payload.program || "무료 1:1 피부·윤곽 진단",
-      content_category: "상담 신청"
-    });
+    var finished = false;
+    function done(ok) {
+      if (finished) return;
+      finished = true;
+      submitting = false;
+      btn.disabled = false;
+      btn.textContent = "상담 신청 보내기";
+      showOk(payload, ok);
+      if (ok) {
+        px("Lead", {
+          content_name: payload.program || "상담 신청",
+          content_category: "상담 신청",
+          quiz_type: payload.quiz_type || ""
+        });
+      }
+    }
+    var timer = setTimeout(function () { done(false); }, 9000);
+    fetch(FORM_ACTION, { method: "POST", mode: "no-cors", credentials: "omit", body: body })
+      .then(function () { clearTimeout(timer); done(true); })
+      .catch(function () { clearTimeout(timer); done(false); });
   });
 
   var copyBtn = $("#okCopy");
   if (copyBtn) copyBtn.addEventListener("click", function () {
     var text = $("#okSummary").textContent || "";
-    function done() {
+    function copied() {
       copyBtn.textContent = "복사되었습니다";
       setTimeout(function () { copyBtn.textContent = "상담 내용 복사"; }, 2000);
     }
@@ -2092,17 +2107,22 @@
       ta.style.top = "-1000px";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); done(); } catch (err) {}
+      try { document.execCommand("copy"); copied(); } catch (err) {}
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(fallback);
+      navigator.clipboard.writeText(text).then(copied).catch(fallback);
     } else { fallback(); }
   });
-  $("#okAgain").addEventListener("click", function () {
+  var okAgain = $("#okAgain");
+  if (okAgain) okAgain.addEventListener("click", function () {
     form.reset();
     $("#okBox").style.display = "none";
     form.style.display = "";
+    form.removeAttribute("data-funnel");
+    form.removeAttribute("data-quiz-type");
+    var chip = $("#funnelChip");
+    if (chip) chip.hidden = true;
     form.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
@@ -2158,88 +2178,204 @@
       .catch(function () {});
   });
 
-  /* ── 2지선다 상담 퍼널 ───────────────── */
-  var funnelBox = $("#funnelBox");
-  var funnelPathEl = $("#funnelPath");
-  var funnelState = [];
+  /* ── 1분 고민 체크 ───────────────────── */
+  var QUIZ_CARE = {
+    "윤곽관리": { badge: "TYPE A", title: "윤곽 밸런스 케어", price: "1회 120,000원",
+      lead: "얼굴 전체의 윤곽과 좌우 균형이 신경 쓰이는 분께 맞는 방향입니다.",
+      why: "데콜테와 핸드를 먼저 풀고 얼굴 라인을 따라 부드럽게 스트레칭하는 60분 시그니처 관리입니다." },
+    "입체윤곽관리": { badge: "TYPE A+", title: "입체 윤곽 집중 케어", price: "1회 150,000원",
+      lead: "볼과 턱선의 입체감, 옆선 라인을 집중해서 보고 싶은 분께 맞는 방향입니다.",
+      why: "윤곽관리 다음 단계로, 얼굴을 더 세밀하게 나누어 턱선·볼 라인을 정돈하는 60분 관리입니다." },
+    "수분·피부결 케어": { badge: "TYPE B", title: "수분·피부결 컨디션 케어", price: "상담 시 안내",
+      lead: "건조함과 들뜸, 칙칙함처럼 피부결 컨디션이 먼저 신경 쓰이는 분께 맞는 방향입니다.",
+      why: "수분을 채우고 팩으로 결을 정돈하는 부담 없는 관리입니다. 소요 시간과 금액은 상담에서 안내드립니다." },
+    "웨딩 관리": { badge: "TYPE C", title: "웨딩·일정 케어", price: "상담 시 안내",
+      lead: "결혼·촬영 일정을 앞두고 피부결과 상체 라인을 함께 준비하고 싶은 분께 맞는 방향입니다.",
+      why: "촬영·예식 날짜에서 거꾸로 계산해 시너지 페이스·바디(60~70분) 중심으로 횟수와 간격을 정합니다." },
+    "시너지 페이스·바디": { badge: "TYPE D", title: "상체 라인 케어", price: "상담 시 안내",
+      lead: "목선·어깨·등·팔 라인을 함께 챙기고 싶은 분께 맞는 방향입니다.",
+      why: "목선, 어깨, 등, 팔 라인을 함께 다루는 지점 프로그램으로 60~70분이 걸립니다. 가격은 상담에서 안내드립니다." },
+    "바스트 리모델링": { badge: "TYPE D", title: "바스트 라인 케어", price: "1회 230,000원",
+      lead: "바스트 라인의 탄력과 볼륨감을 챙기고 싶은 분께 맞는 방향입니다.",
+      why: "바스트 라인을 중심으로 진행하는 지점 바디 프로그램입니다." },
+    "하트힙 관리": { badge: "TYPE D", title: "힙·하체 라인 케어", price: "1회 120,000원",
+      lead: "힙과 하체 라인을 챙기고 싶은 분께 맞는 방향입니다.",
+      why: "힙·하체 라인을 중심으로 진행하는 지점 바디 프로그램입니다." },
+    "듀얼 릴렉싱": { badge: "TYPE D", title: "전신 이완·순환 케어", price: "1회 100,000원",
+      lead: "몸 전체의 긴장을 풀고 이완하고 싶은 분께 맞는 방향입니다.",
+      why: "상체 후면 또는 하체 후면을 길게 풀어 주는 바디 프로그램입니다." },
+    "에스테틱 창업·가맹 상담": { badge: "TYPE E", title: "오픈·창업 상담", price: "상담 진행",
+      lead: "에스테틱 창업·가맹에 관해 무엇이 궁금하신가요? 상담에서 차례로 안내드립니다.",
+      why: "오픈 준비와 상권, 투자 등 궁금한 점을 상담에서 확인해 드립니다." },
+    "샵 운영·테크닉 교육 문의": { badge: "TYPE E", title: "샵 운영·테크닉 교육 상담", price: "상담 진행",
+      lead: "기존 샵 운영과 테크닉 교육에 관한 문의를 상담에서 안내드립니다.",
+      why: "샵 운영 노하우와 테크닉 교육 일정을 상담에서 확인해 드립니다." }
+  };
+  var quizBox = $("#quizBox");
+  var quizDone = $("#quizDone");
+  var quizSteps = $$(".quiz-step");
+  var quizFill = $("#quizFill"), quizPct = $("#quizPct");
+  var quizStack = ["part"];
+  var quizState = { part: "", concern: "", program: "", when: "", time: "", path: [] };
+  var quizAutoConcern = "";
 
-  function funnelRenderPath() {
-    if (!funnelPathEl) return;
-    funnelPathEl.textContent = funnelState.length ? funnelState.join(" · ") : "";
-    var reset = $("#funnelReset");
-    if (reset) reset.hidden = !funnelState.length;
+  function quizSetProgress(progress) {
+    if (quizFill) quizFill.style.width = (Math.max(1, Math.min(4, Number(progress) || 1)) / 4 * 100) + "%";
+    if (quizPct) quizPct.textContent = progress + "/4";
   }
-  function funnelShow(key) {
-    $$(".funnel-step").forEach(function (s) { s.hidden = s.getAttribute("data-step") !== key; });
-    var done = $("#funnelDone");
-    if (done) done.hidden = true;
-    funnelRenderPath();
+  function quizShow(step, push) {
+    quizSteps.forEach(function (el) { el.hidden = el.getAttribute("data-step") !== step; });
+    if (quizDone) quizDone.hidden = true;
+    var active = quizSteps.filter(function (el) { return el.getAttribute("data-step") === step; })[0];
+    if (active) quizSetProgress(active.getAttribute("data-progress") || "1");
+    if (push) quizStack.push(step);
   }
-  function funnelSelect(prog) {
+  function quizLabel(el) {
+    var b = el.querySelector("b");
+    return b ? b.textContent.trim() : "";
+  }
+  function quizApplyToForm(care) {
     var sel = $("#f-program");
-    if (!sel || !prog) return;
-    var hit = Array.prototype.filter.call(sel.options, function (o) { return o.value === prog || o.textContent.trim() === prog; })[0];
-    if (hit) {
-      sel.value = hit.value;
+    if (sel) {
+      var hit = Array.prototype.filter.call(sel.options, function (o) { return o.value === quizState.program || o.textContent.trim() === quizState.program; })[0];
+      if (hit) sel.value = hit.value;
       var more = $(".form-more");
       if (more) more.open = true;
     }
-  }
-  function funnelFinish(label, prog) {
-    funnelState.push(label);
-    funnelRenderPath();
-    var path = funnelState.join(" · ");
-    funnelSelect(prog);
-    var chip = $("#funnelChip"), txt = $("#funnelPathText");
-    if (txt) txt.textContent = path;
-    if (chip) chip.hidden = false;
-    var f = $("#inqForm");
-    if (f) f.setAttribute("data-funnel", path);
-    $$(".funnel-step").forEach(function (s) { s.hidden = true; });
-    var done = $("#funnelDone");
-    if (done) {
-      $("#funnelDonePath").textContent = path;
-      done.hidden = false;
+    var t = $("#f-time");
+    if (t) {
+      var hitT = Array.prototype.filter.call(t.options, function (o) { return o.value === quizState.time || o.textContent.trim() === quizState.time; })[0];
+      if (hitT) t.value = hitT.value;
     }
-  }
-  function funnelResetAll() {
-    funnelState = [];
+    var concern = $("#f-concern");
+    if (concern) {
+      var auto = "고민 부위: " + quizState.concern + " / 희망 시기: " + quizState.when + " / 희망 시간대: " + quizState.time;
+      var cur = concern.value.trim();
+      if (!cur || cur === quizAutoConcern) concern.value = auto;
+      else if (cur.indexOf(auto) === -1) concern.value = cur + "\n" + auto;
+      quizAutoConcern = auto;
+    }
     var f = $("#inqForm");
-    if (f) f.removeAttribute("data-funnel");
+    if (f) {
+      f.setAttribute("data-funnel", quizState.path.join(" · "));
+      f.setAttribute("data-quiz-type", care.badge);
+    }
+    var chip = $("#funnelChip"), txt = $("#funnelPathText");
+    if (txt) txt.textContent = quizState.path.join(" · ");
+    if (chip) chip.hidden = false;
+  }
+  function quizFinish() {
+    if (!quizBox || !quizDone) return;
+    var care = QUIZ_CARE[quizState.program] || {
+      badge: "TYPE", title: "1:1 맞춤 상담", price: "상담 시 안내",
+      lead: "선택하신 내용을 바탕으로 상담에서 관리 방향을 함께 정합니다.",
+      why: "상담에서 현재 상태와 일정을 확인한 뒤 필요한 관리를 안내드립니다."
+    };
+    $("#resBadge").textContent = care.badge;
+    $("#resTitle").textContent = care.title;
+    $("#resLead").textContent = care.lead;
+    $("#resProgram").textContent = quizState.program || "1:1 맞춤 상담";
+    $("#resPrice").textContent = care.price;
+    $("#resWhy").textContent = care.why;
+    var sum = $("#resSum");
+    sum.innerHTML = "";
+    [["부위", quizState.part], ["고민", quizState.concern], ["시기", quizState.when], ["시간대", quizState.time]].forEach(function (row) {
+      var li = document.createElement("li");
+      var b = document.createElement("b"); b.textContent = row[0];
+      var sp = document.createElement("span"); sp.textContent = row[1];
+      li.appendChild(b); li.appendChild(sp); sum.appendChild(li);
+    });
+    quizSteps.forEach(function (el) { el.hidden = true; });
+    quizDone.hidden = false;
+    quizSetProgress(4);
+    quizApplyToForm(care);
+    var ok = $("#quizCopyOk");
+    if (ok) ok.textContent = "";
+  }
+  function quizResetAll() {
+    quizState = { part: "", concern: "", program: "", when: "", time: "", path: [] };
+    quizStack = ["part"];
+    var f = $("#inqForm");
+    if (f) { f.removeAttribute("data-funnel"); f.removeAttribute("data-quiz-type"); }
     var chip = $("#funnelChip");
     if (chip) chip.hidden = true;
-    funnelShow("1");
+    quizShow("part", false);
+    quizSetProgress(1);
   }
-  if (funnelBox) {
-    funnelBox.addEventListener("click", function (e) {
+  if (quizBox) {
+    quizBox.addEventListener("click", function (e) {
       var opt = e.target.closest(".opt");
       if (opt) {
-        var doneVal = opt.getAttribute("data-done");
-        var label = opt.getAttribute("data-label") || (opt.querySelector("b") ? opt.querySelector("b").textContent : "");
-        if (doneVal) {
-          var parts = doneVal.split("|");
-          funnelFinish(parts[0], parts[1]);
-          nudgeStop();
-        } else {
-          funnelState.push(label);
-          funnelShow(opt.getAttribute("data-next"));
+        var label = quizLabel(opt);
+        if (opt.hasAttribute("data-finish")) {
+          quizState.time = opt.getAttribute("data-time");
+          quizState.path[3] = label;
+          quizFinish();
+          return;
         }
+        if (opt.hasAttribute("data-concern")) {
+          quizState.concern = opt.getAttribute("data-concern");
+          quizState.program = opt.getAttribute("data-program");
+          quizState.path[1] = label;
+          quizShow(opt.getAttribute("data-next") || "when", true);
+          return;
+        }
+        if (opt.hasAttribute("data-when")) {
+          quizState.when = opt.getAttribute("data-when");
+          quizState.path[2] = label;
+          quizShow(opt.getAttribute("data-next") || "time", true);
+          return;
+        }
+        quizState.part = opt.getAttribute("data-part") || "";
+        quizState.path[0] = label;
+        quizShow(opt.getAttribute("data-next") || "part", true);
         return;
       }
       var back = e.target.closest("[data-back]");
       if (back) {
-        funnelState.pop();
-        funnelShow(back.getAttribute("data-back"));
+        if (quizStack.length > 1) {
+          quizStack.pop();
+          quizShow(quizStack[quizStack.length - 1], false);
+        } else {
+          quizShow("part", false);
+        }
       }
     });
-    var resetBtn = $("#funnelReset"), againBtn = $("#funnelAgain");
-    if (resetBtn) resetBtn.addEventListener("click", funnelResetAll);
-    if (againBtn) againBtn.addEventListener("click", funnelResetAll);
+    var quizAgain = $("#quizAgain");
+    if (quizAgain) quizAgain.addEventListener("click", quizResetAll);
     var chipReset = $("#funnelChipReset");
     if (chipReset) chipReset.addEventListener("click", function () {
-      funnelResetAll();
-      var fn = $("#funnel");
-      if (fn) fn.scrollIntoView({ behavior: "smooth", block: "start" });
+      quizResetAll();
+      var q = $("#quiz");
+      if (q) q.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    var quizToForm = $("#quizToForm");
+    if (quizToForm) quizToForm.addEventListener("click", function () {
+      goInquiry(quizState.program, "quiz");
+    });
+    var quizCopy = $("#quizCopy");
+    if (quizCopy) quizCopy.addEventListener("click", function () {
+      var care = QUIZ_CARE[quizState.program] || { badge: "", price: "상담 시 안내" };
+      var text = [
+        "[에스테티아 첨단1호점 1분 고민 체크 결과]",
+        "· 부위: " + quizState.part,
+        "· 고민: " + quizState.concern,
+        "· 희망 시기: " + quizState.when,
+        "· 시간대: " + quizState.time,
+        "· 추천 관리: " + (quizState.program || "1:1 맞춤 상담") + " (" + care.price + ")"
+      ].join("\n");
+      var status = $("#quizCopyOk");
+      function copied() { if (status) status.textContent = "복사되었습니다. 카카오톡 상담창에 붙여넣어 보내 주세요."; }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.top = "-1000px";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); copied(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(copied).catch(fallback);
+      } else { fallback(); }
     });
   }
 
@@ -2256,79 +2392,6 @@
         if (tab) tab.click();
       }
     });
-  });
-
-  /* ── 3초 무조작 넛지 (세션 1회) ────── */
-  var KEY_NUDGE = "es_nudge_off";
-  var nudgeShown = false, nudgeActive = false, nudgeTimer = null;
-  try {
-    var nudgeOff = parseInt(localStorage.getItem(KEY_NUDGE) || "0", 10);
-    if (nudgeOff && nudgeOff > Date.now()) nudgeShown = true;
-  } catch (e) {}
-  function nudgeStop() {
-    nudgeActive = false;
-    clearTimeout(nudgeTimer);
-  }
-  function fireNudge() {
-    if (nudgeShown) return;
-    if (exitShown) { nudgeStop(); return; }   // 2차 팝업을 봤으면 넛지는 띄우지 않는다
-    if (document.querySelector(".modal.open")) { nudgeTimer = setTimeout(fireNudge, 3000); return; }
-    var done = $("#funnelDone");
-    if (done && !done.hidden) { nudgeStop(); return; }
-    var ok = $("#okBox");
-    if (ok && ok.style.display === "block") { nudgeStop(); return; }
-    var inq = $("#inquiry");
-    if (inq) {
-      var r = inq.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.9 && r.bottom > 0) { nudgeStop(); return; }
-    }
-    nudgeShown = true;
-    nudgeStop();
-    openModal("m-nudge");
-  }
-  function nudgeReset() {
-    if (nudgeShown || !nudgeActive) return;
-    clearTimeout(nudgeTimer);
-    nudgeTimer = setTimeout(fireNudge, 3000);
-  }
-  function nudgeStart() {
-    if (nudgeShown || nudgeActive) return;
-    nudgeActive = true;
-    nudgeReset();
-  }
-  ["pointerdown", "keydown", "wheel", "touchmove", "scroll"].forEach(function (ev) {
-    window.addEventListener(ev, nudgeReset, { passive: true });
-  });
-  var funnelSec = $("#funnel");
-  if (funnelSec && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) nudgeStart(); });
-    }, { threshold: 0.25 }).observe(funnelSec);
-  }
-  var welcomeEl = $("#m-welcome");
-  if (welcomeEl && "MutationObserver" in window) {
-    new MutationObserver(function () {
-      if (!welcomeEl.classList.contains("open")) nudgeStart();
-    }).observe(welcomeEl, { attributes: true, attributeFilter: ["class"] });
-  }
-  var nudgeCta = $("#nudgeCta");
-  if (nudgeCta) nudgeCta.addEventListener("click", function () {
-    nudgeStop();
-    closeModal($("#m-nudge"));
-    goInquiry("무료 1:1 피부·윤곽 진단", "nudge");
-  });
-  var nudgeBook = $("#nudgeBook");
-  if (nudgeBook) nudgeBook.addEventListener("click", function () {
-    nudgeStop();
-    closeModal($("#m-nudge"));
-  });
-  var nudgeKeep = $("#nudgeKeep");
-  if (nudgeKeep) nudgeKeep.addEventListener("change", function () {
-    if (this.checked) {
-      nudgeShown = true;
-      nudgeStop();
-      try { localStorage.setItem(KEY_NUDGE, String(Date.now() + 86400000 * 7)); } catch (e) {}
-    }
   });
 
   /* ── 헤더 그림자 ─────────────────────── */

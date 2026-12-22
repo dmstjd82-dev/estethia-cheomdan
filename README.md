@@ -10,7 +10,7 @@ GitHub Pages 정적 호스팅에 그대로 올라가는 한 장짜리 사이트�
 
 ```
 index.html                 페이지 한 장 (스크립트는 자체 포함, 폰트만 웹폰트로 로드)
-columns.json               에디토리얼 칼럼 6편 (페이지가 이 파일을 읽어 그립니다)
+columns.json               에디토리얼 칼럼 8편 (페이지가 이 파일을 읽어 그립니다 · 최신 2편은 index.html에도 정적으로 포함)
 robots.txt                 검색·AI 크롤러 허용 + sitemap 위치
 sitemap.xml                사이트맵 (이미지 포함)
 .nojekyll                  GitHub Pages가 Jekyll로 가공하지 않도록
@@ -29,8 +29,8 @@ images/                    매장·관리 사진, 프로모션 이미지
 
 | 미니앱(원본) | 공개 정적판 |
 |---|---|
-| 상담 신청 → `POST api/inquiries` 저장 | 입력 내용을 **페이지 안에서 요약해 보여 주고**, `카카오톡 채널`·`전화 062-575-1117`·`네이버 예약/플레이스`로 바로 연결. 저장·전송은 하지 않으며, `상담 내용 복사` 버튼으로 문구를 복사해 카카오톡에 붙여 넣을 수 있습니다. |
-| 사장님 확인(PIN) 상담함 | 서버가 없어 제거했습니다. 상담 접수 확인은 미니앱 또는 카카오톡 채널에서 합니다. |
+| 상담 신청 → `POST api/inquiries` 저장 | **지점 구글 설문지(Google Forms)로 실제 전송**해 접수합니다. 설문지 ID `1xEuLuCPdKmrpSMk3RhCM5-OPG8dMs2KC93zbHnFHyp0` (소유: dmstjd82@gmail.com, 편집: https://docs.google.com/forms/d/1xEuLuCPdKmrpSMk3RhCM5-OPG8dMs2KC93zbHnFHyp0/edit). 전송이 실패하거나 응답을 확인하지 못하면 요약과 함께 `문자(010-9662-9104)`·`카카오톡 채널`·`전화 062-575-1117`·`네이버예약` 연결 버튼을 보여 줍니다. 접수 내용 확인은 `gog forms responses list 1xEuLuCPdKmrpSMk3RhCM5-OPG8dMs2KC93zbHnFHyp0` 또는 설문지 응답 탭에서 합니다. |
+| 사장님 확인(PIN) 상담함 | 서버가 없어 제거했습니다. 홈페이지 상담 접수는 위 구글 설문지 응답에서 확인합니다. |
 | 칼럼 `GET api/columns` | `columns.json` 파일을 그대로 읽습니다. 이 파일만 고쳐 커밋하면 새 글이 반영됩니다. |
 
 ## 고칠 때
