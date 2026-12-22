@@ -549,6 +549,32 @@
   .done-acts{display:grid; gap:8px; margin-top:16px}
   .funnel-done .funnel-back{justify-self:start}
 
+  /* ── 시크릿 체험 안내 (재방문·외부 링크 유입에게만) ─── */
+  .secret-banner{
+    position:fixed; left:12px; right:12px; bottom:calc(70px + env(safe-area-inset-bottom)); z-index:69;
+    display:none; align-items:center; gap:10px; padding:12px 13px; border-radius:14px;
+    background:var(--panel); color:var(--panel-ink);
+    border:1px solid color-mix(in srgb, var(--point) 28%, transparent);
+    box-shadow:0 16px 34px -18px rgba(30,51,40,.6);
+  }
+  .secret-banner.show{display:flex}
+  .secret-banner .t{font-size:12px; line-height:1.45; flex:1; min-width:0}
+  .secret-banner .t b{font-family:var(--font-display); font-size:13px; display:block; margin-bottom:1px}
+  .secret-banner .go{border:0; background:var(--forest); color:#fff; border-radius:999px; padding:9px 12px; font-size:12px; font-weight:600; flex:0 0 auto}
+  .secret-banner .x{background:transparent; border:0; color:var(--panel-soft); font-size:14px; padding:4px; flex:0 0 auto}
+  @media (min-width:960px){
+    .secret-banner{left:auto; right:24px; bottom:24px; width:350px}
+  }
+  .secret-list{display:grid; gap:0; list-style:none; margin:14px 0 0; padding:0; border-top:1px solid var(--line)}
+  .secret-list li{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 6px; border-bottom:1px solid var(--line); font-size:13.5px; cursor:pointer; border-radius:10px}
+  .secret-list li .nm{display:flex; flex-direction:column; gap:1px; min-width:0}
+  .secret-list li b{font-family:var(--font-display); font-weight:600; color:var(--ink)}
+  .secret-list li .reg{font-family:var(--font-en); font-size:11px; color:var(--ink-faint); text-decoration:line-through}
+  .secret-list li .now{font-family:var(--font-en); font-size:14px; color:var(--point); text-align:right; font-weight:600; white-space:nowrap}
+  .secret-list li.is-on{background:var(--sage); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--point) 30%, transparent)}
+  .secret-list li:focus-visible{outline:2px solid var(--point); outline-offset:2px}
+  .secret-note{font-size:11.5px; color:var(--ink-faint); margin-top:8px; line-height:1.6}
+
   /* ── 1분 고민 체크 ─────────────────────────────────── */
   .quiz-progress{display:flex; align-items:center; gap:10px; margin-bottom:16px}
   .quiz-progress .bar{flex:1; height:4px; background:var(--line); border-radius:999px; overflow:hidden}
@@ -1632,6 +1658,7 @@
                 <option>시너지 페이스·바디</option>
                 <option>스피큘루션Q</option>
                 <option>웨딩 관리</option>
+                <option>신부 관리</option>
                 <option>산후 관리</option>
                 <option>수분·피부결 케어</option>
                 <option>12월 럭키박스 프로모션</option>
@@ -1767,6 +1794,36 @@
   <a class="btn btn-primary" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" aria-label="네이버예약 바로가기">네이버예약</a>
 </div>
 
+<!-- 시크릿 체험 안내: 재방문(2회 이상) 또는 외부 링크(?utm_source=... / ?from=ig|yt|meta / ?offer=secret) 유입에게만 표시 -->
+<div class="secret-banner" id="secretBanner" hidden role="region" aria-label="시크릿 체험 안내">
+  <p class="t"><b id="secretBannerTitle">다시 찾아주셔서 감사합니다</b><span id="secretBannerText">재방문 고객님께 첫 방문 체험가 안내를 준비했어요.</span></p>
+  <button type="button" class="go" id="secretOpen">확인하기</button>
+  <button type="button" class="x" id="secretClose" aria-label="시크릿 체험 안내 닫기">✕</button>
+</div>
+
+<div class="modal" id="m-secret" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
+    <div class="pop-body" style="padding-top:26px">
+      <p class="eyebrow" id="secretBadge">Secret Offer · 재방문</p>
+      <h3 id="secretTitle">시크릿 첫 방문 체험가</h3>
+      <p style="margin-top:10px" id="secretLead">처음 오시는 분께 안내드리는 체험 안내입니다. 아래 프로그램 중 원하는 관리를 골라 상담 신청서로 이어서 남겨 주세요.</p>
+      <ul class="secret-list" id="secretList" role="listbox" aria-label="시크릿 체험가 프로그램">
+        <li data-secret-key="윤곽 관리" role="option" tabindex="0" aria-selected="true"><span class="nm"><b>윤곽 관리</b><span class="reg">정가 120,000원</span></span><span class="now">첫 방문 50% · 60,000원</span></li>
+        <li data-secret-key="입체 윤곽" role="option" tabindex="0" aria-selected="false"><span class="nm"><b>입체 윤곽</b><span class="reg">정가 150,000원</span></span><span class="now">첫 방문 50% · 75,000원</span></li>
+        <li data-secret-key="신부 관리" role="option" tabindex="0" aria-selected="false"><span class="nm"><b>신부 관리</b><span class="reg">정가 240,000원</span></span><span class="now">첫 방문 50% · 120,000원</span></li>
+      </ul>
+      <p class="secret-note" id="secretNote"></p>
+      <p class="pop-fine">첫 방문 1회 체험가(12/31까지) · 관리 결과에는 개인차가 있을 수 있습니다.<br>시술 시간·구성과 적용 조건은 상담에서 최종 안내드립니다.</p>
+      <div class="pop-actions">
+        <button class="btn btn-point btn-block" type="button" id="secretCta">'윤곽 관리' 체험으로 상담 신청하기</button>
+        <a class="btn btn-ghost btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" id="secretBook">네이버예약으로 바로 예약하기 →</a>
+        <button class="btn btn-ghost btn-block" type="button" data-close>다음에 볼게요</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- PC 이탈 감지 팝업 (데스크톱에서 세션 1회) -->
 <div class="modal" id="m-exit" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
   <div class="modal-box">
@@ -1838,6 +1895,22 @@
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ── 시크릿 체험가 설정 ──────────────────────────────────────────
+     · 재방문(2회 이상) 또는 외부 링크(?utm_source=... / ?from=ig|yt|meta / ?offer=secret)로
+       들어온 방문자에게만 배너·모달이 뜹니다. 1회차 직접 유입 화면에는 표시되지 않습니다.
+     · 가격 숫자를 바꿀 때는 아래 SECRET_OFFER_PRICES의 값만 고치면 모달에 바로 반영됩니다.
+       regular(정가) / secret(체험가) / label(할인 문구). secret이 빈 값이면 "상담 시 비밀 혜택 안내"로 표시됩니다.
+     · 2026-12-22 사용자 확정: 윤곽 관리 60,000원 · 입체 윤곽 75,000원 · 신부 관리 120,000원 (첫 방문 50%) */
+  var SECRET_OFFER_PRICES = {
+    "윤곽 관리": { regular: "120,000원", secret: "60,000원", label: "첫 방문 50%" },
+    "입체 윤곽": { regular: "150,000원", secret: "75,000원", label: "첫 방문 50%" },
+    "신부 관리": { regular: "240,000원", secret: "120,000원", label: "첫 방문 50%" }
+  };
+  var SECRET_FORM_OPTION = { "윤곽 관리": "윤곽관리", "입체 윤곽": "입체윤곽관리", "신부 관리": "신부 관리" };
+  var SECRET_FALLBACK_TEXT = "첫 방문 체험가 · 상담 시 비밀 혜택 안내";
+  var SECRET_VISIT_KEY = "es_visit_count";
+  var SECRET_BANNER_SEEN = "es_secret_dismissed";
   var KEY_EXIT_SEEN = "es_exit_seen";
   var exitShown = false;    // PC 이탈 팝업을 이번 방문(세션)에 띄웠는지
 
@@ -1887,6 +1960,166 @@
     if (e.key !== "Escape" || !openStack.length) return;
     closeModal(document.getElementById(openStack[openStack.length - 1]));
   });
+
+  /* ── 시크릿 체험 안내 (재방문 2회차 이상 · 외부 링크 유입) ── */
+  function readVisitCount() {
+    try { return parseInt(localStorage.getItem(SECRET_VISIT_KEY) || "0", 10) || 0; } catch (e) { return 0; }
+  }
+  function bumpVisitCount() {
+    try {
+      var n = readVisitCount() + 1;
+      localStorage.setItem(SECRET_VISIT_KEY, String(n));
+      return n;
+    } catch (e) { return 1; }
+  }
+  function secretParamInfo() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var from = (q.get("from") || "").toLowerCase();
+      var utm = (q.get("utm_source") || "").toLowerCase();
+      var offer = (q.get("offer") || "").toLowerCase();
+      if (offer === "secret" || from || utm) {
+        var detail = [offer ? "offer=" + offer : "", from ? "from=" + from : "", utm ? "utm_source=" + utm : ""].filter(Boolean).join(",");
+        return { hit: true, detail: detail, from: from, utm: utm };
+      }
+    } catch (e) {}
+    return { hit: false, detail: "", from: "", utm: "" };
+  }
+  var prevVisits = readVisitCount();
+  var visitCount = bumpVisitCount();
+  var secretParam = secretParamInfo();
+  var SECRET = { eligible: false, kind: "", detail: "", visits: visitCount };
+  if (secretParam.hit) {
+    SECRET.eligible = true; SECRET.kind = "외부 링크"; SECRET.detail = secretParam.detail;
+  } else if (prevVisits >= 1) {
+    SECRET.eligible = true; SECRET.kind = "재방문 시크릿"; SECRET.detail = "visits=" + visitCount;
+  }
+  var secretSelected = Object.keys(SECRET_OFFER_PRICES)[0] || "";
+  function secretEntry(key) {
+    var v = SECRET_OFFER_PRICES[key];
+    return (v && typeof v === "object") ? v : { regular: "", secret: typeof v === "string" ? v : "", label: "" };
+  }
+  function secretNowText(key) {
+    var v = secretEntry(key);
+    var sec = String(v.secret || "").trim();
+    if (!sec) return SECRET_FALLBACK_TEXT;
+    return (v.label ? v.label + " · " : "") + sec;
+  }
+  function applySecretPrices() {
+    var list = $("#secretList");
+    if (!list) return;
+    var keys = Object.keys(SECRET_OFFER_PRICES);
+    if (!keys.length) { list.innerHTML = ""; return; }
+    if (keys.indexOf(secretSelected) === -1) secretSelected = keys[0];
+    list.innerHTML = "";
+    keys.forEach(function (k) {
+      var v = secretEntry(k);
+      var li = document.createElement("li");
+      li.setAttribute("data-secret-key", k);
+      li.setAttribute("role", "option");
+      li.setAttribute("tabindex", "0");
+      li.setAttribute("aria-selected", String(k === secretSelected));
+      if (k === secretSelected) li.classList.add("is-on");
+      li.innerHTML = '<span class="nm"><b>' + esc(k) + '</b>' +
+        (v.regular ? '<span class="reg">정가 ' + esc(v.regular) + '</span>' : '') +
+        '</span><span class="now">' + esc(secretNowText(k)) + '</span>';
+      list.appendChild(li);
+    });
+    var note = $("#secretNote");
+    if (note) note.textContent = "재방문·링크 유입 방문자에게만 안내되는 첫 방문 체험가입니다.";
+    secretMark();
+  }
+  function secretMark() {
+    $$("#secretList li").forEach(function (li) {
+      var on = li.getAttribute("data-secret-key") === secretSelected;
+      li.classList.toggle("is-on", on);
+      li.setAttribute("aria-selected", String(on));
+    });
+    var cta = $("#secretCta");
+    if (cta) cta.textContent = secretSelected ? "'" + secretSelected + "' 체험으로 상담 신청하기" : "이 체험으로 상담 신청하기";
+  }
+  function secretPrefillReferral() {
+    var map = { ig: "인스타그램", instagram: "인스타그램", yt: "유튜브·쇼츠", youtube: "유튜브·쇼츠", blog: "네이버 블로그", naver: "네이버 검색·AI", chatgpt: "ChatGPT", gemini: "제미나이", threads: "스레드" };
+    var src = (secretParam.from || secretParam.utm || "").toLowerCase();
+    var sel = $("#f-referral");
+    if (!sel || !src || sel.value) return;
+    var hit = "";
+    Object.keys(map).forEach(function (k) { if (!hit && src.indexOf(k) > -1) hit = map[k]; });
+    if (hit) sel.value = hit;
+  }
+  if (SECRET.eligible) {
+    applySecretPrices();
+    secretPrefillReferral();
+    var sTitle = $("#secretBannerTitle"), sText = $("#secretBannerText"), sBadge = $("#secretBadge"), sLead = $("#secretLead");
+    if (SECRET.kind === "재방문 시크릿") {
+      if (sTitle) sTitle.textContent = "다시 찾아주셔서 감사합니다";
+      if (sText) sText.textContent = "재방문 고객님께 첫 방문 체험가 안내를 준비했어요.";
+      if (sBadge) sBadge.textContent = "Secret Offer · 재방문";
+    } else {
+      if (sTitle) sTitle.textContent = "시크릿 체험가 안내";
+      if (sText) sText.textContent = "링크로 오신 분께 첫 방문 체험가 안내를 준비했어요.";
+      if (sBadge) sBadge.textContent = "Secret Offer · 외부 링크";
+      if (sLead) sLead.textContent = "링크로 찾아주신 분께 안내드리는 체험 안내입니다. 아래 프로그램 중 원하는 관리를 골라 상담 신청서로 이어서 남겨 주세요.";
+    }
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem(SECRET_BANNER_SEEN) === "1"; } catch (e) {}
+    if (!dismissed) {
+      setTimeout(function () {
+        var bn = $("#secretBanner");
+        if (bn) { bn.hidden = false; bn.classList.add("show"); }
+      }, 1800);
+    }
+    function hideSecretBanner() {
+      var bn = $("#secretBanner");
+      if (bn) { bn.hidden = true; bn.classList.remove("show"); }
+      try { sessionStorage.setItem(SECRET_BANNER_SEEN, "1"); } catch (e) {}
+    }
+    var secretOpen = $("#secretOpen");
+    if (secretOpen) secretOpen.addEventListener("click", function () { openModal("m-secret"); });
+    var secretClose = $("#secretClose");
+    if (secretClose) secretClose.addEventListener("click", hideSecretBanner);
+    var secretList = $("#secretList");
+    if (secretList) {
+      secretList.addEventListener("click", function (e) {
+        var li = e.target.closest("li[data-secret-key]");
+        if (!li) return;
+        secretSelected = li.getAttribute("data-secret-key");
+        secretMark();
+      });
+      secretList.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var li = e.target.closest("li[data-secret-key]");
+        if (!li) return;
+        e.preventDefault();
+        secretSelected = li.getAttribute("data-secret-key");
+        secretMark();
+      });
+    }
+    var secretCta = $("#secretCta");
+    if (secretCta) secretCta.addEventListener("click", function () {
+      closeModal($("#m-secret"));
+      hideSecretBanner();
+      var f = $("#inqForm");
+      if (f) {
+        var path = "시크릿 체험가 · " + SECRET.kind + (secretSelected ? " · " + secretSelected : "");
+        f.setAttribute("data-funnel", path);
+        var chip = $("#funnelChip"), txt = $("#funnelPathText");
+        if (txt) txt.textContent = path;
+        if (chip) chip.hidden = false;
+      }
+      var sel = $("#f-program");
+      if (sel && secretSelected) {
+        var optName = SECRET_FORM_OPTION[secretSelected] || secretSelected;
+        var hit = Array.prototype.filter.call(sel.options, function (o) { return o.value === optName || o.textContent.trim() === optName; })[0];
+        if (hit) {
+          sel.value = hit.value;
+          var more = $(".form-more");
+          if (more) more.open = true;
+        }
+      }
+      goInquiry("", "secret-offer");
+    });
+  }
 
   /* ── 상담 폼으로 이동 · 프로그램 선택 ── */
   function goInquiry(program, source) {
@@ -2002,6 +2235,9 @@
       });
       if (document.referrer) bits.push("referrer=" + document.referrer);
       bits.push("page=" + location.pathname + location.search);
+      bits.push("visits=" + visitCount);
+      if (SECRET.eligible) bits.push("secret=" + SECRET.kind + "(" + SECRET.detail + ")");
+      else bits.push("secret=해당 없음(1회 직접 유입)");
       return bits.join(" | ").slice(0, 500);
     } catch (e) { return ""; }
   }
@@ -2060,7 +2296,11 @@
     body.set(FORM_ENTRY.program, payload.program);
     if (payload.want_date) body.set(FORM_ENTRY.want_date, payload.want_date);
     if (payload.want_time) body.set(FORM_ENTRY.want_time, payload.want_time);
-    if (payload.funnel_path) body.set(FORM_ENTRY.funnel_path, payload.funnel_path);
+    var funnelOut = payload.funnel_path || "";
+    if (SECRET.eligible) {
+      funnelOut = (funnelOut ? funnelOut + " · " : "") + SECRET.kind;
+    }
+    if (funnelOut) body.set(FORM_ENTRY.funnel_path, funnelOut);
     if (payload.referral) body.set(FORM_ENTRY.referral, payload.referral);
     body.set(FORM_ENTRY.consent_private, "동의합니다");
     body.set(FORM_ENTRY.consent_third, payload.consent_third ? "동의합니다" : "동의하지 않습니다");
