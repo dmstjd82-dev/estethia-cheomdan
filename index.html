@@ -139,6 +139,24 @@
   }
   .hero-book-lead .dot{flex:0 0 auto}
   .hero-book-sep{color:var(--ink-faint); font-weight:400}
+
+  /* ── 첫 방문 특별 혜택 강조 (상담 버튼 위) ───────────── */
+  .hero-perk, .form-perk{
+    display:flex; align-items:center; gap:9px; padding:12px 15px; border-radius:14px;
+    background:linear-gradient(135deg,#FFF7DF 0%,#F7EBC6 100%);
+    border:1.5px solid #D9B65A; color:#4A3A12;
+    font-family:var(--font-display); font-weight:600;
+    font-size:clamp(17px,4.4vw,19px); line-height:1.42; letter-spacing:-.02em;
+    box-shadow:0 14px 30px -22px rgba(160,120,30,.55);
+  }
+  .hero-perk{width:100%; max-width:430px; margin:0}
+  .form-perk{margin:26px 0 0}
+  .hero-perk .perk-star, .form-perk .perk-star{
+    flex:0 0 auto; display:inline-grid; place-items:center; width:28px; height:28px;
+    border-radius:50%; background:var(--point); color:#FFF7DF; font-size:14px; line-height:1;
+  }
+  .hero-perk b, .form-perk b{color:#8A5A00; font-weight:700}
+  .perk-nowrap{white-space:nowrap}
   .btn-book{
     display:flex; align-items:center; justify-content:space-between; gap:14px;
     width:100%; max-width:430px; padding:15px 18px 15px 22px; border-radius:18px;
@@ -280,6 +298,34 @@
   .ev-fine{margin-top:18px; font-size:11.5px; color:var(--ink-faint); line-height:1.8}
   .event .btn-ghost{border-color:color-mix(in srgb, var(--point) 30%, transparent); background:var(--card)}
   .event .btn-ghost:hover{background:var(--sage)}
+
+  /* ── 이달의 이벤트 (events.json으로 매달 교체) ───────── */
+  .monthly{padding-bottom:clamp(40px,6vw,64px)}
+  .monthly-card{
+    margin-top:26px; padding:clamp(20px,3.4vw,34px); background:var(--card);
+    border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow);
+    display:grid; gap:14px;
+  }
+  .monthly-top{display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px}
+  .monthly-period{
+    display:inline-flex; align-items:center; font-family:var(--font-en); font-size:12px;
+    letter-spacing:.14em; color:var(--point); background:var(--surface);
+    border:1px solid color-mix(in srgb, var(--point) 26%, transparent);
+    padding:6px 13px; border-radius:999px; margin:0;
+  }
+  .monthly-sub{font-family:var(--font-display); font-weight:600; font-size:clamp(18px,3vw,23px); letter-spacing:-.02em; line-height:1.4; margin:0}
+  .monthly-items{display:grid; gap:8px; margin:2px 0 0}
+  .monthly-items li{
+    display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start;
+    padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    font-size:13.5px; color:var(--ink-soft); line-height:1.65;
+  }
+  .monthly-items li::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--point); margin-top:8px}
+  .monthly-items li b{display:block; font-family:var(--font-display); font-size:15.5px; font-weight:600; color:var(--ink); line-height:1.4}
+  .monthly-note{font-size:11.5px; color:var(--ink-faint); line-height:1.75; margin:0}
+  .monthly-cta{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+  .monthly-cta .btn{flex:1 1 auto}
+  @media (min-width:640px){ .monthly-cta .btn{flex:0 0 auto; min-width:200px} }
 
   /* ── 영상 & 갤러리 ──────────────────────────────────── */
   .scene-grid{display:grid; gap:16px; margin-top:34px}
@@ -424,7 +470,7 @@
   .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
 
   /* ── 푸터 ───────────────────────────────────────────── */
-  footer{padding:48px 0 calc(96px + env(safe-area-inset-bottom)); font-size:12.5px; color:var(--ink-faint)}
+  footer{padding:48px 0 calc(112px + env(safe-area-inset-bottom)); font-size:12.5px; color:var(--ink-faint)}
   .foot-top{display:grid; gap:22px; padding-bottom:26px; border-bottom:1px solid var(--line)}
   .foot-logo{font-family:var(--font-en); font-size:22px; letter-spacing:.26em; color:var(--ink)}
   .foot-links{display:flex; flex-wrap:wrap; gap:14px}
@@ -436,20 +482,25 @@
   }
   .biz-info{margin:8px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:2px 14px; line-height:1.8; color:var(--ink-soft)}
 
-  /* ── 모바일 하단 바 ─────────────────────────────────── */
+  /* ── 하단 고정 바: 전화 · 네이버 예약 (모바일·데스크톱 공통) ─ */
   .sticky-bar{
     position:fixed; left:0; right:0; bottom:0; z-index:70;
-    display:grid; grid-template-columns:auto 1fr 1fr; gap:8px;
     padding:10px 12px calc(10px + env(safe-area-inset-bottom));
     background:var(--cream);
     background:color-mix(in srgb, var(--cream) 94%, transparent);
     border-top:1px solid var(--line); backdrop-filter:blur(12px);
   }
-  .sticky-bar .icon-btn{
-    border:1px solid var(--line); background:var(--card); border-radius:2px; padding:0 14px;
-    display:grid; place-items:center; font-size:12px; color:var(--ink-soft); line-height:1.2; text-align:center;
+  .sticky-bar .sticky-in{
+    max-width:560px; margin:0 auto; display:grid; grid-template-columns:1fr 1.3fr; gap:8px;
   }
-  .sticky-bar .icon-btn b{display:block; font-size:14px}
+  .sticky-bar .btn{
+    width:100%; min-height:48px; padding:0 12px; border-radius:14px; box-shadow:none;
+    font-size:15px; font-weight:700; gap:6px;
+  }
+  .sticky-bar .btn-call{background:var(--card); border:1px solid var(--line); color:var(--ink)}
+  .sticky-bar .btn-call:hover{background:var(--surface)}
+  .sticky-bar .btn-call small{font-size:12px; font-weight:500; color:var(--ink-soft); letter-spacing:0}
+  .sticky-bar .btn-book-sticky{font-family:var(--font-display); font-size:16px; letter-spacing:-.01em}
   .trial-banner{
     position:fixed; left:12px; right:12px; bottom:calc(72px + env(safe-area-inset-bottom)); z-index:69;
     display:none; align-items:center; gap:12px; padding:12px 14px; border-radius:2px;
@@ -551,7 +602,7 @@
 
   /* ── 시크릿 체험 안내 (재방문·외부 링크 유입에게만) ─── */
   .secret-banner{
-    position:fixed; left:12px; right:12px; bottom:calc(70px + env(safe-area-inset-bottom)); z-index:69;
+    position:fixed; left:12px; right:12px; bottom:calc(76px + env(safe-area-inset-bottom)); z-index:69;
     display:none; align-items:center; gap:10px; padding:12px 13px; border-radius:14px;
     background:var(--panel); color:var(--panel-ink);
     border:1px solid color-mix(in srgb, var(--point) 28%, transparent);
@@ -563,7 +614,7 @@
   .secret-banner .go{border:0; background:var(--forest); color:#fff; border-radius:999px; padding:9px 12px; font-size:12px; font-weight:600; flex:0 0 auto}
   .secret-banner .x{background:transparent; border:0; color:var(--panel-soft); font-size:14px; padding:4px; flex:0 0 auto}
   @media (min-width:960px){
-    .secret-banner{left:auto; right:24px; bottom:24px; width:350px}
+    .secret-banner{left:auto; right:24px; bottom:calc(86px + env(safe-area-inset-bottom)); width:350px}
   }
   .secret-list{display:grid; gap:0; list-style:none; margin:14px 0 0; padding:0; border-top:1px solid var(--line)}
   .secret-list li{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 6px; border-bottom:1px solid var(--line); font-size:13.5px; cursor:pointer; border-radius:10px}
@@ -649,9 +700,7 @@
     .feat{grid-template-columns:repeat(3,1fr)}
     .event-grid{grid-template-columns:.9fr 1.1fr}
     .col-grid{grid-template-columns:repeat(3,1fr)}
-    .sticky-bar{display:none}
     .trial-banner{display:none !important}
-    footer{padding-bottom:48px}
     .form-card{max-width:860px; margin-left:auto; margin-right:auto}
   }
 
@@ -794,26 +843,15 @@
     .consent-item{font-size:12.5px}
 
     /* 푸터 */
-    footer{padding:32px 0 calc(96px + env(safe-area-inset-bottom)); font-size:12px}
+    footer{padding:32px 0 calc(104px + env(safe-area-inset-bottom)); font-size:12px}
     .foot-logo{font-size:19px}
 
-    /* 하단 고정 바: 전화 · 카카오 · 상담 신청 · 네이버예약 */
-    .sticky-bar{
-      left:0; right:0; bottom:0; width:auto;
-      display:grid; grid-template-columns:50px 50px 1fr 1.2fr; align-items:stretch; gap:6px;
-      padding:8px 10px calc(8px + env(safe-area-inset-bottom));
-      background:var(--cream);
-      background:color-mix(in srgb, var(--cream) 95%, transparent);
-      border-top:1px solid var(--line); backdrop-filter:blur(12px);
-    }
-    .sticky-bar .icon-btn{
-      width:auto; height:46px; border-radius:12px; border:1px solid var(--line);
-      background:var(--card); box-shadow:none; font-size:0; padding:0; color:var(--ink-soft);
-      display:grid; place-items:center; align-content:center;
-    }
-    .sticky-bar .icon-btn b{font-size:16px; display:block; line-height:1.1}
-    .sticky-bar .btn{padding:0 10px; height:46px; border-radius:12px; font-size:13.5px; box-shadow:none; width:100%}
-    .sticky-bar .btn.btn-ghost{background:var(--card)}
+    /* 하단 고정 바: 전화 · 네이버 예약 */
+    .sticky-bar{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+    .sticky-bar .sticky-in{gap:6px}
+    .sticky-bar .btn{min-height:48px; padding:0 8px; font-size:14px; border-radius:13px}
+    .sticky-bar .btn-call small{font-size:11.5px}
+    .sticky-bar .btn-book-sticky{font-size:15.5px}
 
     /* 팝업 */
     .modal{padding:10px}
@@ -926,7 +964,7 @@
       <a href="#quiz">고민 체크</a>
       <a href="#brand">브랜드</a>
       <a href="#programs">프로그램</a>
-      <a href="#event">12월 럭키박스</a>
+      <a href="#monthly-event">이달의 이벤트</a>
       <a href="#homecare">홈케어</a>
       <a href="#faq">FAQ</a>
       <a href="#column">칼럼</a>
@@ -945,7 +983,7 @@
   <a href="#programs" data-cat="body">바디관리</a>
   <a href="#programs" data-cat="branch">웨딩관리</a>
   <a href="#programs" data-cat="branch">산후관리</a>
-  <a href="#event" data-cat="">럭키박스</a>
+  <a href="#monthly-event" data-cat="">이달의 이벤트</a>
 </nav>
 
 <main id="top">
@@ -958,6 +996,7 @@
         <h1>얼굴의 선을<br>정돈하는 시간</h1>
         <p class="lede">광주 첨단의 1:1 맞춤 에스테틱. 그날의 컨디션에 맞춰 필요한 관리의 순서를 정합니다.</p>
         <div class="hero-book">
+          <p class="hero-perk"><span class="perk-star" aria-hidden="true">✦</span><span>홈페이지 첫 방문 고객 <b>특별 혜택</b>, <span class="perk-nowrap">상담 시 안내</span></span></p>
           <p class="hero-book-lead"><span class="dot"></span>1:1 피부·윤곽 진단 상담<span class="hero-book-sep">·</span>네이버 리뷰 1,332 · 평점 4.79 <small style="font-weight:400;color:var(--ink-faint)">(2026-12-16 확인)</small></p>
           <a class="btn btn-primary btn-book" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" data-cta="hero-booking">
             <span class="btn-book-txt">
@@ -1385,6 +1424,30 @@
     </div>
   </section>
 
+  <!-- 이달의 이벤트: 매달 events.json만 고치면 내용이 바뀝니다 (아래는 기본 폴백) -->
+  <section class="sec monthly" id="monthly-event" aria-labelledby="monthlyTitle">
+    <div class="wrap">
+      <p class="eyebrow" id="monthlyEyebrow">Monthly Event</p>
+      <h2 class="sec-h" id="monthlyTitle">이달의 이벤트</h2>
+      <div class="monthly-card" id="monthlyEvent">
+        <!-- 기본 폴백: events.json을 읽지 못하거나 JS가 늦어도 이 내용이 그대로 보입니다 -->
+        <div class="monthly-top">
+          <p class="monthly-period">2026년 12월</p>
+        </div>
+        <p class="monthly-sub">12월 럭키박스 · 연말 결산 특별 구성</p>
+        <ul class="monthly-items">
+          <li><span><b>12월 럭키박스</b>다회권 등록 시 증정 · 자세한 구성은 상담 시 안내</span></li>
+          <li><span><b>연말 결산 특별 구성</b>한 해 마무리를 위한 구성을 상담에서 함께 안내드립니다</span></li>
+        </ul>
+        <p class="monthly-note">이벤트 내용과 조건은 상담 시 안내드립니다. 지점 사정에 따라 변경될 수 있습니다.</p>
+        <div class="monthly-cta">
+          <a class="btn btn-primary" href="#inquiry" data-source="monthly-event" data-program="12월 럭키박스 프로모션">이벤트 상담 신청</a>
+          <a class="btn btn-ghost" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약 바로가기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 12월 럭키박스 -->
   <section class="sec event" id="event">
     <div class="scallop-top" aria-hidden="true"></div>
@@ -1728,7 +1791,8 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block" id="submitBtn" style="margin-top:24px">상담 신청 보내기</button>
+        <p class="form-perk"><span class="perk-star" aria-hidden="true">✦</span><span>홈페이지 첫 방문 고객 <b>특별 혜택</b>, <span class="perk-nowrap">상담 시 안내</span></span></p>
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn" style="margin-top:12px">상담 신청 보내기</button>
         <p class="form-note">입력하신 내용은 지점의 상담 접수용 구글 설문지로 전송됩니다. 영업시간 내에 원장이 직접 확인하고 연락드립니다. 급하시면 062-575-1117.</p>
       </form>
 
@@ -1771,7 +1835,7 @@
         <a href="#quiz">1분 고민 체크</a>
         <a href="#brand">브랜드</a>
         <a href="#programs">프로그램</a>
-        <a href="#event">12월 럭키박스</a>
+        <a href="#monthly-event">이달의 이벤트</a>
         <a href="#faq">FAQ</a>
         <a href="#column">칼럼</a>
         <a href="#visit">오시는 길</a>
@@ -1786,12 +1850,12 @@
   </div>
 </footer>
 
-<!-- 하단 고정 바: 전화 · 카카오 · 상담 신청 · 네이버예약 -->
-<div class="sticky-bar">
-  <a class="icon-btn" href="tel:062-575-1117" aria-label="전화 걸기"><b>☎</b>전화</a>
-  <a class="icon-btn" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener" aria-label="카카오톡 채널"><b>💬</b>카카오</a>
-  <a class="btn btn-ghost" href="#inquiry" data-source="sticky" aria-label="상담 신청서로 이동">상담 신청</a>
-  <a class="btn btn-primary" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" aria-label="네이버예약 바로가기">네이버예약</a>
+<!-- 하단 고정 바: 전화 · 네이버 예약 (모바일·데스크톱 모두 화면 아래 고정) -->
+<div class="sticky-bar" role="region" aria-label="전화 · 네이버 예약 빠른 연결">
+  <div class="sticky-in">
+    <a class="btn btn-call" href="tel:062-575-1117" aria-label="전화 062-575-1117 걸기"><b>전화</b><small>062-575-1117</small></a>
+    <a class="btn btn-primary btn-book-sticky" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" aria-label="네이버 예약 바로가기"><b>네이버 예약</b></a>
+  </div>
 </div>
 
 <!-- 시크릿 체험 안내: 재방문(2회 이상) 또는 외부 링크(?utm_source=... / ?from=ig|yt|meta / ?offer=secret) 유입에게만 표시 -->
@@ -2412,7 +2476,56 @@
     fetch("columns.json", { cache: "no-store" }).then(function (r) { return r.json(); })
       .then(function (j) { if (j && j.columns) renderColumns(j.columns); })
       .catch(function () {});
+    loadMonthlyEvent();
   });
+
+  /* ── 이달의 이벤트: events.json에서 매달 내용을 읽어 그립니다 ── */
+  function renderMonthlyEvent(d) {
+    var sec = $("#monthly-event");
+    if (!sec || !d || typeof d !== "object") return;
+    if (d.visible === false) { sec.hidden = true; return; }
+    sec.hidden = false;
+    var eyebrow = $("#monthlyEyebrow"), title = $("#monthlyTitle"), card = $("#monthlyEvent");
+    if (eyebrow && d.eyebrow) eyebrow.textContent = d.eyebrow;
+    if (title && d.title) title.textContent = d.title;
+    if (!card) return;
+    var html = '<div class="monthly-top">';
+    if (d.period) html += '<p class="monthly-period">' + esc(d.period) + "</p>";
+    html += "</div>";
+    if (d.subtitle) html += '<p class="monthly-sub">' + esc(d.subtitle) + "</p>";
+    var items = Array.isArray(d.items) ? d.items : [];
+    if (items.length) {
+      html += '<ul class="monthly-items">';
+      items.forEach(function (it) {
+        if (it == null) return;
+        var t = typeof it === "string" ? it : (it.title || "");
+        var s = typeof it === "string" ? "" : (it.desc || "");
+        html += "<li><span>" + (t ? "<b>" + esc(t) + "</b>" : "") + (s ? esc(s) : "") + "</span></li>";
+      });
+      html += "</ul>";
+    }
+    if (d.note) html += '<p class="monthly-note">' + esc(d.note) + "</p>";
+    var btns = [];
+    [d.cta, d.ctaSub].forEach(function (c, i) {
+      if (!c || !c.label || !c.href) return;
+      var href = String(c.href);
+      var attrs = 'class="btn ' + (i === 0 ? "btn-primary" : "btn-ghost") + '" href="' + esc(href) + '"';
+      if (/^https?:/i.test(href)) attrs += ' target="_blank" rel="noopener"';
+      if (c.source) attrs += ' data-source="' + esc(c.source) + '"';
+      if (c.program) attrs += ' data-program="' + esc(c.program) + '"';
+      btns.push("<a " + attrs + ">" + esc(c.label) + "</a>");
+    });
+    if (btns.length) html += '<div class="monthly-cta">' + btns.join("") + "</div>";
+    card.innerHTML = html;
+  }
+  function loadMonthlyEvent() {
+    if (!document.getElementById("monthly-event")) return;
+    fetch("events.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("events.json " + r.status); return r.json(); })
+      .then(renderMonthlyEvent)
+      .catch(function () { /* 로딩 실패 시 index.html의 기본 폴백을 그대로 둠 */ });
+  }
+  loadMonthlyEvent();
 
   /* ── 1분 고민 체크 ───────────────────── */
   var QUIZ_CARE = {
