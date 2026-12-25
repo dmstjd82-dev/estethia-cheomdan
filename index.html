@@ -648,6 +648,36 @@
   .quiz-result .done-acts{margin-top:14px}
   .quiz-result .quiz-copy-ok{font-size:11.5px; color:var(--point); margin-top:8px; min-height:16px}
 
+  /* ── 6단계 클릭형 진단 + 2단계 혜택 ─────────────────── */
+  .step-count{font-family:var(--font-en); font-size:10.5px; letter-spacing:.22em; color:var(--point); margin:0 0 6px}
+  .quiz-result{position:relative}
+  .result-close{
+    position:absolute; top:0; right:0; border:1px solid var(--line); background:var(--cream);
+    color:var(--ink-soft); border-radius:999px; padding:5px 11px; font-size:11.5px; line-height:1.4;
+  }
+  .result-close:hover{background:var(--surface)}
+  .quiz-result .res-sub{font-size:12.5px; color:var(--ink-soft); margin-top:9px; padding-top:9px; border-top:1px dashed var(--line); line-height:1.7}
+  .offer-box{
+    margin-top:14px; padding:14px 16px; border-radius:12px;
+    border:1px solid color-mix(in srgb, var(--point) 34%, transparent); background:var(--sage);
+  }
+  .offer-box .en{font-family:var(--font-en); font-size:10.5px; letter-spacing:.22em; color:var(--point)}
+  .offer-box h4{font-size:16px; margin:4px 0 0; line-height:1.4}
+  .offer-list{display:grid; gap:6px; margin-top:10px}
+  .offer-list li{
+    display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+    padding:8px 10px; border-radius:9px; background:transparent; font-size:13px;
+  }
+  .offer-list li.is-rec{background:var(--card); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--point) 30%, transparent)}
+  .offer-list li .nm{display:flex; flex-direction:column; gap:1px; min-width:0; line-height:1.4}
+  .offer-list li .nm b{font-family:var(--font-display); font-weight:600; font-size:13.5px; color:var(--ink)}
+  .offer-list li .nm small{font-size:11px; color:var(--ink-faint)}
+  .offer-list li .nm small s{color:var(--ink-faint); margin-right:2px}
+  .offer-list li .now{font-family:var(--font-en); font-size:14px; color:var(--point); font-weight:600; white-space:nowrap; text-align:right; line-height:1.3}
+  .offer-list li .now em{display:block; font-style:normal; font-family:var(--font-body); font-size:10.5px; color:var(--ink-soft); font-weight:500}
+  .offer-note{font-size:11px; color:var(--ink-soft); margin-top:8px; line-height:1.65}
+  .rec-tag{font-style:normal; font-family:var(--font-body); font-size:10.5px; color:var(--point); font-weight:600; margin-left:2px}
+
   /* ── 접기/펼치기 ─────────────────────────────────────── */
   .fold{margin-top:30px; border-top:1px solid var(--line)}
   .fold>summary{
@@ -961,7 +991,7 @@
       <b>ESTHETIA</b><span>첨단1호점</span>
     </a>
     <nav class="head-nav" aria-label="주요 메뉴">
-      <a href="#quiz">고민 체크</a>
+      <a href="#quiz">6단계 진단</a>
       <a href="#brand">브랜드</a>
       <a href="#programs">프로그램</a>
       <a href="#monthly-event">이달의 이벤트</a>
@@ -1006,7 +1036,7 @@
             <span class="btn-book-arrow" aria-hidden="true">→</span>
           </a>
           <div class="hero-cta hero-cta-sub">
-            <a class="btn btn-ghost" href="#quiz" data-source="hero">1분 고민 체크</a>
+            <a class="btn btn-ghost" href="#quiz" data-source="hero">6단계 진단</a>
             <a class="btn btn-ghost" href="#inquiry" data-source="hero">상담 신청</a>
           </div>
         </div>
@@ -1034,129 +1064,94 @@
     </div>
   </section>
 
-  <!-- 1분 고민 체크 (고민 부위·시기·시간대를 받아 상담 신청서로 연결) -->
+  <!-- 6단계 클릭형 진단 (30% 첫 방문 체험가 결과 카드 → 상담 신청·네이버예약 / 닫기·이탈 시 최종 50% 시크릿 모달) -->
   <section class="sec funnel-sec" id="quiz" aria-labelledby="quizTitle">
     <div class="wrap">
-      <p class="eyebrow">1-Minute Check</p>
-      <h2 class="sec-h" id="quizTitle">1분 고민 체크</h2>
-      <p class="sec-lede">몇 가지만 눌러 주시면 신경 쓰이는 부위와 시기에 맞는 케어 방향을 정리해 드립니다. 결과는 상담 신청서에 그대로 채워집니다.</p>
+      <p class="eyebrow">6-Step Care Diagnosis</p>
+      <h2 class="sec-h" id="quizTitle">6단계 클릭형 진단</h2>
+      <p class="sec-lede">6번 톡톡 눌러 주시면 지금 컨디션에 맞는 관리와 <b>첫 방문 30% 체험가</b>를 결과 카드로 정리해 드립니다. 1분이면 충분해요.</p>
 
       <div class="funnel" id="quizBox">
         <div class="quiz-progress" id="quizProgress">
           <div class="bar" aria-hidden="true"><i id="quizFill"></i></div>
-          <span class="pct" id="quizPct" aria-live="polite">1/4</span>
+          <span class="pct" id="quizPct" aria-live="polite">1/6</span>
         </div>
 
-        <div class="quiz-step funnel-step" data-step="part" data-progress="1">
-          <h3 class="step-q">어느 쪽이 더 신경 쓰이세요?</h3>
-          <p class="step-hint">가장 가까운 쪽 하나만 골라 주세요.</p>
+        <div class="quiz-step funnel-step" data-step="q1" data-key="area" data-progress="1">
+          <p class="step-count">STEP 1 · 고민 부위</p>
+          <h3 class="step-q">지금 가장 신경 쓰이는 곳은 어디인가요?</h3>
           <div class="step-opts">
-            <button type="button" class="opt" data-next="face1" data-part="얼굴">
-              <b>얼굴 라인·피부</b><small>비대칭 · 턱선 · 피부결</small>
-            </button>
-            <button type="button" class="opt" data-next="body1" data-part="바디">
-              <b>바디 라인</b><small>목·어깨 · 바스트 · 힙</small>
-            </button>
-            <button type="button" class="opt" data-next="open1" data-part="오픈·교육 문의" style="grid-column:1 / -1">
-              <b>오픈·교육 문의</b><small>가맹 · 샵 운영 · 테크닉 교육</small>
-            </button>
+            <button type="button" class="opt" data-val="face"><b>얼굴 전체 윤곽</b><small>좌우 밸런스 · 라인</small></button>
+            <button type="button" class="opt" data-val="face3d"><b>볼·턱선 입체감</b><small>옆선 · 턱선 라인</small></button>
+            <button type="button" class="opt" data-val="skin"><b>피부결·수분·톤</b><small>건조 · 들뜸 · 칙칙함</small></button>
+            <button type="button" class="opt" data-val="wedding"><b>결혼·촬영 일정</b><small>예식·촬영 전 라인</small></button>
           </div>
         </div>
 
-        <div class="quiz-step funnel-step" data-step="face1" data-progress="2" hidden>
-          <h3 class="step-q">얼굴에서 가장 신경 쓰이는 곳은요?</h3>
+        <div class="quiz-step funnel-step" data-step="q2" data-key="worry" data-progress="2" hidden>
+          <p class="step-count">STEP 2 · 가장 큰 고민</p>
+          <h3 class="step-q">가장 큰 고민은 무엇인가요?</h3>
           <div class="step-opts">
-            <button type="button" class="opt" data-next="when" data-concern="얼굴 전체 윤곽·좌우 차이" data-program="윤곽관리">
-              <b>얼굴 전체 윤곽·좌우 차이</b><small>라인 · 대칭</small>
-            </button>
-            <button type="button" class="opt" data-next="when" data-concern="볼·턱선 입체감" data-program="입체윤곽관리">
-              <b>볼·턱선 입체감</b><small>옆선 · 턱선 라인</small>
-            </button>
-            <button type="button" class="opt" data-next="when" data-concern="피부결·수분·톤" data-program="수분·피부결 케어">
-              <b>피부결·수분·톤</b><small>건조 · 들뜸 · 칙칙함</small>
-            </button>
-            <button type="button" class="opt" data-next="when" data-concern="결혼·촬영 일정 준비" data-program="웨딩 관리">
-              <b>결혼·촬영 일정 준비</b><small>피부결 · 상체 라인</small>
-            </button>
+            <button type="button" class="opt" data-val="swelling"><b>붓고 무거워 보이는 얼굴선</b><small>아침마다 붓기 · 답답한 라인</small></button>
+            <button type="button" class="opt" data-val="dry"><b>건조하고 들뜨는 피부결</b><small>각질 · 당김 · 화장 들뜸</small></button>
+            <button type="button" class="opt" data-val="contour"><b>둥근 옆선·턱선 정돈</b><small>사진·모임 전 라인</small></button>
+            <button type="button" class="opt" data-val="whole"><b>얼굴과 상체 라인을 함께</b><small>목선 · 어깨 · 등 라인</small></button>
           </div>
-          <button type="button" class="funnel-back" data-back="part">← 이전</button>
+          <button type="button" class="funnel-back" data-back>← 이전</button>
         </div>
 
-        <div class="quiz-step funnel-step" data-step="body1" data-progress="2" hidden>
-          <h3 class="step-q">바디는 어느 부위를 챙기고 싶으세요?</h3>
+        <div class="quiz-step funnel-step" data-step="q3" data-key="goal" data-progress="3" hidden>
+          <p class="step-count">STEP 3 · 희망 변화</p>
+          <h3 class="step-q">어떤 변화를 바라고 오셨나요?</h3>
           <div class="step-opts">
-            <button type="button" class="opt" data-next="when" data-concern="상체 라인(목선·어깨·등·팔)" data-program="시너지 페이스·바디">
-              <b>목선·어깨·등·팔</b><small>상체 라인</small>
-            </button>
-            <button type="button" class="opt" data-next="when" data-concern="바스트 라인" data-program="바스트 리모델링">
-              <b>바스트 라인</b><small>바스트 리모델링</small>
-            </button>
-            <button type="button" class="opt" data-next="when" data-concern="힙·하체 라인" data-program="하트힙 관리">
-              <b>힙·하체 라인</b><small>하트힙 관리</small>
-            </button>
-            <button type="button" class="opt" data-next="when" data-concern="전신 이완·순환" data-program="듀얼 릴렉싱">
-              <b>전신 이완·순환</b><small>상체 후면 · 하체 후면</small>
-            </button>
+            <button type="button" class="opt" data-val="photo"><b>사진·모임 전 정돈된 인상</b><small>가능한 빨리</small></button>
+            <button type="button" class="opt" data-val="daily"><b>아침이 가벼운 컨디션</b><small>붓기 없는 얼굴</small></button>
+            <button type="button" class="opt" data-val="weddingday"><b>예식·촬영 당일 최상 컨디션</b><small>일정에 맞춰</small></button>
+            <button type="button" class="opt" data-val="habit"><b>꾸준한 정기 관리 습관</b><small>스트레스 없이</small></button>
           </div>
-          <button type="button" class="funnel-back" data-back="part">← 이전</button>
+          <button type="button" class="funnel-back" data-back>← 이전</button>
         </div>
 
-        <div class="quiz-step funnel-step" data-step="open1" data-progress="2" hidden>
-          <h3 class="step-q">어떤 문의이신가요?</h3>
+        <div class="quiz-step funnel-step" data-step="q4" data-key="exp" data-progress="4" hidden>
+          <p class="step-count">STEP 4 · 관리 경험</p>
+          <h3 class="step-q">평소 관리 경험은 어느 정도인가요?</h3>
           <div class="step-opts">
-            <button type="button" class="opt" data-next="when" data-concern="에스테틱 창업·가맹 상담" data-program="에스테틱 창업·가맹 상담">
-              <b>창업·가맹 상담</b><small>오픈 준비 · 상권</small>
-            </button>
-            <button type="button" class="opt" data-next="when" data-concern="샵 운영·테크닉 교육" data-program="샵 운영·테크닉 교육 문의">
-              <b>샵 운영·테크닉 교육</b><small>기존 샵 운영자 · 교육</small>
-            </button>
+            <button type="button" class="opt" data-val="first"><b>에스테틱은 처음이에요</b><small>피부관리샵 첫 경험</small></button>
+            <button type="button" class="opt" data-val="sometimes"><b>가끔 받아요</b><small>1년에 몇 번</small></button>
+            <button type="button" class="opt" data-val="steady"><b>꾸준히 받아요</b><small>월 1회 이상</small></button>
+            <button type="button" class="opt" data-val="other"><b>다른 곳에서 받아봤어요</b><small>최근 6개월 이내</small></button>
           </div>
-          <button type="button" class="funnel-back" data-back="part">← 이전</button>
+          <button type="button" class="funnel-back" data-back>← 이전</button>
         </div>
 
-        <div class="quiz-step funnel-step" data-step="when" data-progress="3" hidden>
-          <h3 class="step-q">언제까지 챙기고 싶으세요?</h3>
+        <div class="quiz-step funnel-step" data-step="q5" data-key="when" data-progress="5" hidden>
+          <p class="step-count">STEP 5 · 희망 방문 시기</p>
+          <h3 class="step-q">언제쯤 방문하고 싶으신가요?</h3>
           <div class="step-opts">
-            <button type="button" class="opt" data-next="time" data-when="1주 이내">
-              <b>1주 이내</b><small>바로 시작</small>
-            </button>
-            <button type="button" class="opt" data-next="time" data-when="2~4주 이내">
-              <b>2~4주 이내</b><small>한 달 안에</small>
-            </button>
-            <button type="button" class="opt" data-next="time" data-when="1~2개월">
-              <b>1~2개월</b><small>여유 있게 준비</small>
-            </button>
-            <button type="button" class="opt" data-next="time" data-when="미정">
-              <b>정해지지 않았어요</b><small>상담에서 함께 정하기</small>
-            </button>
+            <button type="button" class="opt" data-val="1주 이내"><b>1주 이내</b><small>바로 시작하고 싶어요</small></button>
+            <button type="button" class="opt" data-val="2주 이내"><b>2주 이내</b><small>다음 주쯤</small></button>
+            <button type="button" class="opt" data-val="이번 달 안에"><b>이번 달 안에</b><small>여유 있게 준비</small></button>
+            <button type="button" class="opt" data-val="미정(상담에서 정하기)"><b>아직 정하지 않았어요</b><small>상담에서 함께 정하기</small></button>
           </div>
-          <button type="button" class="funnel-back" data-back="__prev2__">← 이전</button>
+          <button type="button" class="funnel-back" data-back>← 이전</button>
         </div>
 
-        <div class="quiz-step funnel-step" data-step="time" data-progress="4" hidden>
+        <div class="quiz-step funnel-step" data-step="q6" data-key="time" data-progress="6" hidden>
+          <p class="step-count">STEP 6 · 희망 시간대</p>
           <h3 class="step-q">편하게 오실 수 있는 시간대는요?</h3>
           <div class="step-opts">
-            <button type="button" class="opt" data-finish data-time="오전(10:00~12:00)">
-              <b>오전</b><small>10:00~12:00</small>
-            </button>
-            <button type="button" class="opt" data-finish data-time="오후(12:00~17:00)">
-              <b>오후</b><small>12:00~17:00</small>
-            </button>
-            <button type="button" class="opt" data-finish data-time="저녁(17:00~21:00)">
-              <b>저녁</b><small>17:00~21:00</small>
-            </button>
-            <button type="button" class="opt" data-finish data-time="주말·공휴일">
-              <b>주말·공휴일</b><small>10:00~18:00</small>
-            </button>
-            <button type="button" class="opt" data-finish data-time="무관(전화 상담)" style="grid-column:1 / -1">
-              <b>상관없어요</b><small>전화로 편하게 상담</small>
-            </button>
+            <button type="button" class="opt" data-val="오전(10:00~12:00)"><b>오전</b><small>10:00~12:00</small></button>
+            <button type="button" class="opt" data-val="오후(12:00~17:00)"><b>오후</b><small>12:00~17:00</small></button>
+            <button type="button" class="opt" data-val="저녁(17:00~21:00)"><b>저녁</b><small>17:00~21:00</small></button>
+            <button type="button" class="opt" data-val="주말·공휴일"><b>주말·공휴일</b><small>10:00~18:00</small></button>
+            <button type="button" class="opt" data-val="무관(전화 상담)" style="grid-column:1 / -1"><b>상관없어요</b><small>전화로 편하게 상담</small></button>
           </div>
-          <button type="button" class="funnel-back" data-back="when">← 이전</button>
+          <button type="button" class="funnel-back" data-back>← 이전</button>
         </div>
 
         <div class="quiz-result funnel-done" id="quizDone" hidden>
-          <p class="done-eyebrow">My Care Guide</p>
+          <button type="button" class="result-close" id="quizClose" aria-label="진단 결과 닫기">닫기 ✕</button>
+          <p class="done-eyebrow">My Care Guide · 6-Step Result</p>
           <span class="res-badge" id="resBadge">TYPE A</span>
           <h3 class="res-title" id="resTitle">윤곽 밸런스 케어</h3>
           <p class="res-lead" id="resLead"></p>
@@ -1165,21 +1160,27 @@
             <p class="en">Recommended Program</p>
             <p class="rec-name"><b id="resProgram">윤곽관리</b><span id="resPrice">1회 120,000원</span></p>
             <p id="resWhy"></p>
+            <p class="res-sub" id="resSub" hidden></p>
           </div>
-          <p class="res-fine">표시 금액은 정가 기준이며, 다회권·프로모션 조건과 소요 시간은 상담에서 안내드립니다. 관리 결과에는 개인차가 있을 수 있습니다.</p>
+          <div class="offer-box" id="resOfferBox">
+            <p class="en" id="resOfferEn">First Visit · 30% Offer</p>
+            <h4 id="resOfferTitle">1차 혜택 · 첫 방문 30% 체험가</h4>
+            <ul class="offer-list" id="resOfferList"></ul>
+            <p class="offer-note" id="resOfferNote">첫 방문 1회 한정 · 12/31까지 · 상담에서 적용 조건을 안내드립니다.</p>
+          </div>
+          <p class="res-fine">표시 금액은 정가와 1회 체험가 기준이며, 다회권·프로모션 조건과 소요 시간은 상담에서 안내드립니다. 관리 결과에는 개인차가 있을 수 있습니다.</p>
           <div class="done-acts">
-            <button type="button" class="btn btn-primary btn-block" id="quizToForm">상담 신청서에 이 결과 채우기</button>
+            <button type="button" class="btn btn-primary btn-block" id="quizToForm">이 결과로 1:1 상담 신청하기</button>
             <a class="btn btn-ghost btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener">네이버예약으로 바로 예약</a>
             <a class="btn btn-ghost btn-block" href="https://pf.kakao.com/_qxhlyC" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
-            <button type="button" class="btn btn-ghost btn-block" id="quizCopy">내 체크 결과 복사하기</button>
-            <button type="button" class="funnel-back" id="quizAgain">← 다시 고르기</button>
+            <button type="button" class="btn btn-ghost btn-block" id="quizCopy">내 진단 결과 복사하기</button>
+            <button type="button" class="funnel-back" id="quizAgain">← 다시 진단하기</button>
           </div>
           <p class="quiz-copy-ok" id="quizCopyOk" role="status" aria-live="polite"></p>
         </div>
       </div>
     </div>
   </section>
-
   <!-- 브랜드 -->
   <section class="sec" id="brand">
     <div class="wrap">
@@ -1678,7 +1679,7 @@
         <div class="form-msg" id="formMsg" role="alert"></div>
 
         <div class="funnel-chip" id="funnelChip" hidden>
-          <span>내 고민 체크 결과</span><b id="funnelPathText"></b>
+          <span>내 6단계 진단 결과</span><b id="funnelPathText"></b>
           <button type="button" id="funnelChipReset">다시 고르기</button>
         </div>
 
@@ -1782,6 +1783,14 @@
             <button type="button" class="link-view" data-doc="doc-private">전문 보기</button>
           </div>
           <div class="consent-item">
+            <input type="checkbox" id="c-marketing" name="consent_marketing">
+            <label class="txt" for="c-marketing">
+              <b>[선택] 마케팅·이벤트 문자/카톡 수신 동의</b>
+              <small>첫 방문 혜택·이벤트·새 관리 소식을 문자메시지·카카오톡으로 안내드립니다. 체크하지 않으셔도 상담과 예약은 동일하게 진행됩니다. 전화(062-575-1117)로 언제든 철회하실 수 있습니다.</small>
+            </label>
+            <button type="button" class="link-view" data-doc="doc-marketing">전문 보기</button>
+          </div>
+          <div class="consent-item">
             <input type="checkbox" id="c-third" name="consent_third">
             <label class="txt" for="c-third">
               <b>[선택] 제3자 정보제공 동의</b>
@@ -1832,7 +1841,7 @@
         </ul>
       </div>
       <div class="foot-links">
-        <a href="#quiz">1분 고민 체크</a>
+        <a href="#quiz">6단계 진단</a>
         <a href="#brand">브랜드</a>
         <a href="#programs">프로그램</a>
         <a href="#monthly-event">이달의 이벤트</a>
@@ -1878,6 +1887,26 @@
       <div class="pop-actions">
         <button class="btn btn-point btn-block" type="button" id="secretCta">이 체험으로 상담 신청하기</button>
         <a class="btn btn-ghost btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" id="secretBook">네이버예약으로 바로 예약하기 →</a>
+        <button class="btn btn-ghost btn-block" type="button" data-close>다음에 볼게요</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 최종 50% 시크릿 체험가: 6단계 진단 완료(30% 안내) 후 닫기·뒤로가기·PC 상단 이탈 시 세션 1회 표시 -->
+<div class="modal" id="m-final50" role="dialog" aria-modal="true" aria-labelledby="final50Title">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
+    <div class="pop-body" style="padding-top:26px">
+      <p class="eyebrow">Last Chance · 마지막 시크릿</p>
+      <h3 id="final50Title">잠깐만요!<br>마지막 시크릿 50% 체험가</h3>
+      <p style="margin-top:10px">나가시기 전에, 지금 이 화면에서만 안내드리는 최종 50% 체험가를 확인해 보세요. 첫 방문 1회 한정입니다.</p>
+      <ul class="secret-list" id="final50List" role="listbox" aria-label="최종 50% 체험가 프로그램"><!-- 모달을 띄울 때 JS가 FINAL50 가격표대로 채웁니다 --></ul>
+      <p class="secret-note">첫 방문 1회 한정 · 12/31까지 · 상담에서 적용 조건을 안내드립니다.</p>
+      <p class="pop-fine">표시 금액은 1회 체험가이며, 관리 결과에는 개인차가 있을 수 있습니다.<br>시술 시간·구성과 적용 조건은 상담에서 최종 안내드립니다.</p>
+      <div class="pop-actions">
+        <button class="btn btn-point btn-block" type="button" id="final50Cta">이 체험으로 상담 신청하기</button>
+        <a class="btn btn-ghost btn-block" href="https://booking.naver.com/booking/13/bizes/604342" target="_blank" rel="noopener" id="final50Book">네이버예약으로 바로 예약하기 →</a>
         <button class="btn btn-ghost btn-block" type="button" data-close>다음에 볼게요</button>
       </div>
     </div>
@@ -1946,6 +1975,27 @@
       <p>전화(062-575-1117)로 언제든지 철회하실 수 있으며, 철회 즉시 제공을 중단합니다. 철회 후에도 이미 진행된 상담·예약에는 영향이 없습니다.</p>
       <h4>동의 거부 권리</h4>
       <p>동의를 거부하실 수 있으며, 이 경우에도 상담과 예약은 동일하게 진행됩니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 마케팅·이벤트 정보 수신 동의 전문 -->
+<div class="modal" id="m-doc-marketing" role="dialog" aria-modal="true" aria-labelledby="docMTitle">
+  <div class="modal-box wide">
+    <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
+    <div class="pop-body doc">
+      <h3 id="docMTitle">마케팅·이벤트 정보 수신 동의 (선택)</h3>
+      <p style="margin-top:8px">에스테티아 첨단1호점(이하 “지점”)은 첫 방문 혜택·이벤트·새 관리 소식 안내를 위해 아래와 같이 정보를 이용합니다.</p>
+      <table>
+        <tr><th>수신 항목</th><td>성함, 연락처</td></tr>
+        <tr><th>이용 목적</th><td>첫 방문 혜택·이벤트·새 관리 소식 안내(문자메시지·카카오톡)</td></tr>
+        <tr><th>보유 및 이용 기간</th><td>동의일로부터 2년, 또는 동의 철회 시까지(둘 중 먼저 도래하는 시점)</td></tr>
+        <tr><th>수신 동의 철회 방법</th><td>전화(062-575-1117) 또는 카카오톡 채널로 언제든지 철회하실 수 있으며, 철회 즉시 안내를 중단합니다.</td></tr>
+        <tr><th>동의 거부 권리</th><td>동의하지 않으셔도 상담과 예약은 동일하게 진행됩니다.</td></tr>
+      </table>
+      <h4>안내 사항</h4>
+      <p>이 동의는 정보통신망법에 따른 광고성 정보 수신 동의(선택)이며, 상담 접수·예약 안내를 위한 개인정보 수집·이용 동의(필수)와 별도입니다. 동의 여부는 상담 접수 시 지점의 구글 설문지(Google Forms)에 기록되며, 지점의 상담 담당자만 확인합니다.</p>
+      <p style="margin-top:10px">문의: 062-575-1117</p>
     </div>
   </div>
 </div>
@@ -2224,8 +2274,13 @@
     markExitSeen();
     openModal("m-exit");
   }
+  function exitIntent() {
+    if (document.querySelector(".modal.open")) return;
+    if (!SECRET.eligible && quizFinished) { showFinal50("mouseleave"); return; }
+    showExit();
+  }
   document.documentElement.addEventListener("mouseleave", function (e) {
-    if (typeof e.clientY === "number" && e.clientY <= 0) showExit();
+    if (typeof e.clientY === "number" && e.clientY <= 0) exitIntent();
   });
   var exitCta = $("#exitCta");
   if (exitCta) exitCta.addEventListener("click", function () {
@@ -2273,6 +2328,7 @@
     funnel_path: "entry.1315541659",
     referral: "entry.1061709042",
     consent_private: "entry.144382131",
+    consent_marketing: "entry.1344288520",
     consent_third: "entry.1372224304",
     traffic: "entry.611562955"
   };
@@ -2298,6 +2354,7 @@
       bits.push("visits=" + visitCount);
       if (SECRET.eligible) bits.push("secret=" + SECRET.kind + "(" + SECRET.detail + ")");
       else bits.push("secret=해당 없음(1회 직접 유입)");
+      bits.push("benefit=" + benefitTier());
       return bits.join(" | ").slice(0, 500);
     } catch (e) { return ""; }
   }
@@ -2311,6 +2368,8 @@
     if (payload.want_time) lines.push("희망 시간대: " + payload.want_time);
     if (payload.funnel_path) lines.push("상담 경로: " + payload.funnel_path);
     if (payload.referral) lines.push("알게 된 경로: " + payload.referral);
+    if (payload.benefit_tier) lines.push("혜택 단계: " + payload.benefit_tier);
+    if (payload.marketing) lines.push("마케팅 수신 동의: " + payload.marketing);
     var summary = lines.join("\n");
     $("#okSummary").textContent = summary;
     $("#okTitle").textContent = sent ? "상담 신청이 접수되었습니다" : "전송을 확인하지 못했습니다";
@@ -2338,6 +2397,7 @@
       funnel_path: form.getAttribute("data-funnel") || "",
       quiz_type: form.getAttribute("data-quiz-type") || "",
       consent_private: $("#c-private").checked,
+      consent_marketing: $("#c-marketing").checked,
       consent_third: $("#c-third").checked,
       website: $("#f-website").value,
       source: form.dataset.source || "form"
@@ -2356,13 +2416,19 @@
     body.set(FORM_ENTRY.program, payload.program);
     if (payload.want_date) body.set(FORM_ENTRY.want_date, payload.want_date);
     if (payload.want_time) body.set(FORM_ENTRY.want_time, payload.want_time);
+    var tierOut = benefitTier();
     var funnelOut = payload.funnel_path || "";
+    if (funnelOut.indexOf("혜택 단계") === -1) funnelOut = (funnelOut ? funnelOut + " · " : "") + "혜택 단계: " + tierOut;
     if (SECRET.eligible && SECRET.kind && funnelOut.indexOf(SECRET.kind) === -1) {
       funnelOut = (funnelOut ? funnelOut + " · " : "") + SECRET.kind;
     }
+    payload.funnel_path = funnelOut;
+    payload.benefit_tier = tierOut;
+    payload.marketing = payload.consent_marketing ? "동의합니다" : "동의하지 않습니다";
     if (funnelOut) body.set(FORM_ENTRY.funnel_path, funnelOut);
     if (payload.referral) body.set(FORM_ENTRY.referral, payload.referral);
     body.set(FORM_ENTRY.consent_private, "동의합니다");
+    body.set(FORM_ENTRY.consent_marketing, payload.marketing);
     body.set(FORM_ENTRY.consent_third, payload.consent_third ? "동의합니다" : "동의하지 않습니다");
     body.set(FORM_ENTRY.traffic, trafficInfo());
 
@@ -2421,6 +2487,7 @@
     form.style.display = "";
     form.removeAttribute("data-funnel");
     form.removeAttribute("data-quiz-type");
+    form.removeAttribute("data-benefit-tier");
     var chip = $("#funnelChip");
     if (chip) chip.hidden = true;
     form.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2527,78 +2594,245 @@
   }
   loadMonthlyEvent();
 
-  /* ── 1분 고민 체크 ───────────────────── */
-  var QUIZ_CARE = {
-    "윤곽관리": { badge: "TYPE A", title: "윤곽 밸런스 케어", price: "1회 120,000원",
-      lead: "얼굴 전체의 윤곽과 좌우 균형이 신경 쓰이는 분께 맞는 방향입니다.",
-      why: "데콜테와 핸드를 먼저 풀고 얼굴 라인을 따라 부드럽게 스트레칭하는 60분 시그니처 관리입니다." },
-    "입체윤곽관리": { badge: "TYPE A+", title: "입체 윤곽 집중 케어", price: "1회 150,000원",
+  /* ── 2단계 혜택: 30% 첫 방문 체험가 → 이탈 시 최종 50% 시크릿 ─────────
+     · 1차(기본): 6단계 진단 결과 카드에 "첫 방문 30% 체험가" (윤곽 84,000 · 입체윤곽 105,000 · 신부관리 168,000)
+     · 2차(이탈 시도): 결과 닫기 · 뒤로가기(모바일) · 상단 이탈(PC) 시 "최종 50% 시크릿 체험가"
+       (윤곽 60,000 · 입체윤곽 75,000 · 신부관리 120,000) 모달을 세션 1회 표시
+     · ?offer=secret · utm_source · from · 재방문(2회+) 유입은 기존 시크릿 50% 안내(배너·모달)를 그대로 사용 */
+  var OFFER30 = {
+    "윤곽 관리": { program: "윤곽관리", regular: "120,000원", now: "84,000원" },
+    "입체 윤곽": { program: "입체윤곽관리", regular: "150,000원", now: "105,000원" },
+    "신부 관리": { program: "신부 관리", regular: "240,000원", now: "168,000원" }
+  };
+  var FINAL50 = {
+    "윤곽 관리": { regular: "120,000원", now: "60,000원" },
+    "입체 윤곽": { regular: "150,000원", now: "75,000원" },
+    "신부 관리": { regular: "240,000원", now: "120,000원" }
+  };
+  var PROGRAM_TO_OFFERKEY = { "윤곽관리": "윤곽 관리", "입체윤곽관리": "입체 윤곽", "신부 관리": "신부 관리" };
+  var OFFERKEY_TO_PROGRAM = { "윤곽 관리": "윤곽관리", "입체 윤곽": "입체윤곽관리", "신부 관리": "신부 관리" };
+  var PROGRAM_REGULAR = { "윤곽관리": "120,000원", "입체윤곽관리": "150,000원", "신부 관리": "240,000원" };
+  var FINAL50_SEEN_KEY = "es_final50_seen";
+  var final50Shown = false;
+  var final50Selected = "윤곽 관리";
+  var final50Chosen = false;
+
+  function pxCustom(name, params) {
+    if (typeof window.fbq === "function") window.fbq("trackCustom", name, params || {});
+  }
+  function benefitTier() {
+    if (final50Chosen) return "최종 50% 시크릿";
+    if (SECRET.eligible) return "외부 시크릿 50%";
+    if (quizFinished) return "30% 첫 방문";
+    return "진단 전 상담";
+  }
+
+  /* ── 최종 50% 시크릿 모달 ─────────────────────────────── */
+  function final50SeenNow() {
+    if (final50Shown) return true;
+    try { return sessionStorage.getItem(FINAL50_SEEN_KEY) === "1"; } catch (e) { return false; }
+  }
+  function markFinal50Seen() {
+    final50Shown = true;
+    try { sessionStorage.setItem(FINAL50_SEEN_KEY, "1"); } catch (e) {}
+  }
+  function final50Render() {
+    var list = $("#final50List");
+    if (!list) return;
+    var keys = Object.keys(FINAL50);
+    if (keys.indexOf(final50Selected) === -1) final50Selected = keys[0];
+    list.innerHTML = "";
+    keys.forEach(function (k) {
+      var v = FINAL50[k];
+      var li = document.createElement("li");
+      li.setAttribute("data-final-key", k);
+      li.setAttribute("role", "option");
+      li.setAttribute("tabindex", "0");
+      li.setAttribute("aria-selected", String(k === final50Selected));
+      if (k === final50Selected) li.classList.add("is-on");
+      li.innerHTML = '<span class="nm"><b>' + esc(k) + '</b><span class="reg">정가 ' + esc(v.regular) + '</span></span>' +
+        '<span class="now">' + esc(v.now) + '</span>';
+      list.appendChild(li);
+    });
+    final50Mark();
+  }
+  function final50Mark() {
+    $$("#final50List li").forEach(function (li) {
+      var on = li.getAttribute("data-final-key") === final50Selected;
+      li.classList.toggle("is-on", on);
+      li.setAttribute("aria-selected", String(on));
+    });
+    var cta = $("#final50Cta");
+    if (cta) cta.textContent = "'" + final50Selected + "' 50% 체험으로 상담 신청하기";
+    var lead = $("#final50Lead");
+    if (lead) lead.textContent = "나가시기 전에, 지금 이 화면에서만 안내드리는 최종 50% 체험가를 확인해 보세요. 첫 방문 1회 한정입니다.";
+  }
+  function showFinal50(reason) {
+    if (SECRET.eligible) return false;
+    if (final50SeenNow()) return false;
+    if (document.querySelector(".modal.open")) return false;
+    markFinal50Seen();
+    var res = quizResultData();
+    if (res && PROGRAM_TO_OFFERKEY[res.main]) final50Selected = PROGRAM_TO_OFFERKEY[res.main];
+    else if (res && res.sub && PROGRAM_TO_OFFERKEY[res.sub]) final50Selected = PROGRAM_TO_OFFERKEY[res.sub];
+    final50Render();
+    openModal("m-final50");
+    pxCustom("FinalOfferShown", { content_name: final50Selected, content_category: "최종 50% 시크릿", offer_tier: "최종 50% 시크릿", trigger: reason || "" });
+    return true;
+  }
+  (function () {
+    var list = $("#final50List");
+    if (!list) return;
+    list.addEventListener("click", function (e) {
+      var li = e.target.closest("li[data-final-key]");
+      if (!li) return;
+      final50Selected = li.getAttribute("data-final-key");
+      final50Mark();
+    });
+    list.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var li = e.target.closest("li[data-final-key]");
+      if (!li) return;
+      e.preventDefault();
+      final50Selected = li.getAttribute("data-final-key");
+      final50Mark();
+    });
+    var cta = $("#final50Cta");
+    if (cta) cta.addEventListener("click", function () {
+      closeModal($("#m-final50"));
+      final50Chosen = true;
+      var prog = OFFERKEY_TO_PROGRAM[final50Selected];
+      var f = $("#inqForm");
+      if (f) {
+        var path = (quizFinished ? quizFunnelText() : "이탈 시 최종 50% 시크릿");
+        f.setAttribute("data-funnel", path);
+        f.setAttribute("data-benefit-tier", "최종 50% 시크릿");
+        var chip = $("#funnelChip"), txt = $("#funnelPathText");
+        if (txt) txt.textContent = path;
+        if (chip) chip.hidden = false;
+      }
+      var sel = $("#f-program");
+      if (sel && prog) {
+        var hit = Array.prototype.filter.call(sel.options, function (o) { return o.value === prog || o.textContent.trim() === prog; })[0];
+        if (hit) {
+          sel.value = hit.value;
+          var more = $(".form-more");
+          if (more) more.open = true;
+        }
+      }
+      goInquiry(prog, "final50-offer");
+    });
+  })();
+
+  /* ── 6단계 클릭형 진단 ───────────────── */
+  var QUIZ_STEPS = [
+    { step: "q1", key: "area", name: "고민 부위" },
+    { step: "q2", key: "worry", name: "가장 큰 고민" },
+    { step: "q3", key: "goal", name: "희망 변화" },
+    { step: "q4", key: "exp", name: "관리 경험" },
+    { step: "q5", key: "when", name: "희망 방문 시기" },
+    { step: "q6", key: "time", name: "희망 시간대" }
+  ];
+  var DIAG_RESULTS = {
+    contour: { badge: "TYPE A", title: "윤곽 밸런스 케어",
+      lead: "얼굴 전체의 윤곽과 좌우 밸런스가 신경 쓰이는 분께 맞는 방향입니다.",
+      main: "윤곽관리", mainWhy: "데콜테와 핸드를 먼저 풀고 얼굴 라인을 따라 부드럽게 스트레칭하는 60분 시그니처 관리입니다.",
+      sub: "입체윤곽관리", subWhy: "윤곽을 충분히 경험한 뒤 다음 단계로 보기 좋은 관리입니다." },
+    contour3d: { badge: "TYPE A+", title: "입체 윤곽 집중 케어",
       lead: "볼과 턱선의 입체감, 옆선 라인을 집중해서 보고 싶은 분께 맞는 방향입니다.",
-      why: "윤곽관리 다음 단계로, 얼굴을 더 세밀하게 나누어 턱선·볼 라인을 정돈하는 60분 관리입니다." },
-    "수분·피부결 케어": { badge: "TYPE B", title: "수분·피부결 컨디션 케어", price: "상담 시 안내",
+      main: "입체윤곽관리", mainWhy: "얼굴을 더 세밀하게 나누어 턱선·볼 라인을 정돈하는 60분 관리입니다.",
+      sub: "윤곽관리", subWhy: "처음이라면 윤곽관리로 시작해 4~6회 반응을 보며 단계를 올리는 편도 좋습니다." },
+    skin: { badge: "TYPE B", title: "수분·피부결 컨디션 케어",
       lead: "건조함과 들뜸, 칙칙함처럼 피부결 컨디션이 먼저 신경 쓰이는 분께 맞는 방향입니다.",
-      why: "수분을 채우고 팩으로 결을 정돈하는 부담 없는 관리입니다. 소요 시간과 금액은 상담에서 안내드립니다." },
-    "웨딩 관리": { badge: "TYPE C", title: "웨딩·일정 케어", price: "상담 시 안내",
+      main: "수분·피부결 케어", mainWhy: "수분을 채우고 결을 정돈하는 부담 없는 지점 프로그램입니다. 소요 시간과 금액은 상담에서 안내드립니다.",
+      sub: "윤곽관리", subWhy: "피부결과 함께 얼굴 라인까지 정돈하고 싶다면 함께 보기 좋은 관리입니다." },
+    wedding: { badge: "TYPE W", title: "웨딩·일정 케어",
       lead: "결혼·촬영 일정을 앞두고 피부결과 상체 라인을 함께 준비하고 싶은 분께 맞는 방향입니다.",
-      why: "촬영·예식 날짜에서 거꾸로 계산해 시너지 페이스·바디(60~70분) 중심으로 횟수와 간격을 정합니다." },
-    "시너지 페이스·바디": { badge: "TYPE D", title: "상체 라인 케어", price: "상담 시 안내",
-      lead: "목선·어깨·등·팔 라인을 함께 챙기고 싶은 분께 맞는 방향입니다.",
-      why: "목선, 어깨, 등, 팔 라인을 함께 다루는 지점 프로그램으로 60~70분이 걸립니다. 가격은 상담에서 안내드립니다." },
-    "바스트 리모델링": { badge: "TYPE D", title: "바스트 라인 케어", price: "1회 230,000원",
-      lead: "바스트 라인의 탄력과 볼륨감을 챙기고 싶은 분께 맞는 방향입니다.",
-      why: "바스트 라인을 중심으로 진행하는 지점 바디 프로그램입니다." },
-    "하트힙 관리": { badge: "TYPE D", title: "힙·하체 라인 케어", price: "1회 120,000원",
-      lead: "힙과 하체 라인을 챙기고 싶은 분께 맞는 방향입니다.",
-      why: "힙·하체 라인을 중심으로 진행하는 지점 바디 프로그램입니다." },
-    "듀얼 릴렉싱": { badge: "TYPE D", title: "전신 이완·순환 케어", price: "1회 100,000원",
-      lead: "몸 전체의 긴장을 풀고 이완하고 싶은 분께 맞는 방향입니다.",
-      why: "상체 후면 또는 하체 후면을 길게 풀어 주는 바디 프로그램입니다." },
-    "에스테틱 창업·가맹 상담": { badge: "TYPE E", title: "오픈·창업 상담", price: "상담 진행",
-      lead: "에스테틱 창업·가맹에 관해 무엇이 궁금하신가요? 상담에서 차례로 안내드립니다.",
-      why: "오픈 준비와 상권, 투자 등 궁금한 점을 상담에서 확인해 드립니다." },
-    "샵 운영·테크닉 교육 문의": { badge: "TYPE E", title: "샵 운영·테크닉 교육 상담", price: "상담 진행",
-      lead: "기존 샵 운영과 테크닉 교육에 관한 문의를 상담에서 안내드립니다.",
-      why: "샵 운영 노하우와 테크닉 교육 일정을 상담에서 확인해 드립니다." }
+      main: "신부 관리", mainWhy: "촬영·예식 날짜에서 거꾸로 계산해 얼굴·상체 라인과 피부결을 함께 준비하는 70분 관리입니다.",
+      sub: "웨딩 관리", subWhy: "일정이 여유 있다면 시너지 페이스·바디(60~70분) 중심으로 횟수와 간격을 잡습니다." },
+    body: { badge: "TYPE D", title: "상체·바디 라인 케어",
+      lead: "목선·어깨·등 라인을 함께 챙기고 싶은 분께 맞는 방향입니다.",
+      main: "시너지 페이스·바디", mainWhy: "목선, 어깨, 등, 팔 라인을 함께 다루는 지점 프로그램입니다. 가격은 상담에서 안내드립니다.",
+      sub: "윤곽관리", subWhy: "얼굴 라인까지 함께 정돈하면 전체 인상이 한결 가벼워집니다." }
   };
   var quizBox = $("#quizBox");
   var quizDone = $("#quizDone");
   var quizSteps = $$(".quiz-step");
   var quizFill = $("#quizFill"), quizPct = $("#quizPct");
-  var quizStack = ["part"];
-  var quizState = { part: "", concern: "", program: "", when: "", time: "", path: [] };
+  var quizIdx = 0;
+  var quizAnswers = {};
+  var quizFinished = false;
+  var quizResult = null;
   var quizAutoConcern = "";
+  var quizGuard = false;
 
-  function quizSetProgress(progress) {
-    if (quizFill) quizFill.style.width = (Math.max(1, Math.min(4, Number(progress) || 1)) / 4 * 100) + "%";
-    if (quizPct) quizPct.textContent = progress + "/4";
+  function quizSetProgress(n) {
+    var total = QUIZ_STEPS.length;
+    var v = Math.max(1, Math.min(total, Number(n) || 1));
+    if (quizFill) quizFill.style.width = (v / total * 100) + "%";
+    if (quizPct) quizPct.textContent = v + "/" + total;
   }
-  function quizShow(step, push) {
+  function quizShow(step) {
     quizSteps.forEach(function (el) { el.hidden = el.getAttribute("data-step") !== step; });
     if (quizDone) quizDone.hidden = true;
-    var active = quizSteps.filter(function (el) { return el.getAttribute("data-step") === step; })[0];
-    if (active) quizSetProgress(active.getAttribute("data-progress") || "1");
-    if (push) quizStack.push(step);
+    var i = 0;
+    QUIZ_STEPS.forEach(function (s, idx) { if (s.step === step) i = idx; });
+    quizIdx = i;
+    quizSetProgress(i + 1);
   }
   function quizLabel(el) {
     var b = el.querySelector("b");
     return b ? b.textContent.trim() : "";
   }
-  function quizApplyToForm(care) {
+  function pickQuizResult() {
+    var area = quizAnswers.area ? quizAnswers.area.v : "";
+    var worry = quizAnswers.worry ? quizAnswers.worry.v : "";
+    var goal = quizAnswers.goal ? quizAnswers.goal.v : "";
+    if (area === "wedding" || goal === "weddingday") return DIAG_RESULTS.wedding;
+    if (worry === "whole") return DIAG_RESULTS.body;
+    if (area === "skin" || worry === "dry") return DIAG_RESULTS.skin;
+    if (area === "face3d" || worry === "contour") return DIAG_RESULTS.contour3d;
+    return DIAG_RESULTS.contour;
+  }
+  function quizResultData() {
+    if (quizResult) return quizResult;
+    return quizFinished ? pickQuizResult() : null;
+  }
+  function quizFunnelText() {
+    var parts = [];
+    QUIZ_STEPS.forEach(function (s) {
+      var a = quizAnswers[s.key];
+      if (a) parts.push(a.label);
+    });
+    var res = quizResultData();
+    var out = "6단계 진단 완료";
+    if (parts.length) out += " · " + parts.join(" › ");
+    if (res) out += " · 추천: " + res.main;
+    out += " · 혜택 단계: " + benefitTier();
+    return out;
+  }
+  function quizApplyToForm(res) {
     var sel = $("#f-program");
-    if (sel) {
-      var hit = Array.prototype.filter.call(sel.options, function (o) { return o.value === quizState.program || o.textContent.trim() === quizState.program; })[0];
+    if (sel && res && res.main) {
+      var hit = Array.prototype.filter.call(sel.options, function (o) { return o.value === res.main || o.textContent.trim() === res.main; })[0];
       if (hit) sel.value = hit.value;
       var more = $(".form-more");
       if (more) more.open = true;
     }
     var t = $("#f-time");
-    if (t) {
-      var hitT = Array.prototype.filter.call(t.options, function (o) { return o.value === quizState.time || o.textContent.trim() === quizState.time; })[0];
+    if (t && quizAnswers.time) {
+      var want = quizAnswers.time.v;
+      var hitT = Array.prototype.filter.call(t.options, function (o) { return o.value === want || o.textContent.trim() === want; })[0];
       if (hitT) t.value = hitT.value;
     }
     var concern = $("#f-concern");
     if (concern) {
-      var auto = "고민 부위: " + quizState.concern + " / 희망 시기: " + quizState.when + " / 희망 시간대: " + quizState.time;
+      var auto = "고민 부위: " + (quizAnswers.area ? quizAnswers.area.label : "-") +
+        " / 고민: " + (quizAnswers.worry ? quizAnswers.worry.label : "-") +
+        " / 목표: " + (quizAnswers.goal ? quizAnswers.goal.label : "-") +
+        " / 경험: " + (quizAnswers.exp ? quizAnswers.exp.label : "-") +
+        " / 희망 시기: " + (quizAnswers.when ? quizAnswers.when.v : "-") +
+        " / 시간대: " + (quizAnswers.time ? quizAnswers.time.label : "-");
       var cur = concern.value.trim();
       if (!cur || cur === quizAutoConcern) concern.value = auto;
       else if (cur.indexOf(auto) === -1) concern.value = cur + "\n" + auto;
@@ -2606,92 +2840,144 @@
     }
     var f = $("#inqForm");
     if (f) {
-      f.setAttribute("data-funnel", quizState.path.join(" · "));
-      f.setAttribute("data-quiz-type", care.badge);
+      f.setAttribute("data-funnel", quizFunnelText());
+      f.setAttribute("data-quiz-type", res.badge);
+      f.setAttribute("data-benefit-tier", benefitTier());
     }
     var chip = $("#funnelChip"), txt = $("#funnelPathText");
-    if (txt) txt.textContent = quizState.path.join(" · ");
+    if (txt) txt.textContent = quizFunnelText();
     if (chip) chip.hidden = false;
+  }
+  function quizRenderResult() {
+    var res = quizResult;
+    if (!res) return;
+    $("#resBadge").textContent = res.badge;
+    $("#resTitle").textContent = res.title;
+    $("#resLead").textContent = res.lead;
+    $("#resProgram").textContent = res.main;
+    $("#resWhy").textContent = res.mainWhy;
+    var tier50 = SECRET.eligible;
+    var table = tier50 ? FINAL50 : OFFER30;
+    var pctTxt = tier50 ? "50%" : "30%";
+    var key = PROGRAM_TO_OFFERKEY[res.main];
+    var priceEl = $("#resPrice");
+    if (key && table[key]) {
+      priceEl.innerHTML = '정가 <s style="color:var(--ink-faint)">' + esc(table[key].regular) + '</s> ' + esc(table[key].now) + ' <em>' + pctTxt + '</em>';
+    } else if (PROGRAM_REGULAR[res.main]) {
+      priceEl.textContent = "정가 " + PROGRAM_REGULAR[res.main];
+    } else {
+      priceEl.textContent = "정가 상담 시 안내";
+    }
+    var subEl = $("#resSub");
+    if (res.sub) {
+      var sk = PROGRAM_TO_OFFERKEY[res.sub];
+      var subTxt = "함께 보면 좋은 관리 · " + res.sub + " — " + res.subWhy;
+      if (sk && table[sk]) subTxt += " (" + pctTxt + " " + table[sk].now + ")";
+      else if (PROGRAM_REGULAR[res.sub]) subTxt += " (정가 " + PROGRAM_REGULAR[res.sub] + ")";
+      subEl.textContent = subTxt;
+      subEl.hidden = false;
+    } else {
+      subEl.hidden = true;
+    }
+    var sum = $("#resSum");
+    sum.innerHTML = "";
+    [["부위", quizAnswers.area], ["고민", quizAnswers.worry], ["목표", quizAnswers.goal], ["경험", quizAnswers.exp], ["시기", quizAnswers.when], ["시간대", quizAnswers.time]].forEach(function (row) {
+      if (!row[1]) return;
+      var li = document.createElement("li");
+      var b = document.createElement("b"); b.textContent = row[0];
+      var sp = document.createElement("span"); sp.textContent = row[1].label;
+      li.appendChild(b); li.appendChild(sp); sum.appendChild(li);
+    });
+    var en = $("#resOfferEn"), title = $("#resOfferTitle"), list = $("#resOfferList"), note = $("#resOfferNote");
+    if (en) en.textContent = tier50 ? "Secret Offer · First Visit 50%" : "First Visit · 30% Offer";
+    if (title) title.textContent = tier50 ? "시크릿 체험가 · 첫 방문 50%" : "1차 혜택 · 첫 방문 30% 체험가";
+    if (note) note.textContent = (tier50 ? "링크·재방문 고객 안내 · " : "") + "첫 방문 1회 한정 · 12/31까지 · 상담에서 적용 조건을 안내드립니다.";
+    if (list) {
+      list.innerHTML = "";
+      Object.keys(table).forEach(function (k) {
+        var v = table[k];
+        var isRec = k === key;
+        var li = document.createElement("li");
+        if (isRec) li.className = "is-rec";
+        li.innerHTML = '<span class="nm"><b>' + esc(k) + (isRec ? '<span class="rec-tag">추천</span>' : '') + '</b><small>정가 <s>' + esc(v.regular) + '</s> · 1회</small></span>' +
+          '<span class="now">' + esc(v.now) + '<em>' + pctTxt + ' 체험가</em></span>';
+        list.appendChild(li);
+      });
+    }
   }
   function quizFinish() {
     if (!quizBox || !quizDone) return;
-    var care = QUIZ_CARE[quizState.program] || {
-      badge: "TYPE", title: "1:1 맞춤 상담", price: "상담 시 안내",
-      lead: "선택하신 내용을 바탕으로 상담에서 관리 방향을 함께 정합니다.",
-      why: "상담에서 현재 상태와 일정을 확인한 뒤 필요한 관리를 안내드립니다."
-    };
-    $("#resBadge").textContent = care.badge;
-    $("#resTitle").textContent = care.title;
-    $("#resLead").textContent = care.lead;
-    $("#resProgram").textContent = quizState.program || "1:1 맞춤 상담";
-    $("#resPrice").textContent = care.price;
-    $("#resWhy").textContent = care.why;
-    var sum = $("#resSum");
-    sum.innerHTML = "";
-    [["부위", quizState.part], ["고민", quizState.concern], ["시기", quizState.when], ["시간대", quizState.time]].forEach(function (row) {
-      var li = document.createElement("li");
-      var b = document.createElement("b"); b.textContent = row[0];
-      var sp = document.createElement("span"); sp.textContent = row[1];
-      li.appendChild(b); li.appendChild(sp); sum.appendChild(li);
-    });
+    quizResult = pickQuizResult();
+    quizRenderResult();
     quizSteps.forEach(function (el) { el.hidden = true; });
     quizDone.hidden = false;
-    quizSetProgress(4);
-    quizApplyToForm(care);
+    quizSetProgress(QUIZ_STEPS.length);
+    quizFinished = true;
+    quizApplyToForm(quizResult);
+    armQuizGuard();
+    var ok = $("#quizCopyOk");
+    if (ok) ok.textContent = "";
+    pxCustom("QuizComplete", { content_name: quizResult.title, content_category: "6단계 진단", quiz_type: quizResult.badge, offer_tier: benefitTier() });
+    var q = $("#quiz");
+    if (q) q.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function quizResetAll() {
+    quizAnswers = {};
+    quizResult = null;
+    quizFinished = false;
+    final50Chosen = false;
+    var f = $("#inqForm");
+    if (f) { f.removeAttribute("data-funnel"); f.removeAttribute("data-quiz-type"); f.removeAttribute("data-benefit-tier"); }
+    var chip = $("#funnelChip");
+    if (chip) chip.hidden = true;
+    quizShow("q1");
+    quizSetProgress(1);
     var ok = $("#quizCopyOk");
     if (ok) ok.textContent = "";
   }
-  function quizResetAll() {
-    quizState = { part: "", concern: "", program: "", when: "", time: "", path: [] };
-    quizStack = ["part"];
-    var f = $("#inqForm");
-    if (f) { f.removeAttribute("data-funnel"); f.removeAttribute("data-quiz-type"); }
-    var chip = $("#funnelChip");
-    if (chip) chip.hidden = true;
-    quizShow("part", false);
-    quizSetProgress(1);
+  /* 모바일 뒤로가기 = 이탈 의도: 진단 결과를 본 뒤 뒤로가기 시 최종 50% 모달 1회 */
+  function armQuizGuard() {
+    if (quizGuard) return;
+    try { history.pushState({ esQuizGuard: 1 }, ""); quizGuard = true; } catch (e) {}
   }
+  window.addEventListener("popstate", function () {
+    if (document.querySelector(".modal.open")) return;
+    if (!quizGuard) return;
+    quizGuard = false;
+    if (!SECRET.eligible && quizFinished && !final50SeenNow()) {
+      showFinal50("back");
+      if (document.querySelector(".modal.open")) armQuizGuard();
+    }
+  });
   if (quizBox) {
     quizBox.addEventListener("click", function (e) {
       var opt = e.target.closest(".opt");
-      if (opt) {
-        var label = quizLabel(opt);
-        if (opt.hasAttribute("data-finish")) {
-          quizState.time = opt.getAttribute("data-time");
-          quizState.path[3] = label;
-          quizFinish();
-          return;
-        }
-        if (opt.hasAttribute("data-concern")) {
-          quizState.concern = opt.getAttribute("data-concern");
-          quizState.program = opt.getAttribute("data-program");
-          quizState.path[1] = label;
-          quizShow(opt.getAttribute("data-next") || "when", true);
-          return;
-        }
-        if (opt.hasAttribute("data-when")) {
-          quizState.when = opt.getAttribute("data-when");
-          quizState.path[2] = label;
-          quizShow(opt.getAttribute("data-next") || "time", true);
-          return;
-        }
-        quizState.part = opt.getAttribute("data-part") || "";
-        quizState.path[0] = label;
-        quizShow(opt.getAttribute("data-next") || "part", true);
+      if (opt && quizBox.contains(opt)) {
+        var stepEl = opt.closest(".quiz-step");
+        if (!stepEl) return;
+        var key = stepEl.getAttribute("data-key");
+        quizAnswers[key] = { v: opt.getAttribute("data-val") || quizLabel(opt), label: quizLabel(opt) };
+        if (quizIdx < QUIZ_STEPS.length - 1) quizShow(QUIZ_STEPS[quizIdx + 1].step);
+        else quizFinish();
         return;
       }
       var back = e.target.closest("[data-back]");
       if (back) {
-        if (quizStack.length > 1) {
-          quizStack.pop();
-          quizShow(quizStack[quizStack.length - 1], false);
-        } else {
-          quizShow("part", false);
-        }
+        if (quizIdx > 0) quizShow(QUIZ_STEPS[quizIdx - 1].step);
+        else quizShow("q1");
       }
     });
     var quizAgain = $("#quizAgain");
-    if (quizAgain) quizAgain.addEventListener("click", quizResetAll);
+    if (quizAgain) quizAgain.addEventListener("click", function () {
+      quizResetAll();
+      var q = $("#quiz");
+      if (q) q.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    var quizClose = $("#quizClose");
+    if (quizClose) quizClose.addEventListener("click", function () {
+      if (showFinal50("close")) return;
+      quizResetAll();
+    });
     var chipReset = $("#funnelChipReset");
     if (chipReset) chipReset.addEventListener("click", function () {
       quizResetAll();
@@ -2700,18 +2986,22 @@
     });
     var quizToForm = $("#quizToForm");
     if (quizToForm) quizToForm.addEventListener("click", function () {
-      goInquiry(quizState.program, "quiz");
+      var res = quizResultData();
+      goInquiry(res ? res.main : "", "quiz");
     });
     var quizCopy = $("#quizCopy");
     if (quizCopy) quizCopy.addEventListener("click", function () {
-      var care = QUIZ_CARE[quizState.program] || { badge: "", price: "상담 시 안내" };
+      var res = quizResultData() || { badge: "", title: "", main: "1:1 맞춤 상담" };
       var text = [
-        "[에스테티아 첨단1호점 1분 고민 체크 결과]",
-        "· 부위: " + quizState.part,
-        "· 고민: " + quizState.concern,
-        "· 희망 시기: " + quizState.when,
-        "· 시간대: " + quizState.time,
-        "· 추천 관리: " + (quizState.program || "1:1 맞춤 상담") + " (" + care.price + ")"
+        "[에스테티아 첨단1호점 6단계 진단 결과]",
+        "· 고민 부위: " + (quizAnswers.area ? quizAnswers.area.label : ""),
+        "· 가장 큰 고민: " + (quizAnswers.worry ? quizAnswers.worry.label : ""),
+        "· 희망 변화: " + (quizAnswers.goal ? quizAnswers.goal.label : ""),
+        "· 관리 경험: " + (quizAnswers.exp ? quizAnswers.exp.label : ""),
+        "· 희망 시기: " + (quizAnswers.when ? quizAnswers.when.label : ""),
+        "· 희망 시간대: " + (quizAnswers.time ? quizAnswers.time.label : ""),
+        "· 추천 관리: " + res.main + " (" + res.title + ")",
+        "· 혜택 단계: " + benefitTier()
       ].join("\n");
       var status = $("#quizCopyOk");
       function copied() { if (status) status.textContent = "복사되었습니다. 카카오톡 상담창에 붙여넣어 보내 주세요."; }
