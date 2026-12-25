@@ -2973,9 +2973,13 @@
       var q = $("#quiz");
       if (q) q.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    var secretCloseShown = false;
     var quizClose = $("#quizClose");
     if (quizClose) quizClose.addEventListener("click", function () {
       if (showFinal50("close")) return;
+      if (SECRET.eligible) {
+        if (!secretCloseShown) { secretCloseShown = true; openModal("m-secret"); return; }
+      }
       quizResetAll();
     });
     var chipReset = $("#funnelChipReset");
